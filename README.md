@@ -63,7 +63,7 @@ It reads the canonical final analysis without importing observations or changing
 streamlit run app.py
 ```
 
-There is no public dashboard URL yet.
+Live dashboard: [typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/).
 
 ## Example: Q003
 

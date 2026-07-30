@@ -2,7 +2,7 @@
 
 ## Deployment status
 
-Local deployment configuration is ready. Public deployment is **pending**; no public URL has been verified.
+Public deployment is verified on Streamlit Community Cloud: [typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/). The public app returned HTTP 200 and its Overview rendered the frozen 20-query, 120-observation snapshot. No secrets are configured.
 
 ## Runtime contract
 
@@ -17,7 +17,7 @@ Local deployment configuration is ready. Public deployment is **pending**; no pu
 1. Push the repository including `app.py`, `requirements.txt`, `.streamlit/config.toml`, and generated `outputs/final_analysis.json` to the deployment branch.
 2. Create an app with `app.py` as the entry point and Python 3.12 (or a compatible supported runtime).
 3. Confirm the landing page loads and the seven dashboard sections render.
-4. Record the verified public URL and date in an external launch log. Do not update the repository status until that check is complete.
+4. Verify the public URL, record the result in the launch execution log, and update repository status only after that check is complete.
 
 ## Local health check
 
