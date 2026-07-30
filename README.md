@@ -1,22 +1,108 @@
 ﻿# Typewise Findability Engine
 
-A read-only, deterministic research system for measuring how customer-service buyers discover Typewise across six labelled discovery platforms.
+An independent research tool for measuring how often Typewise appears in AI-assisted customer-service software discovery.
 
-## Final collection and reporting status
+## Why I built this
 
-- Buyer queries: 20/20 (`Q001`–`Q020`)
-- Primary observations: 80/80 (Google, ChatGPT, Gemini, Perplexity)
-- Extended observations: 40/40 (Claude, Copilot)
-- Total retained observations: 120
-- Verified Typewise evidence records: 10
-- Reviewed vendor-order entries: 20/20 approved exactly once
-- Collection status: frozen; do not create `Q021`
+Buyers increasingly start software research in search engines and AI assistants. A company can have useful product evidence and still be absent from the answers buyers see first.
 
-Complete generic-guidance answers are valid observations when they answer the exact stored query and contain no substantive vendor recommendation. Their canonical `vendor_order` is `[]`; they are not missing data.
+I built this project to make that gap observable. It uses a fixed set of buyer-intent queries, retains exact-query responses, and turns the collected evidence into visibility metrics and a ranked experiment backlog. It is an independent candidate research project, not an official Typewise product or study.
 
-## Run the final reporting layer
+## What the project does
 
-Regenerate the deterministic scoped analysis and final dashboard artifacts:
+1. Maintains a fixed library of buyer-intent queries.
+2. Collects one exact-query response from six discovery platforms.
+3. Normalizes substantive vendor mentions and visible citations.
+4. Checks extracted vendor order against a reviewed baseline.
+5. Calculates Typewise visibility by platform, query, category, and scope.
+6. Matches verified Typewise evidence to observed query gaps.
+7. Produces a deterministic, data-backed opportunity backlog.
+8. Presents the results in a read-only Streamlit dashboard.
+
+## Current dataset
+
+| Item | Count |
+| --- | ---: |
+| Buyer queries | 20 |
+| Primary observations | 80 |
+| Extended observations | 40 |
+| Total observations | 120 |
+| Verified Typewise evidence records | 10 |
+
+Primary scope contains Google, ChatGPT, Gemini, and Perplexity. Extended scope contains Claude and Microsoft Copilot. The scopes are always reported separately before they are combined into the all-platform view.
+
+A complete generic response can validly have an empty `vendor_order` when it contains no substantive vendor recommendation. That is recorded as an observation, not treated as missing data.
+
+## Key findings from the frozen snapshot
+
+| Scope | Typewise mention rate | Typewise citation rate | Leading competitor |
+| --- | ---: | ---: | --- |
+| Primary | 12/80 (15.00%) | 9/80 (11.25%) | Zendesk |
+| Extended | 0/40 (0.00%) | 0/40 (0.00%) | Intercom |
+| All platforms | 12/120 (10.00%) | 9/120 (7.50%) | Zendesk |
+
+The current analysis contains 16 data-backed opportunities. Typewise was absent from all four primary-platform observations for eight of the 20 query summaries: Q001, Q002, Q005–Q008, Q013, and Q017.
+
+These are results from the captured observation period. They are not permanent market-share estimates, causal findings, or predictions of future platform behaviour.
+
+## Dashboard
+
+The Streamlit dashboard has seven sections:
+
+- Executive summary
+- Visibility analysis
+- Query-gap analysis
+- Competitor analysis
+- Opportunity backlog
+- Evidence view
+- Data quality
+
+It reads the canonical final analysis without importing observations or changing production data.
+
+```powershell
+streamlit run app.py
+```
+
+There is no public dashboard URL yet.
+
+## Example: Q003
+
+**Query:** `Enterprise customer service automation software`
+
+The primary scope has all four platform observations for Q003. Typewise appeared on ChatGPT at position 6 and was directly cited; it was absent from the other three primary responses. Salesforce was the leading competitor in the query-level result.
+
+The deterministic backlog ranks this as `OPP001` with a score of 23. Its matched evidence is E008 (automation levels, approvals, simulations, and audit trails), E004 (a published STEF Salesforce workflow example), and E005 (published EU hosting and encryption controls). The selected local asset is a buyer guide, not a claim that any platform should mention Typewise.
+
+## Project structure
+
+```text
+data/             Frozen query, observation, and evidence CSV datasets.
+research/         Retained captures, reviewed vendor orders, and future rerun isolation.
+src/              Validation, normalization, analysis, reporting, and launch-readiness modules.
+tests/            Regression and data-integrity tests.
+outputs/          Deterministic reports, CSV exports, and canonical final analysis.
+growth_assets/    Local publication-ready asset generated from verified evidence.
+launch_materials/ Distribution copy and demo materials; neither has been published or recorded.
+docs/             Collection, methodology, scoring, quality, deployment, and launch notes.
+app.py            Read-only Streamlit dashboard entry point.
+```
+
+## Running locally
+
+The pinned dependencies have been verified with Python 3.12. Create a virtual environment, install them, validate the data, run the tests, and start the dashboard:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m src.validate_data
+python -m pytest
+streamlit run app.py
+```
+
+## Regenerating reports and exports
+
+These commands rebuild the existing scope-labelled analysis, quality audit, opportunity exports, and canonical final outputs:
 
 ```powershell
 python -m src.calculate_visibility --scope primary
@@ -30,54 +116,55 @@ python -m src.audit_observations
 python -m src.final_reporting
 ```
 
-The canonical final output is `outputs/final_analysis.json`. The dashboard reads it without recalculating, importing, or changing production data:
+The dashboard reads `outputs/final_analysis.json`. It does not recalculate metrics at runtime or mutate the frozen datasets.
 
-```powershell
-streamlit run app.py
-```
+## Methodology
 
-## Final artifacts
+Each observation uses the exact stored query text and a fresh platform search or conversation. The protocol does not use follow-up prompts to obtain a preferred answer. Vendor order is derived from the first substantive appearance, then checked against a reviewed vendor-order baseline.
 
-- `outputs/final_executive_report.md` — concise executive report.
-- `outputs/final_analysis.json` — machine-readable canonical result for the dashboard.
-- `outputs/final_query_results.csv` — scope-labelled query-level findings.
-- `outputs/final_competitor_visibility.csv` — competitor frequency, first-position, platform, and query distribution.
-- `outputs/final_typewise_gaps.csv` — observed Typewise absences; absence is not missing data.
-- `outputs/final_opportunity_backlog.csv` — ranked, primary-scope data-backed opportunities.
-- `outputs/final_data_quality.csv` — validation and capture-quality findings.
-- `outputs/final_recommended_experiments.csv` — measured experiment proposals with limitations.
+Primary and extended platforms remain separate analytical scopes. Only visible citations and captured HTTP(S) URLs become citation domains. When account state, region, source URL, or other metadata is unavailable, it is retained as `Unknown` rather than inferred.
 
-Existing scope-labelled visibility reports, quality audit, raw-file manifest, evidence-match preview, and opportunity exports remain available in `outputs/`.
+Read the supporting documentation for the full process:
 
-## Scopes and methodology
+- [Collection protocol](docs/observation_collection_protocol.md)
+- [Visibility methodology](docs/visibility_methodology.md)
+- [Evidence matching](docs/evidence_matching.md)
+- [Opportunity scoring](docs/opportunity_scoring.md)
+- [Data quality audit](docs/data_quality_audit.md)
+- [Launch readiness](docs/launch_readiness.md)
 
-- `primary`: Google, ChatGPT, Gemini, Perplexity.
-- `extended`: Claude, Copilot.
-- `all`: all six platforms.
+## Limitations
 
-Scopes are never silently mixed. Mention and citation rates are calculated only from validated observations in the selected scope. Vendors are canonicalized, counted once per observation, and positioned by first substantive appearance. Integration-only, publisher-only, URL-only, citation-card-only, interface, ownership, advertising, and follow-up-only mentions are excluded under the reviewed extraction protocol.
+- Platform responses can change with time, region, account state, model, personalization, and product changes.
+- Some visible citation labels did not expose usable source URLs; those URLs remain unavailable.
+- The dataset is observational and is not a market-share study.
+- Evidence matches and opportunity recommendations are evidence-backed prioritization inputs, not causal guarantees.
+- This is not an official Typewise study, product, or publication.
 
-This is a manual, session-specific snapshot. It is not market share, statistical significance, revenue impact, causal proof, or a guarantee that a content change will affect AI-platform inclusion. Visible citation labels, URLs, metadata, and source completeness are preserved or reported as unavailable rather than fabricated.
+## Tests and data integrity
 
-## Verification
+The latest full run passed **308 tests**. The project also checks deterministic output generation, duplicate reviewed-order keys, atomic observation import, canonical vendor extraction, and the read-only dashboard contract.
 
-```powershell
-python -m src.validate_data
-python -m src.audit_observations
-python -m src.collection_status
-python -m pytest --durations=20
-```
+The Q001–Q020 collection is frozen at 120 observations. Production data and reviewed orders are validated before analysis; the planned controlled rerun is isolated and must not overwrite the baseline.
 
-See [visibility methodology](docs/visibility_methodology.md), [collection protocol](docs/observation_collection_protocol.md), and the archived [manual collection runbook](docs/manual_collection_runbook.md).
+## Status
 
-## Launch readiness
+### Completed
 
-The local launch package is ready but **not published**. It selects OPP001/Q003 automatically from the deterministic opportunity ordering and provides a buyer guide, deployment configuration, distribution copy, demo script, and isolated R001 controlled-rerun preregistration.
+- Query collection, normalization, and reviewed vendor-order validation
+- Scoped visibility, competitor, and query-gap analysis
+- Evidence matching and deterministic opportunity scoring
+- Read-only dashboard, final reports, exports, and local launch materials
 
-```powershell
-python -m src.launch_readiness
-python -m src.launch_readiness --check
-python -m http.server 8766 --directory growth_assets
-```
+### Pending external work
 
-See [launch readiness](docs/launch_readiness.md) and [deployment instructions](docs/deployment/streamlit_deployment.md). No dashboard secrets or environment variables are required. Public dashboard verification, external publication, distribution, demo recording, and the rerun remain pending.
+- Public dashboard deployment and verification
+- Publication and distribution of the prepared asset
+- Demo recording
+- The pre-registered controlled rerun
+
+See the [roadmap](ROADMAP.md) for the current distinction between local completion and external work.
+
+## Author and disclosure
+
+Built by Anshuman Nayak as an independent research and engineering project. It is not an official Typewise product or publication.
