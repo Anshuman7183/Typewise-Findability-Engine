@@ -1,0 +1,28 @@
+Platform: Claude
+Query ID: Q017
+Query: AI customer service platform for logistics companies
+Collected: 2026-07-29
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+
+Response (visible main)
+Shipment-tracking questions (“where’s my order?”) can make up as much as 70% of inbound support volume in shipping-heavy operations; the answers sit in a tracking system, TMS or carrier API. Good platforms use live data with policy-executed exceptions, not cached answers with improvised offers. Separate conversation from deterministic rules for refunds, customs values and claims so an LLM does not freelance a refund amount or customs declaration.
+
+Current market players:
+- Zowie — logistics-specialized deterministic Decision Engine; InPost saw a 30% phone-call reduction and 53% chat-resolution rate.
+- Sierra — multi-model orchestration and safety guardrails; strong for large enterprise budgets, less so for mid-market.
+- Zendesk AI Agents — good for organizations already using Zendesk ticketing.
+- Cognigy, LivePerson, NICE CXone, Observe.AI, Salesforce Einstein — enterprise tier for deployment metrics and logistics-specific capabilities.
+- Kodif, Decagon — e-commerce and retail order queries including tracking, returns, refunds and cancellations, with no-code workflow builders.
+- parcelLab and AfterShip are notification-only tools: they push status updates rather than hold a conversation.
+
+Before picking a platform, assess repetitive-inquiry volume, peak response times and quality across shifts; APIs for TMS, WMS and tracking systems; and fully autonomous versus copilot operation with human oversight. Multilingual support matters across regions.
+
+Visible citations:
+https://www.usefini.com/guides/ai-support-platforms-logistics-freight
+https://www.aiagentsacademy.ai/blog/best-ai-customer-service-platforms-logistics-2026
+https://getzowie.com/blog/top-10-ai-agent-platforms-for-logistics-customer-service-2026
+https://www.eesel.ai/blog/ai-customer-support-for-logistics
+https://www.viewpointanalysis.com/post/customer-service-ai-software-options-2026

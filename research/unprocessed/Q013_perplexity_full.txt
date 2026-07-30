@@ -1,0 +1,42 @@
+Platform: Perplexity
+Query: How to reduce customer service handling time with AI
+Collected: 2026-07-29
+Login status: Signed in
+Search or browsing enabled: Enabled
+Notes: 
+
+To reduce customer service handling time with AI, focus on the parts of the interaction that waste minutes: after-call work, agent searching, and bad routing. The biggest gains come from automating wrap-up work, surfacing the right context live, and routing the right cases to the right agent before the conversation starts.
+
+What actually works
+Auto-generate after-call work. AI can draft the summary, tags, disposition, and CRM update so agents only review and save. That matters because after-call work is often 20–30% of AHT, and one source says it can be cut by 50–90%.
+
+Use real-time agent assist. Instead of making agents search policies, order history, or the knowledge base, AI should push the answer on screen during the conversation. This cuts hold time and search time, which are usually the hidden delay in “normal” calls.
+
+Route by intent and sentiment, not queue order. AI can push urgent, complex, or high-value cases to specialists and auto-handle simple requests. That avoids transfers, repeat explanations, and unnecessary escalations.
+
+Where most teams get it wrong
+If you just force agents to move faster, AHT may drop but repeat contacts and CSAT often get worse. The better target is removing friction, not squeezing the human, because shorter calls that don’t solve the issue create more work later.
+
+A practical setup
+Start with ACW automation. It is usually the fastest ROI because it sits at the end of every interaction.
+
+Add live context for top 10 contact reasons. Don’t try to assist every case first; pick the repetitive ones where agents waste time switching systems.
+
+Use routing for complexity, not volume. Send complex cases to senior agents and simple ones to automation or self-service.
+
+Example
+If your team handles 100 tickets a day and AI saves 2 minutes per ticket in wrap-up and lookup time, that is about 3 hours saved per agent per day. That is the kind of reduction the sources describe from combining ACW automation, agent assist, and smarter routing.
+
+If you want, I can turn this into a non-generic playbook for your exact support setup — chat, email, phone, or Zendesk/Intercom — and map the highest-impact AI use cases by channel.
+
+sources:
+https://chatarmin.com/en/blog/ai-handling-time-customer-service
+https://callcenterstudio.com/genel/how-to-reduce-average-handle-time-aht-by-20-using-ai-tools/
+https://www.usepylon.com/blog/ai-powered-customer-support-guide
+https://www.cxtoday.com/ai-automation-in-cx/the-secret-to-reducing-handle-time-without-cutting-corners/
+https://www.cloudnowconsulting.com/news/how-ai-can-reduce-average-handle-time-without-sacrificing-customer-experience
+https://www.youtube.com/watch?v=KhPDyRsBcH4
+https://www.edesk.com/blog/how-ai-makes-customer-service-more-efficient/
+https://www.ibm.com/think/insights/accelerate-customer-service-response-time-ai
+https://www.reddit.com/r/CustomerSuccess/comments/1pu2ua7/cut_our_support_response_time_from_4_hours_to_20/
+https://crisp.chat/en/blog/improve-customer-service-response-time/

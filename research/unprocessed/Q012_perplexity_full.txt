@@ -1,0 +1,16 @@
+Platform: Perplexity
+Query: AI customer support platform with human oversight
+Collected: 2026-07-29
+Login status: Signed in
+Model or mode: Unknown
+Search or browsing enabled: Enabled
+Notes: Fresh Q012 search. Complete visible answer, follow-ups, and sources retained.
+
+Response (visible main)
+If you want an AI customer support platform with human oversight, good examples include ASAPP CXP, Cresta, and Robylon. These platforms combine automation with human review, escalation, or approval so teams can monitor quality and intervene when needed.
+What to look for: Human-in-the-loop review or approval before replies go live; clear escalation paths to live agents; audit trails, compliance controls, and supervisor dashboards; multichannel support.
+ASAPP CXP if you want explicit human-in-the-loop workflows and approval modes.
+Cresta if you want supervisor controls over both human and AI interactions in a contact-center setting.
+Robylon if you want AI support with continuous human oversight and audit-focused workflows.
+Generated follow-ups: ecommerce, enterprise SaaS, healthcare, small-business, and high-volume customer-service use cases.
+Sources: ASAPP; CMSWire; Robylon; Lorikeet; Coworker; AI Magazine; Kustomer; Azeon; Freshworks; Botpress.

@@ -1,0 +1,46 @@
+Platform: Gemini
+Query: GDPR-compliant AI customer service platform
+Collected: 2026-07-29
+
+Implementing AI in customer service introduces significant data privacy challenges, primarily because Large Language Models (LLMs) inherently process vast amounts of unstructured data. To remain compliant with the General Data Protection Regulation (GDPR), a platform cannot simply bolt on a privacy policy; compliance must be architectural.
+
+Here is a breakdown of the top GDPR-compliant platforms and the technical requirements you must demand from any vendor.
+
+Top GDPR-Native AI Platforms
+
+While legacy US-based platforms (like Zendesk or Intercom) offer GDPR configurations, a new class of AI customer service tools is built with European privacy laws at their core.
+
+Platform | Best For | Data Residency | Key Compliance Feature
+Lime Connect | European omnichannel chat | Germany | Works Council compliant
+Lorikeet | Complex, high-stakes tickets | EU / UK | Signed LLM no-train guarantees
+AInora | Voice and cold calling | EU (Lithuania) | Built-in voice recording consent
+TextCortex | Enterprise knowledge agents | EU | ISO 27001 & SOC 2 certified
+SiteGPT | Quick-deploy website bots | Configurable | SOC 2 Type II built-in
+
+1. Lime Connect (formerly Userlike)
+Best for: DACH-region businesses and omnichannel messaging (WhatsApp, Webchat).
+Lime Connect is a German company that strictly hosts all chat and customer data on ISO 27001-certified servers in Germany. They explicitly guarantee that your customer data is never used to train external AI models. Notably, it includes complete anonymization features to prevent behavior-based monitoring, making it compliant with strict European Works Council regulations.
+
+2. Lorikeet
+Best for: Regulated industries (fintech, healthcare, insurance) requiring end-to-end ticket resolution.
+Lorikeet acts as an AI concierge that takes action on behalf of the customer rather than just linking to FAQs. From a compliance standpoint, they provide EU or UK data residency, sign Data Processing Agreements (DPAs) acting as your processor, and secure contractual “no-train” guarantees directly with their underlying LLM providers.
+
+3. AInora
+Best for: Voice automation, AI receptionists, and B2B outbound calls.
+Voice AI carries a much higher GDPR risk than text. AInora is a Lithuanian-built platform designed specifically around the EU AI Act and GDPR. It handles per-country telemarketing legalities, automatically obtains in-call consent for recording, and has automated right-to-erasure workflows built into its architecture.
+
+4. TextCortex
+Best for: Internal knowledge management and custom enterprise agents.
+TextCortex gives you access to frontier models (like Claude, GPT, and Gemini) but routes everything through EU-hosted servers. They utilize a Retrieval-Augmented Generation (RAG) architecture that keeps your content siloed, ensuring zero conversation history or company data is fed back into model training.
+
+The 4 Non-Negotiable GDPR Requirements
+Zero Data Training: The vendor must provide a contractual guarantee that customer data (prompts, chat logs, PII) will not be used to train proprietary models or passed to third-party providers for model training.
+Data Residency: Processing and storage must occur within the EU or UK. If data crosses borders, it requires a lawful mechanism like Standard Contractual Clauses (SCCs).
+Controller-Processor Clarity: Under GDPR, you are the Data Controller and the AI vendor is your Data Processor. The vendor must readily sign a Data Processing Agreement (DPA) under Article 28 that dictates liability, subprocessor transparency, and breach notification timelines.
+Right to Erasure (Article 17): The platform must have an automated mechanism to find and purge a customer's PII from backups, chat logs, and derived profiles within 30 days.
+
+To refine your vendor search, where would you like to focus next?
+Explore PII masking tools like Protecto AI
+Deep dive into AI voice compliance
+
+Gemini is AI and can make mistakes.

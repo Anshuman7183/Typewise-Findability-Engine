@@ -1,0 +1,44 @@
+Platform: Perplexity
+Query: GDPR-compliant AI customer service platform
+Collected: 2026-07-29
+
+If you’re looking for a GDPR-compliant AI customer service platform, a few vendors explicitly market themselves that way, including Wonderchat and Auralis. The right choice depends on whether you need features like on-prem deployment, source-cited answers, or regulated-industry support.
+
+Shortlist
+Platform | GDPR claims | Notable features
+Wonderchat | States it is GDPR compliant and SOC 2 certified | On-prem deployment option, flexible model selection, source-cited responses, geared toward regulated industries
+Auralis | States GDPR-compliant AI support | Transparent processing, data subject rights support, compliance guidance for support workflows
+
+What to verify
+Before buying, confirm:
+- A signed DPA is available.
+- Data residency and subprocessors fit your requirements.
+- The vendor supports deletion, access, and export requests.
+- Logging, retention, encryption, and access controls are documented.
+- The platform’s AI features don’t send personal data to unauthorised third parties.
+
+If you want a recommendation
+Tell me your constraints, and I’ll narrow it down:
+- Channel: chat, email, voice, or all three.
+- Deployment: cloud, EU-only, or on-prem.
+- Compliance scope: GDPR only, or GDPR plus SOC 2/HIPAA.
+- Budget and team size.
+
+Sources
+wonderchat — AI Customer Service Platform | Secure & Compliant | Wonderchat
+wonderchat — GDPR Compliant Chatbot | Secure Customer Data | Wonderchat
+auralis — GDPR Compliant AI Solution for Customer Support | Auralis
+auralis — GDPR Compliance when using AI for customer support | Auralis
+usefini — 5 AI Platforms for GDPR-Compliant Support
+lorikeetcx — Best SOC 2, HIPAA, and GDPR-Compliant AI Customer Support ...
+symanto — GDPR-Compliant AI Contact Centres: The European Guide (2026)
+compound — AI Customer Service in Germany: GDPR Compliance Guide
+blog.buywhitelabel — The Complete Guide For a GDPR-compliant AI Customer Support ...
+superagi — The Future Of Ai Crm And...
+
+Follow-ups
+I need a solution for email and chat, cloud-based, GDPR only, small team
+We require an on-premise voice and chat solution, GDPR and HIPAA compliant
+Looking for a cloud-based email support platform for a mid-sized team
+I need an EU-only cloud platform for chat support with GDPR compliance
+We need a full suite for email and chat, SOC 2 and GDPR, large enterprise

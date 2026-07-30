@@ -1,0 +1,40 @@
+Platform: Google
+Query: GDPR-compliant AI customer service platform
+Collected: 2026-07-29
+
+AI Overview
+A GDPR-compliant AI customer service platform is a support automation tool that protects user data using EU data residency, signed data processing agreements, and strict no-training policies on personal info. Top examples include Fini, Lorikeet, and Userlike.
+
+Core Compliance Requirements
+Data Residency: Storage and processing must occur within EU/EEA.
+No-Train Clauses: Customer data must not train external models.
+Data Subject Rights: Access, deletion, and export requirements.
+PII Redaction: Personally identifiable information must be identified and protected.
+
+Leading Platforms
+Fini: broad compliance stack including SOC 2, ISO 27001, GDPR with verified source-grounded answers.
+Lorikeet: built specifically for regulated companies needing EU/EEA data residency and strict data protection officer controls.
+Userlike: Hosted in Germany with complete data anonymization and local privacy regulation adherence.
+
+If you'd like to narrow this down: channels / on-prem or EU cloud hosting?
+
+9 sites
+HIPAA & GDPR Compliant AI Agents for Healthcare in 2026 (fin.ai source)
+GDPR-compliant AI messaging software - Userlike (Lime Technologies)
+7 Best AI Omnichannel Platforms With SOC 2 and GDPR Compliance (Fini)
+
+Web results
+1. 5 AI Platforms for GDPR-Compliant Support, Fini AI, https://www.usefini.com › Guides
+Snippet: GDPR/SOC2.
+2. Best GDPR-Compliant AI Customer Support Platforms (2026), lorikeetcx.ai
+Snippet: Lorikeet top EU/UK.
+3. GDPR Compliance AI Platform For Data Privacy, Protecto AI
+4. HIPAA & GDPR Compliant AI Agents, fin.ai
+5. GDPR-compliant AI messaging software, Lime Technologies
+Snippet: Lime Connect German company GDPR-compliant secure reliable customer communication.
+6. GDPR Compliance when using AI for customer support, Auralis AI
+Snippet: user rights.
+7. Top 5 GDPR Compliant AI Assistants, TextCortex AI
+Snippet: TextCortex, Tidio, Lindy AI, Crisp, Intercom.
+8. Top 10 AI Chatbot Companies in Europe, Amenity Technologies
+9. Is AI Customer Support GDPR Compliant?, Twig

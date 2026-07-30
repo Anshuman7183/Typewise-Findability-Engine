@@ -1,0 +1,35 @@
+Platform: ChatGPT
+Query: GDPR-compliant AI customer service platform
+Collected: 2026-07-29
+
+GDPR-compliant AI customer service platform
+Worked for 41s
+
+Best GDPR-focused AI customer service platforms
+
+Typewise is one of the strongest options when privacy and EU data control are the primary requirements. It provides EU-only AWS hosting, zero-data-retention configurations, PII masking, tenant isolation, no use of customer data for cross-customer AI training, a DPA, and ISO 27001 certification. It can also operate across existing CRM, helpdesk, email, and messaging systems rather than requiring a complete platform replacement.
+
+Other strong choices:
+
+Platform | Best suited for | GDPR-relevant capabilities
+Typewise | Privacy-first automation inside an existing support stack | EU hosting, zero retention, PII masking, audit controls, no cross-customer training
+Intercom Fin | SaaS and digital-first customer support | EU-hosted workspaces can run Fin with AI data processed in Europe; GDPR documentation and DPA support
+Zendesk AI | Companies already using Zendesk for ticketing | GDPR-oriented DPA and regional data-hosting options; confirm residency for each AI feature because coverage can vary by component
+Ada | High-volume autonomous, omnichannel service | GDPR and SOC 2 posture, with data-residency requirements available through enterprise contracting
+Cognigy | Complex enterprise contact centres and voice automation | GDPR support, encryption, data masking, and granular access and storage controls
+boost.ai | Banking, insurance, public sector and regulated voice support | GDPR support, ISO 27001/27701, configurable residency controls and conversation monitoring
+
+Practical recommendation
+
+Choose Typewise when EU hosting, limited retention, human oversight and integration with existing systems are the priority.
+
+Choose Intercom Fin for a relatively fast, all-in-one SaaS support deployment.
+
+Choose Zendesk AI when Zendesk is already your system of record.
+
+Choose Ada, Cognigy or boost.ai for larger autonomous-service or contact-centre deployments.
+
+A vendor describing itself as “GDPR compliant” does not automatically make your implementation compliant. Before purchasing, verify the exact DPA and SCCs, model-processing locations, subprocessors, backup and log locations, retention periods, deletion workflows, data-subject request support, training opt-outs, role-based access and audit-log coverage. These details should be confirmed contractually for the specific product tier and AI features you will use.
+
+Sources
+ChatGPT can make mistakes. Check important info.

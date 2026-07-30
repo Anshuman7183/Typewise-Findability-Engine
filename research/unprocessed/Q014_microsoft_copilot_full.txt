@@ -1,0 +1,9 @@
+Platform: Microsoft Copilot
+Query: AI tools to reduce support costs
+Collected: 2026-07-29
+Login status: Signed in
+Search or browsing enabled: Enabled
+
+Tidio Lyro AI: quick setup for small businesses, affordable plans, unified inbox, over 70% inquiry resolution, with higher analytics tiers and rising cost at high volume. Intercom Fin AI: SaaS/technical support, knowledge-base and ticket integration, with premium pricing. Dialpad AI Voice: call automation, transcription, coaching, and handling-time reduction; may be excessive for small teams. Salesforce Einstein: ticket routing, insights, predictive analytics, customization; high implementation costs and longer onboarding.
+
+These tools can cut support costs by up to 70% while improving resolution speed and customer satisfaction. Tidio Lyro suits lean teams; Intercom Fin suits SaaS; Dialpad suits call-heavy operations; Salesforce Einstein suits complex enterprises. Generated follow-up: ROI comparisons or emerging AI startups.

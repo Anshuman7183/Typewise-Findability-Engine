@@ -1,0 +1,11 @@
+Platform: Claude
+Query: AI tools to reduce support costs
+Collected: 2026-07-29
+Login status: Signed in
+Search or browsing enabled: Enabled
+
+AI resolution agents: Intercom Fin, Zendesk AI, Ada, Decagon, Forethought, Lorikeet, and Gladly. Agent-assist: Level AI. Helpdesk platforms with built-in AI: Zendesk, Freshdesk, Help Scout, HubSpot Service Hub, Gorgias, and Zoho Desk. QA/analytics: Lorikeet's Coach.
+
+Pricing models are per resolution, per deflection, or per seat. Leading tools can replace a human-handled ticket costing roughly $1.25–$4 with an AI resolution closer to $0.80–$2.00 while keeping CSAT flat or better, but re-contacts can erase savings. Assess ticket complexity, what counts as resolved, agent-assist versus automation, and existing-stack integration before selecting a tool.
+
+Generated follow-up: map this against actual ticket volume/complexity or draft an evaluation comparison framework.

@@ -1,0 +1,32 @@
+Platform: Claude
+Query: How to reduce customer service handling time with AI
+Collected: 2026-07-29
+Login status: Signed in
+Search or browsing enabled: Disabled (Claude stated: Opted for conversational response without external resources)
+Notes: 
+
+Prioritized tactical solutions over generic AI implementation frameworks
+Prioritized tactical solutions over generic AI implementation frameworks
+Fair ask — most "guides" on this are recycled fluff. Here's what actually moves the needle, based on what's worked in practice:
+
+1. Kill the search step, not the typing step
+Most AHT isn't spent typing responses — it's spent hunting for the right answer across scattered docs, past tickets, and tribal knowledge. An AI system that does real-time retrieval over your knowledge base + past resolved tickets (RAG on your actual ticket history, not just your help docs) cuts the "let me check" pause, which is often 40-60% of handling time on non-trivial tickets. If you're only feeding it your public FAQ, you're leaving most of the value on the table.
+
+2. Auto-summarize the customer's history before the agent even opens the ticket
+Agents burn 1-3 minutes reading back through prior interactions, especially for repeat contacts. A model that generates a 3-sentence "here's what happened, here's what's been tried, here's the likely ask" brief at the top of the ticket removes that entirely. This is higher ROI than response drafting for most teams.
+
+3. Draft-and-edit, not draft-and-approve
+If your AI-generated response requires the agent to read it fully and click approve, you've added a step, not removed one. The winning pattern is inline suggestion (like autocomplete) where agents can accept-and-modify mid-typing, or ghost-text completion. Approval-gate UX is why a lot of "AI-assisted" deployments show disappointing AHT numbers despite good draft quality.
+
+4. Pre-classify and pre-route before the agent sees it
+Intent classification + entity extraction (order number, product, sentiment) run before assignment means the agent isn't spending the first 30-45 seconds figuring out what the ticket is even about and pulling up the right systems.
+
+5. Post-call summarization, not post-call typing
+If agents write case notes manually after each interaction, auto-generating that summary from the transcript/chat log (for QA and CRM logging) removes a step that's pure overhead — not customer-facing, just admin.
+
+6. Where it back-fires
+AHT drops but resolution quality or FCR (first contact resolution) drops with it if you push too much AI-drafted response without domain grounding — customers come back, and your "reduced" handling time just shows up as more repeat contacts. Track FCR alongside AHT or the metric becomes a vanity number.
+
+The actual bottleneck question to ask your team: where does time go on your tickets right now — searching, typing, or admin/wrap-up? The answer determines which of the above to build first; they're not equally valuable for every queue.
+
+What's your current setup — live chat, ticketing (Zendesk/Intercom/etc.), or voice? That changes which of these applies first.

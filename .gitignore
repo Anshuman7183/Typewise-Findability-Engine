@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Streamlit and environments
+.streamlit/secrets.toml
+.env
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated outputs only
+outputs/*
+!outputs/.gitkeep
+
+# Raw research may contain copied, session-specific result text.
+research/raw/*
+!research/raw/.gitkeep

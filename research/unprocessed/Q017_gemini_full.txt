@@ -1,0 +1,23 @@
+Platform: Gemini
+Query ID: Q017
+Query: AI customer service platform for logistics companies
+Collected: 2026-07-29
+Model or mode: Flash Extended
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+
+Response (visible main)
+In logistics and supply-chain management, over 80% of communication happens inside shared email threads between shippers, brokers, carriers, and consignees. Modern AI customer-service platforms connect directly to TMS, WMS and carrier APIs to answer status queries, generate quotes, dispatch proof-of-delivery documents and manage delivery exceptions.
+
+| Platform | Best suited for | Key strengths and focus |
+| Raft AI | Freight Forwarders & 3PLs | Shared-inbox automation, customs paperwork and multi-party email threads connected to TMS platforms |
+| Zowie | Last-Mile Carriers & Parcel Networks | Policy engine plus conversational AI for exception resolution, redeliveries and carrier claims at volume |
+| Aide | 3PLs & Freight Operations | Shared logistics inboxes; status lookups, quotes and POD requests in live email threads |
+| DigitalGenius | E-commerce Logistics Support | Integrates into helpdesks (like Zendesk or Gorgias) for delivery-exception tickets, carrier claims and order-status updates |
+| parcelLab / AfterShip | Post-Purchase Retail & Courier Tracking | Proactive outbound notifications, branded tracking pages and multi-carrier visibility |
+| Cognigy / Parloa | Enterprise Contact Centers (Voice & Chat) | Voice-first AI agents for dispatch hotlines, call-centre queue automation and complex call routing |
+
+Prioritize inbox-native workflow, TMS/WMS integrations (CargoWise, SAP, Oracle or Blue Yonder) for live telemetry, ETAs and documentation, and deterministic exception rules: the language model handles conversation while damage claims and redelivery approvals follow policy rules.
+
+Visible citations: aide.app; assistents.ai; AI Agents Academy.

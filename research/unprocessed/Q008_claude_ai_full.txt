@@ -1,0 +1,51 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q008
+Query: Customer service AI platforms compared
+Model or mode: Unknown
+Login status: Signed in
+Region: India
+Search or browsing enabled: Unknown
+Notes: Fresh exact-query conversation; completed current response, tables, caveats, follow-up, and visible source URLs retained. The visible answer reports synthesized existing knowledge.
+---
+Claude responded
+Here's the landscape broken down by category, since "best" really depends on what you need:
+
+Autonomous resolution agents (handle tickets end-to-end, not just draft replies for humans)
+Platform | Best for | Notes
+Sierra | Enterprise, brand-voice-heavy CX | Built by ex-Salesforce/Google leaders; strong at complex multi-turn conversations
+Decagon | Enterprise SaaS/fintech | Deep integrations, workflow-heavy automation
+Intercom Fin | Teams already on Intercom | Resolution-based pricing, tightly coupled to Intercom's inbox
+Lorikeet | Regulated industries (fintech, healthtech, insurance) | Pairs autonomous action with audit trails; priced per resolution (~$0.80 chat/email/SMS, ~$1.00 voice)
+Salesforce Agentforce | Salesforce-native orgs | Deep CRM tie-in, best if you're already deep in Salesforce
+
+Helpdesk platforms with AI layered in
+Platform | Best for | Notes
+Zendesk | Mature omnichannel teams | Repositioned as a "Resolution Platform" - AI Agents, agent copilot, intelligent triage, auto-QA. Starts ~$19/agent/month, AI features often gated to higher tiers
+Freshdesk | Startups to enterprises | Zia AI assistant for responses, sentiment, anomaly flags
+Gorgias | E-commerce/Shopify | Deep integrations with orders, refunds, subscriptions
+Help Scout | Small/growing teams | AI Drafts, AI Summarize, tone/grammar assist, AI Answers chatbot
+Kustomer | Teams wanting CRM + support combined | Unified customer profiles
+
+Overlay tools (bolt onto your existing helpdesk instead of replacing it)
+eesel AI layers onto Zendesk, Freshdesk, Gorgias, etc.; trains on past tickets; billed per task (~$0.40/ticket, no seat fees).
+Forethought, Ada, Kore.ai are similar deflection-first models on top of existing ticketing systems.
+
+Voice/automation-focused
+Crescendo.ai provides 24/7 support across chat, voice, email, and SMS in 50+ languages, emphasizing human-like voice agents over rigid IVR menus.
+Zoho Desk is solid if already in the Zoho ecosystem; otherwise its AI lags dedicated platforms.
+
+Lightweight/SMB
+Tidio, Landbot are good for lead-gen and simple chat, weaker for complex multi-step service.
+
+What actually matters when choosing: ask about resolution versus deflection rate; compare per-seat, per-resolution, and per-ticket pricing; check compliance needs; and evaluate how the platform fits the existing stack. Native AI often wins on integration depth even if a standalone tool scores better on paper.
+
+Provider follow-up: Anything specific you're evaluating this for - team size, industry, current stack? I can narrow it down.
+
+Visible citations:
+Lorikeet - URL: https://www.lorikeetcx.ai/articles/best-ai-customer-support-software
+Eesel AI - URL: https://www.eesel.ai/blog/best-customer-service-ai
+Monday.com - URL: https://monday.com/blog/service/ai-customer-service-software/
+Freshworks - URL: https://www.freshworks.com/customer-service/support/ai/
+Crescendo - URL: https://www.crescendo.ai/blog/best-ai-driven-customer-support-automation-platforms
+Claude caveat - URL: https://support.anthropic.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on

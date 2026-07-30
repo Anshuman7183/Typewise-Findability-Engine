@@ -1,0 +1,111 @@
+Collection date: 2026-07-29
+Platform: Perplexity
+Query ID: Q004
+Query: AI platform for automating customer support
+Model or mode: Search
+Login status: Signed in
+Region: India
+Search or browsing enabled: Search enabled
+Notes: Genuine completed response; visible sources retained.
+---
+- tabpanel "Answer":
+    - button "Edit query":
+    - button "Copy query":
+    - heading "AI platform for automating customer support" [level=1]:
+      - generic: AI platform for automating customer support
+    - button "Searching the web":
+      - generic: Searching the web
+    - paragraph:
+      - text: If you want an AI platform for automating customer support, a few strong options are
+      - strong: Capacity
+      - text: ","
+      - strong: Crisp
+      - text: ","
+      - strong: Gorgias
+      - text: ", and"
+      - strong: CoSupport AI
+      - text: . The best choice depends on whether you need ticket automation, live chat, ecommerce support, or voice/support workflows.
+      - img "Trusted domain":
+      - generic: capacity
+      - generic: "+3"
+    - heading "Good options" [level=2]
+    - list:
+      - paragraph:
+        - strong: Capacity
+        - text: ": Strong for end-to-end CX automation, agent assist, and workflows across chat, voice, SMS, email, and web."
+        - generic "Capacity CX Automation Platform":
+          - link "Trusted domain capacity":
+            - /url: https://capacity.com/
+            - img "Trusted domain":
+            - generic: capacity
+      - paragraph:
+        - strong: Crisp
+        - text: ": Good all-in-one support platform with AI agents, shared inbox, helpdesk, knowledge base, and no-code workflows."
+        - generic "The AI Customer Support Platform for Every Business - Crisp":
+          - link "Trusted domain crisp":
+            - /url: https://crisp.chat/en/
+            - img "Trusted domain":
+            - generic: crisp
+      - paragraph:
+        - strong: Gorgias
+        - text: ": Best fit for ecommerce brands, especially if you use Shopify and want support tightly connected to order/customer data."
+        - 'generic "Gorgias: The Conversational AI platform for Ecommerce"':
+          - link "Trusted domain gorgias":
+            - /url: https://www.gorgias.com/
+            - img "Trusted domain":
+            - generic: gorgias
+      - paragraph:
+        - strong: CoSupport AI
+        - text: ": Focuses on training from past tickets and automating a large share of support requests."
+        - generic "AI Customer Service Platform | Automate Support with CoSupport":
+          - link "Trusted domain cosupport":
+            - /url: https://cosupport.ai/
+            - img "Trusted domain":
+            - generic: cosupport
+    - heading "Quick pick" [level=2]
+    - list:
+      - paragraph:
+        - text: Choose
+        - strong: Gorgias
+        - text: if you run an ecommerce store.
+      - paragraph:
+        - text: Choose
+        - strong: Crisp
+        - text: if you want a general-purpose messaging and support platform.
+      - paragraph:
+        - text: Choose
+        - strong: Capacity
+        - text: if you want broader CX automation across channels.
+      - paragraph:
+        - text: Choose
+        - strong: CoSupport AI
+        - text: if you want ticket-based automation trained on your historical support data.
+        - img "Trusted domain":
+        - generic: capacity
+        - generic: "+3"
+    - paragraph:
+      - text: If you want, I can also narrow this down by
+      - strong: business type, budget, or channel
+      - text: and recommend the best 3.
+    - button "Share":
+    - button "Download":
+    - button "Copy":
+    - button "Rewrite Session":
+    - button "10 sources":
+      - text: 10 sources
+    - button "Helpful":
+    - button "Not helpful":
+    - button "More actions":
+    - generic: Follow-ups
+    - button "Compare Gorgias, Capacity, and Crisp on pricing, CRM integrations, and ticket resolution ROI for your team scale Computer":
+      - generic: Compare Gorgias, Capacity, and Crisp on pricing, CRM integrations, and ticket resolution ROI for your team scale
+      - text: Computer
+    - button "Build an AI-agent pilot checklist for your support team — training sources, workflow triggers, and success KPIs to track in the first 60 days Computer":
+      - generic: Build an AI-agent pilot checklist for your support team — training sources, workflow triggers, and success KPIs to track in the first 60 days
+      - text: Computer
+    - button "I'm a B2B SaaS company on a mid-range budget looking for omni-channel":
+      - generic: I'm a B2B SaaS company on a mid-range budget looking for omni-channel
+    - button "I run an ecommerce store on Shopify looking for order management help":
+      - generic: I run an ecommerce store on Shopify looking for order management help
+    - button "I am looking for a cost-effective solution for a small startup team":
+      - generic: I am looking for a cost-effective solution for a small startup team

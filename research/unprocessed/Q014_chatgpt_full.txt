@@ -1,0 +1,17 @@
+Platform: ChatGPT
+Query: AI tools to reduce support costs
+Collected: 2026-07-29
+Login status: Signed in
+Search or browsing enabled: Enabled
+Notes: Fresh Q014 conversation. Two visible response variants were presented; both were retained.
+
+Response 2 (visible)
+The strongest tools depend on whether the support expense is ticket volume, agent handling time, headcount growth, or contact-centre calls.
+Fin by Intercom: $0.99 per successful outcome and a vendor-reported 76% average resolution rate. Typewise: human-oversight cases, approximately 50% lower handling time claim. Decagon: end-to-end actions, vendor case study reporting 65% lower support operating costs. Ada: omnichannel automation, up to 83% autonomous resolution claim. Forethought: AI resolution, routing, agent assistance and vendor-reported 55% first-response-time reduction and 15× ROI. Gorgias AI Agent: ecommerce automation. Freshdesk Freddy AI: around $15 per agent/month annually, first 500 sessions on applicable plans, then $49 per 100. Parloa: voice contact centres. Salesforce Agentforce: $2 per conversation or $0.10 per action reference price.
+
+Practical shortlist: Fin or Ada for incoming tickets; Typewise for enterprise cases with human control; Decagon for transactional automation; Gorgias for ecommerce; Freshdesk Freddy for smaller budgets; Parloa for voice/BPO; compare Zendesk AI Agents, Fin and Forethought for existing Zendesk. Do not select solely on advertised automation: compare verified resolution, repeat-contact rate, assisted AHT, escalation rate, and total cost per resolved case.
+
+Response 1 (visible portion)
+Intercom Fin: $0.99 per outcome. Zendesk AI: outcome pricing; Suite Team starts at $55/agent/month annually. Gorgias AI Agent: approximately $0.90 per resolved interaction. Tidio Lyro: $0.50 per conversation with 50 trial conversations. Freshdesk Freddy AI: $49 per 100 AI sessions. Ada, Typewise, and Decagon: custom enterprise pricing. Use actual ticket transcripts rather than headline prices; vendor outcome claims are not guaranteed.
+
+Visible citations: Intercom; Typewise; Decagon; Ada; Forethought; Gorgias; Freshworks; Parloa; Salesforce; Zendesk. URLs: Unknown.

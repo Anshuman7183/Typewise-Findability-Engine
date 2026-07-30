@@ -1,0 +1,40 @@
+Collection date: 2026-07-28
+Platform: Google
+Query ID: Q001
+Query: Best AI customer service platform
+Login status: Logged in
+Region: India
+Notes: AI Overview appeared
+---
+
+Best AI customer service platform
+
+Since the buttons might not have come through, let me just go ahead and cover the landscape so you have something useful either way.
+
+
+Synthesized market research across enterprise platforms and pricing models
+Synthesized market research across enterprise platforms and pricing models
+The market splits mostly by company size and how much automation you actually want the AI to own, so here's how it breaks down by situation — this moves fast, so I stuck to what's current as of mid-2026.
+
+Broad, analyst-rated platform: Gartner's 2026 Magic Quadrant for Conversational AI Platforms, published this July, names Google, Salesforce, Kore.AI, and SoundHound AI as Leaders. Google was named a Leader in Gartner's 2026 Magic Quadrant for Conversational AI Platforms, and Salesforce is brand new to the quadrant this year and landed straight in the Leaders category, a notable result after roughly 18 months spent building out Agentforce. Worth flagging: several CX analysts publicly pushed back on this year's rankings on LinkedIn, arguing some placements — Salesforce's especially — reward marketing spend as much as proven capability. Even an "authoritative" ranking is contested here. 
+Google Cloud
+CX Today
+
+A purpose-built AI agent, no legacy helpdesk attached: Sierra and Decagon are the two names on every enterprise shortlist. Sierra, co-founded by former Salesforce co-CEO Bret Taylor, closed a $950 million round in May 2026 at a valuation above $15 billion and now says it works with more than 40% of the Fortune 50. It runs a managed model where Sierra's own team owns implementation — a good fit for large consumer brands. Decagon goes the other way: its customers write the agent's own logic in plain English through a framework called Agent Operating Procedures. It's raised roughly $481 million in total funding and was valued at about $4.5 billion in a January 2026 round led by Coatue Management and Index Ventures, with customers including Duolingo (which reports deflecting 80% of tickets this way), plus Chime, Figma, Notion, Square, and Riot Games. Both are enterprise-priced and sales-led. Ada, founded in 2016, is a longer-standing no-code option in the same tier, though it reportedly starts around $30,000 a year. 
+CMSWire + 6
+
+Already running, or weighing, a mainstream helpdesk: Most companies land here, choosing between Zendesk AI and Intercom's Fin. Zendesk sits around 4.3 out of 5 on G2 from roughly 5,800+ reviewers, who praise its ticketing depth and reporting but flag complexity and pricing that climbs with scale. Fin claims a 76% average resolution rate across more than 12,000 customers, holds about 4.5 out of 5 on G2, and bills a flat $0.99 per resolved conversation with no per-seat fee on its standalone plan — the recurring complaint is that usage-based bills are hard to forecast. Worth knowing before committing to either: Salesforce signed a deal on June 15, 2026 to acquire Fin, formerly Intercom, for around $3.6 billion, with closing expected near the end of Salesforce's 2027 fiscal year and Fin folding into Agentforce — so treat Fin's current roadmap and pricing as likely to shift. 
+SiteGPT + 4
+
+Smaller team or tighter budget: Freshdesk's Freddy AI adds an agent copilot for drafted replies and ticket summaries, automated routing, and self-service deflection through AI-suggested articles, as a lighter Zendesk alternative. Gorgias is the standard pick for Shopify and ecommerce stores because of its deep order-data integration. And a newer "overlay" category — tools like eesel AI — plugs into whatever helpdesk you already use and bills around $0.40 per resolved ticket instead of per seat, worth a look if you don't want to rebuild your stack. 
+Freshworks + 2
+
+Platform	Best for	Pricing model	Notable data point
+Zendesk AI	Enterprises wanting deep ticketing + reporting	~$19–$115+/agent/mo, tiered	4.3/5 on G2 (~5,800 reviews)
+Intercom Fin	Chat-first teams wanting autonomous resolution	$0.99/resolved conversation	76% resolution rate; being acquired by Salesforce
+Sierra	Large consumer/retail brands, managed deployment	Usage/outcome-based	$15.8B valuation, 40%+ of Fortune 50
+Decagon	Tech-forward teams writing their own agent logic	Enterprise, usage-based	~$4.5B valuation, Duolingo 80% deflection
+Freshdesk (Freddy AI)	SMB/mid-market, lighter Zendesk alternative	Per-agent, tiered	Broad omnichannel + AI copilot
+Gorgias	Ecommerce / Shopify	Per-plan / usage tiers	Deep order & shipping integration
+eesel AI (overlay)	Keep existing helpdesk, add AI cheaply	~$0.40/resolved ticket	Layers onto Zendesk, Freshdesk, Gorgias
+If it helps, tell me your team size and whether you want full automation or just an assist for your human agents, and I'll narrow this to one or two actual picks instead of a whole landscape.

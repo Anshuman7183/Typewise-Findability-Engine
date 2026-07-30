@@ -1,0 +1,21 @@
+query_id,query_text,category,buyer_intent_score,typewise_relevance_score,collected_date
+Q001,Best AI customer service platform,general_discovery,5,4,2026-07-27
+Q002,Best AI agent for customer support,general_discovery,5,4,2026-07-27
+Q003,Enterprise customer service automation software,general_discovery,5,5,2026-07-27
+Q004,AI platform for automating customer support,general_discovery,4,5,2026-07-27
+Q005,Best alternative to Intercom Fin,competitor_alternatives,5,4,2026-07-27
+Q006,Best alternative to Zendesk AI,competitor_alternatives,5,4,2026-07-27
+Q007,Intercom Fin competitors for enterprise support,competitor_alternatives,5,4,2026-07-27
+Q008,Customer service AI platforms compared,competitor_alternatives,4,4,2026-07-27
+Q009,GDPR-compliant AI customer service platform,compliance_enterprise,5,5,2026-07-27
+Q010,Secure AI customer support platform for European enterprises,compliance_enterprise,5,5,2026-07-27
+Q011,EU-based AI customer service software,compliance_enterprise,4,5,2026-07-27
+Q012,AI customer support platform with human oversight,compliance_enterprise,4,5,2026-07-27
+Q013,How to reduce customer service handling time with AI,business_outcomes,4,5,2026-07-27
+Q014,AI tools to reduce support costs,business_outcomes,5,5,2026-07-27
+Q015,How to automate repetitive customer-service requests,business_outcomes,4,5,2026-07-27
+Q016,AI platform to improve customer-service response time,business_outcomes,4,5,2026-07-27
+Q017,AI customer service platform for logistics companies,vertical_workflow,5,4,2026-07-27
+Q018,Multilingual AI customer support for European businesses,vertical_workflow,4,5,2026-07-27
+Q019,AI support automation for e-commerce companies,vertical_workflow,4,4,2026-07-27
+Q020,AI customer service platform with CRM integrations,vertical_workflow,4,4,2026-07-27

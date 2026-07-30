@@ -1,0 +1,1139 @@
+{
+  "Q001": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Botpress",
+        "Zendesk",
+        "Tidio",
+        "Salesforce",
+        "Helpshift",
+        "eesel AI",
+        "Freshworks",
+        "Decagon",
+        "Gumloop",
+        "Help Scout",
+        "Forethought",
+        "Intercom",
+        "Gorgias",
+        "HubSpot",
+        "Chatbase",
+        "Ada"
+      ],
+      "chatgpt": [
+        "Intercom",
+        "Zendesk",
+        "Freshworks",
+        "Gorgias",
+        "Salesforce",
+        "Ada",
+        "Tidio"
+      ],
+      "gemini": [
+        "Intercom",
+        "Yuma AI",
+        "Zendesk",
+        "Salesforce",
+        "Freshworks",
+        "Gorgias"
+      ],
+      "perplexity": [
+        "eesel AI",
+        "Zendesk",
+        "Intercom",
+        "Ada",
+        "Sierra",
+        "Freshworks",
+        "Gorgias",
+        "Salesforce"
+      ],
+      "claude": [
+        "Salesforce",
+        "Kore.ai",
+        "SoundHound",
+        "Sierra",
+        "Decagon",
+        "Ada",
+        "Zendesk",
+        "Intercom",
+        "Freshworks",
+        "Gorgias",
+        "eesel AI"
+      ],
+      "copilot": [
+        "Creatio",
+        "Intercom",
+        "Zendesk",
+        "Tidio",
+        "Salesforce",
+        "Klaus",
+        "PolyAI"
+      ]
+    },
+    "notes": "Migrated from the prior reviewed audit baseline."
+  },
+  "Q002": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Botpress",
+        "Crescendo.ai",
+        "Intercom",
+        "Zendesk",
+        "Tidio",
+        "Freshworks",
+        "Kore.ai",
+        "Cognigy",
+        "Omilia",
+        "SoundHound",
+        "Sierra",
+        "Yellow.ai",
+        "Gumloop",
+        "Decagon",
+        "Help Scout",
+        "Forethought",
+        "Kustomer",
+        "Retell AI",
+        "PolyAI",
+        "Lindy",
+        "Synthflow",
+        "ChatBot",
+        "DevRev",
+        "Amazon Connect",
+        "Jotform"
+      ],
+      "chatgpt": [
+        "Intercom",
+        "Salesforce",
+        "Gorgias",
+        "Zendesk",
+        "Tidio",
+        "Freshworks",
+        "Ada"
+      ],
+      "gemini": [
+        "Intercom",
+        "Zendesk",
+        "Botpress",
+        "Auralis",
+        "Ada",
+        "Fini AI",
+        "Salesforce"
+      ],
+      "perplexity": [
+        "Intercom",
+        "Salesforce",
+        "Jotform",
+        "HubSpot",
+        "Zendesk",
+        "Genesys",
+        "Ada",
+        "Wonderchat"
+      ],
+      "claude": [
+        "Intercom",
+        "Zendesk",
+        "Kore.ai",
+        "Cognigy",
+        "Sprinklr",
+        "Yellow.ai",
+        "Freshworks",
+        "Helpshift",
+        "Botpress",
+        "Chatbase",
+        "Tidio"
+      ],
+      "copilot": [
+        "Creatio",
+        "Intercom",
+        "Zendesk",
+        "Salesforce",
+        "Tidio",
+        "Klaus",
+        "PolyAI"
+      ]
+    },
+    "notes": "Migrated from the prior reviewed audit baseline."
+  },
+  "Q003": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Salesforce",
+        "Zendesk",
+        "Freshworks",
+        "Zoho Desk",
+        "NICE",
+        "HubSpot",
+        "Automation Anywhere",
+        "DevRev"
+      ],
+      "chatgpt": [
+        "Salesforce",
+        "Zendesk",
+        "Genesys",
+        "NICE",
+        "ServiceNow",
+        "Typewise",
+        "Ada",
+        "Freshworks",
+        "Decagon",
+        "Intercom"
+      ],
+      "gemini": [
+        "Salesforce",
+        "Zendesk",
+        "ServiceNow",
+        "Helpshift",
+        "Intercom"
+      ],
+      "perplexity": [
+        "Salesforce",
+        "Microsoft Dynamics 365",
+        "Zendesk",
+        "ServiceNow",
+        "Genesys",
+        "Freshworks",
+        "Kustomer"
+      ],
+      "claude": [
+        "Zendesk",
+        "eesel AI",
+        "Kore.ai",
+        "NICE",
+        "Cognigy",
+        "Sprinklr",
+        "Yellow.ai",
+        "Intercom"
+      ],
+      "copilot": [
+        "Salesforce",
+        "Zendesk",
+        "Microsoft Dynamics 365",
+        "ServiceNow"
+      ]
+    },
+    "notes": "Migrated from the prior reviewed audit baseline."
+  },
+  "Q004": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Automation Anywhere",
+        "ServiceNow",
+        "Salesforce",
+        "Zendesk",
+        "Forethought",
+        "Crisp",
+        "Freshworks",
+        "NICE",
+        "Intercom",
+        "Ada",
+        "Tidio"
+      ],
+      "chatgpt": [
+        "Intercom",
+        "Zendesk",
+        "Salesforce",
+        "Freshworks",
+        "Ada",
+        "Decagon",
+        "Forethought",
+        "Typewise",
+        "Sierra"
+      ],
+      "gemini": [
+        "Yuma AI",
+        "Zendesk",
+        "Kustomer",
+        "Gorgias",
+        "Salesforce",
+        "Decagon",
+        "Botpress",
+        "Intercom"
+      ],
+      "perplexity": [
+        "Capacity",
+        "Crisp",
+        "Gorgias",
+        "CoSupport AI"
+      ],
+      "claude": [
+        "Zendesk",
+        "Freshworks",
+        "Intercom",
+        "Kore.ai",
+        "NICE",
+        "Cognigy",
+        "Sprinklr",
+        "Yellow.ai",
+        "Botpress",
+        "Chatbase",
+        "Tidio"
+      ],
+      "copilot": [
+        "Zendesk",
+        "Intercom",
+        "Ada",
+        "Relevance AI",
+        "Gorgias"
+      ]
+    },
+    "notes": "Migrated from the prior reviewed audit baseline."
+  },
+  "Q005": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Intercom",
+        "Zendesk",
+        "Ada",
+        "Decagon",
+        "Salesforce",
+        "Sierra",
+        "Forethought",
+        "Gorgias",
+        "Freshworks",
+        "Help Scout",
+        "Crisp",
+        "eesel AI",
+        "Tidio",
+        "HubSpot",
+        "Auralis"
+      ],
+      "chatgpt": [
+        "Intercom",
+        "Decagon",
+        "Zendesk",
+        "Salesforce",
+        "Amazon Connect",
+        "Sierra",
+        "Ada",
+        "Freshworks"
+      ],
+      "gemini": [
+        "Intercom",
+        "Zendesk",
+        "Salesforce",
+        "Help Scout",
+        "Botpress",
+        "Ada",
+        "Decagon",
+        "Gorgias",
+        "Tidio",
+        "Freshworks",
+        "Auralis"
+      ],
+      "perplexity": [
+        "Intercom",
+        "Decagon",
+        "Sierra",
+        "Ada",
+        "Zendesk",
+        "Freshworks",
+        "Help Scout"
+      ],
+      "claude": [
+        "Salesforce",
+        "Intercom",
+        "Sierra",
+        "Decagon",
+        "Ada",
+        "Zendesk",
+        "Gorgias",
+        "Freshworks"
+      ],
+      "copilot": [
+        "Intercom",
+        "Zendesk",
+        "Freshworks",
+        "Gorgias"
+      ]
+    },
+    "notes": "Manually verified against the Q005 unprocessed captures. Intercom is retained as the visible Fin comparison target. Source-card titles, URLs, navigation, and interface labels were excluded; visible substantive answer/result snippets were retained. Unsupported visible alternatives without canonical aliases are recorded in capture notes rather than inferred into this registry."
+  },
+  "Q006": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Zendesk",
+        "Intercom",
+        "Freshworks",
+        "Gorgias",
+        "eesel AI",
+        "Help Scout",
+        "Zoho Desk",
+        "Kustomer",
+        "Ada",
+        "Forethought",
+        "Tidio"
+      ],
+      "chatgpt": [
+        "Intercom",
+        "Zendesk",
+        "Freshworks",
+        "Salesforce",
+        "Ada",
+        "Gorgias",
+        "Help Scout"
+      ],
+      "gemini": [
+        "Zendesk",
+        "Intercom",
+        "Freshworks",
+        "HappyFox",
+        "Quickchat AI",
+        "Ada",
+        "Decagon",
+        "Gorgias",
+        "KODIF",
+        "Alhena AI",
+        "Sierra",
+        "Tidio"
+      ],
+      "perplexity": [
+        "Zendesk",
+        "eesel AI",
+        "Freshworks",
+        "Pylon",
+        "Intercom"
+      ],
+      "claude": [
+        "Intercom",
+        "Freshworks",
+        "Help Scout",
+        "Zendesk",
+        "Zoho Desk",
+        "Gorgias",
+        "Forethought",
+        "eesel AI"
+      ],
+      "copilot": [
+        "Zendesk",
+        "Intercom",
+        "Freshworks",
+        "Gorgias",
+        "Tidio"
+      ]
+    },
+    "notes": "Manually verified against the Q006 unprocessed captures. Zendesk is retained as the visible comparison target. Source-card-only Google vendors and URL-only Salesforce were excluded from the approved order; visible customer-support alternatives and result text were retained."
+  },
+  "Q007": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Intercom",
+        "Kapture",
+        "Help Scout",
+        "Zendesk",
+        "Freshworks",
+        "Salesforce",
+        "Forethought",
+        "Sierra",
+        "Decagon",
+        "Ada",
+        "Front",
+        "Kustomer",
+        "Gorgias",
+        "Zoho Desk",
+        "Rasa",
+        "Robylon AI",
+        "Tidio",
+        "HubSpot"
+      ],
+      "chatgpt": [
+        "Intercom",
+        "Zendesk",
+        "Salesforce",
+        "Ada",
+        "Sierra",
+        "Decagon",
+        "Forethought",
+        "Freshworks"
+      ],
+      "gemini": [
+        "Intercom",
+        "Ada",
+        "Salesforce",
+        "Zendesk",
+        "IBM watsonx",
+        "Kustomer",
+        "Forethought",
+        "Cognigy"
+      ],
+      "perplexity": [
+        "Intercom",
+        "Sierra",
+        "Decagon",
+        "Ada",
+        "Zendesk",
+        "Voiceflow"
+      ],
+      "claude": [
+        "Intercom",
+        "Salesforce",
+        "Sierra",
+        "Decagon",
+        "Ada",
+        "Forethought",
+        "Zendesk",
+        "Freshworks",
+        "IrisAgent",
+        "eesel AI",
+        "My AskAI"
+      ],
+      "copilot": [
+        "Intercom",
+        "Zendesk",
+        "Decagon",
+        "Sierra",
+        "Ada",
+        "Forethought",
+        "Kustomer",
+        "Salesforce",
+        "Freshworks"
+      ]
+    },
+    "notes": "Manually verified against the Q007 unprocessed captures. Intercom is retained as the visible Fin comparison target. Google featured/organic support-comparison text supplied Kapture, Front, Rasa, and Robylon AI; Gemini supplied IBM watsonx and Cognigy; Perplexity supplied Voiceflow; Claude supplied IrisAgent and My AskAI. Gemini and Perplexity source-card labels, URLs, navigation, and interface text were excluded. Copilot's Salesforce and Freshworks mentions are retained because they occur in substantive integration and trade-off statements."
+  },
+  "Q008": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Intercom",
+        "Zendesk",
+        "Ada",
+        "Sierra",
+        "Helpshift"
+      ],
+      "chatgpt": [
+        "Intercom",
+        "Zendesk",
+        "Salesforce",
+        "Ada",
+        "NICE",
+        "Cognigy",
+        "Freshworks",
+        "Forethought",
+        "Gorgias"
+      ],
+      "gemini": [
+        "Kore.ai",
+        "Cognigy",
+        "Yellow.ai",
+        "IBM watsonx",
+        "Zowie",
+        "Botpress",
+        "Retell AI",
+        "Synthflow",
+        "Bland AI",
+        "Help Scout",
+        "Freshworks",
+        "Zendesk",
+        "Tidio"
+      ],
+      "perplexity": [
+        "Zendesk",
+        "Intercom",
+        "Freshworks",
+        "Salesforce",
+        "HubSpot",
+        "Gladly",
+        "Kustomer",
+        "Gorgias",
+        "Ada",
+        "Decagon",
+        "Sierra"
+      ],
+      "claude": [
+        "Sierra",
+        "Decagon",
+        "Intercom",
+        "Lorikeet",
+        "Salesforce",
+        "Zendesk",
+        "Freshworks",
+        "Gorgias",
+        "Help Scout",
+        "Kustomer",
+        "eesel AI",
+        "Forethought",
+        "Ada",
+        "Kore.ai",
+        "Crescendo.ai",
+        "Zoho Desk",
+        "Tidio",
+        "Landbot"
+      ],
+      "copilot": [
+        "Intercom",
+        "Ada",
+        "Decagon",
+        "Gorgias"
+      ]
+    },
+    "notes": "Manually verified against the Q008 unprocessed captures. Provider-generated follow-up questions are preserved but excluded from vendor order; Copilot's Kore.ai and Cognigy follow-up-only mentions are excluded. Source-card labels, URLs, navigation, and interface text are excluded while substantive comparison, table, caveat, and recommendation mentions are retained."
+  },
+  "Q009": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Fini AI",
+        "Lorikeet",
+        "Userlike",
+        "Lime Connect",
+        "Auralis",
+        "TextCortex",
+        "Tidio",
+        "Lindy",
+        "Crisp",
+        "Intercom"
+      ],
+      "chatgpt": [
+        "Typewise",
+        "Intercom",
+        "Zendesk",
+        "Ada",
+        "Cognigy",
+        "boost.ai"
+      ],
+      "gemini": [
+        "Zendesk",
+        "Intercom",
+        "Lime Connect",
+        "Lorikeet",
+        "AInora",
+        "TextCortex",
+        "SiteGPT",
+        "Userlike"
+      ],
+      "perplexity": [
+        "Wonderchat",
+        "Auralis"
+      ],
+      "claude": [
+        "Intercom",
+        "Crisp",
+        "Tidio",
+        "Freshworks",
+        "Zendesk",
+        "Ada",
+        "Salesforce",
+        "Kore.ai",
+        "Lorikeet",
+        "Fini AI",
+        "Answerly"
+      ],
+      "copilot": [
+        "Zowie",
+        "CompanyGPT",
+        "Wysor",
+        "Aleph Alpha",
+        "Mistral Vibe",
+        "Salesforce"
+      ]
+    },
+    "notes": "Manually verified against Q009 unprocessed and normalized captures. Google retains customer-service vendors visible in the AI Overview and relevant organic-result text; non-vendor publishers, legal/privacy content, source-card-only text, and URL-only names are excluded. Copilot platform names are retained when visibly presented in its substantive comparison; Typewise is retained only for ChatGPT, where it is the first substantive vendor mention and has no visible owned citation URL."
+  },
+  "Q010": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Crisp",
+        "Forethought",
+        "StackAI",
+        "Cognigy",
+        "PolyAI",
+        "Kindly"
+      ],
+      "chatgpt": [
+        "Typewise",
+        "Parloa",
+        "Ada",
+        "Certainly"
+      ],
+      "gemini": [
+        "Cognigy",
+        "Genesys",
+        "Salesforce",
+        "Parloa",
+        "Crisp",
+        "Zendesk"
+      ],
+      "perplexity": [
+        "Onlim",
+        "Lorikeet",
+        "Kindly",
+        "Lime Connect"
+      ],
+      "claude": [
+        "Parloa",
+        "Cognigy",
+        "PolyAI",
+        "Lorikeet",
+        "Sierra",
+        "Decagon",
+        "Zendesk",
+        "Freshworks",
+        "Gradient Labs"
+      ],
+      "copilot": [
+        "Zowie",
+        "Lorikeet",
+        "IrisAgent",
+        "Salesforce",
+        "Zendesk",
+        "Intercom"
+      ]
+    },
+    "notes": "Manually verified against the Q010 unprocessed and normalized captures. Source-card-only, URL-only, navigation, interface, and ownership-context-only names were excluded; substantive integration mentions were retained."
+  },
+  "Q011": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Salesforce",
+        "Crisp",
+        "Zoho Desk",
+        "Intercom",
+        "Lime Connect"
+      ],
+      "chatgpt": [
+        "Parloa",
+        "Dixa",
+        "CM.com",
+        "Trengo",
+        "Crisp",
+        "moinAI",
+        "Userlike",
+        "Tidio",
+        "Typewise"
+      ],
+      "gemini": [
+        "Intercom",
+        "Tidio",
+        "Crisp",
+        "Ultimate AI",
+        "Dixa"
+      ],
+      "perplexity": [
+        "Trengo",
+        "Zowie",
+        "Tidio",
+        "CloudTalk",
+        "Talkdesk",
+        "Cognigy",
+        "Kindly"
+      ],
+      "claude": [
+        "Parloa",
+        "Hay",
+        "Eurekos",
+        "Zendesk",
+        "Salesforce"
+      ],
+      "copilot": [
+        "Tidio",
+        "PolyAI",
+        "Puzzel",
+        "Cognigy",
+        "Parloa",
+        "AInora"
+      ]
+    },
+    "notes": "Manually verified against the Q011 unprocessed and normalized captures. Google publisher/source-snippet-only names, acquisition and ownership context, integration examples, non-recommendation notes, source cards, generated follow-ups, and URL-only names were excluded; substantive recommendations and comparison entries were retained."
+  },
+  "Q012": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Kommunicate",
+        "Forethought",
+        "Kore.ai",
+        "Zendesk",
+        "Cognigy",
+        "Omilia",
+        "SoundHound",
+        "Sierra",
+        "Yellow.ai",
+        "Ada",
+        "HappyFox"
+      ],
+      "chatgpt": [
+        "Typewise",
+        "Intercom",
+        "Zendesk",
+        "Forethought",
+        "Ada"
+      ],
+      "gemini": [
+        "Intercom",
+        "Zendesk",
+        "ASAPP",
+        "Forethought",
+        "Fini AI"
+      ],
+      "perplexity": [
+        "ASAPP",
+        "Cresta",
+        "Robylon AI"
+      ],
+      "claude": [
+        "Zendesk",
+        "Intercom",
+        "Fini AI",
+        "Decagon",
+        "Ada",
+        "Forethought",
+        "Crescendo",
+        "BlueTweak",
+        "Plivo"
+      ],
+      "copilot": [
+        "IrisAgent",
+        "Lorikeet",
+        "Q-nomy AgentFlow",
+        "Intercom",
+        "Ada",
+        "Decagon",
+        "Sierra",
+        "Kore.ai",
+        "Cognigy"
+      ]
+    },
+    "notes": "Manually verified against the Q012 unprocessed and normalized captures. Substantive platform comparisons, escalation, approval, audit, and handoff discussions were retained; source labels, URLs, generated follow-ups, navigation, and interface-only names were excluded."
+  },
+  "Q013": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Crisp",
+        "NICE",
+        "Rezo.ai",
+        "Cognigy",
+        "Chatarmin"
+      ],
+      "chatgpt": [],
+      "gemini": [],
+      "perplexity": [],
+      "claude": [],
+      "copilot": [
+        "Intercom",
+        "Tidio"
+      ]
+    },
+    "notes": "Manually verified against the Q013 unprocessed and normalized exact-query captures. Complete generic guidance is retained with an empty vendor order; source, technology, integration-example, URL, and generated-follow-up mentions are excluded."
+  },
+  "Q014": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "BlueTweak",
+        "Intercom",
+        "Zendesk"
+      ],
+      "chatgpt": [
+        "Intercom",
+        "Typewise",
+        "Decagon",
+        "Ada",
+        "Forethought",
+        "Gorgias",
+        "Freshworks",
+        "Parloa",
+        "Salesforce"
+      ],
+      "gemini": [
+        "Intercom",
+        "Sierra",
+        "Ada",
+        "Zendesk",
+        "Freshworks",
+        "Forethought",
+        "Retell AI",
+        "Bland AI",
+        "Cresta"
+      ],
+      "perplexity": [
+        "Intercom",
+        "Zendesk",
+        "Freshworks",
+        "Tidio",
+        "Chatbase",
+        "Wonderchat"
+      ],
+      "claude": [
+        "Intercom",
+        "Zendesk",
+        "Ada",
+        "Decagon",
+        "Forethought",
+        "Lorikeet",
+        "Gladly",
+        "Freshworks",
+        "Help Scout",
+        "HubSpot",
+        "Gorgias",
+        "Zoho Desk"
+      ],
+      "copilot": [
+        "Tidio",
+        "Intercom",
+        "Salesforce"
+      ]
+    },
+    "notes": "Manually verified against the Q014 unprocessed and normalized captures. Google retains only BlueTweak, Fin (canonical Intercom), and Zendesk as substantive named product/result mentions; publisher/article labels and source-only names are excluded."
+  },
+  "Q015": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [],
+      "chatgpt": [
+        "Zendesk",
+        "Intercom",
+        "Ada",
+        "Typewise"
+      ],
+      "gemini": [
+        "Zendesk",
+        "Help Scout",
+        "Intercom",
+        "Ada",
+        "Gorgias",
+        "Sierra"
+      ],
+      "perplexity": [],
+      "claude": [
+        "Zendesk",
+        "Freshworks",
+        "Intercom",
+        "Help Scout",
+        "Ada",
+        "Decagon"
+      ],
+      "copilot": [
+        "Zendesk",
+        "Freshworks",
+        "Intercom",
+        "ServiceNow"
+      ]
+    },
+    "notes": "Manually verified against the Q015 unprocessed captures and normalized exact-query responses. Google and Perplexity are complete generic guidance with no substantively recommended vendor; publisher/source-card-only names, integration-only examples, navigation, and generated follow-ups are excluded. Gemini Freshdesk and Salesforce backend connection examples are excluded; Copilot ServiceNow is retained because it appears in a substantive cost-risk caveat. Typewise is substantively mentioned and visibly cited in ChatGPT."
+  },
+  "Q016": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Zowie",
+        "Ada",
+        "Intercom",
+        "Salesforce",
+        "Zendesk"
+      ],
+      "chatgpt": [
+        "Typewise",
+        "Intercom",
+        "Zendesk",
+        "Cognigy"
+      ],
+      "gemini": [
+        "Gorgias",
+        "Freshworks",
+        "Intercom",
+        "Zendesk",
+        "Forethought"
+      ],
+      "perplexity": [
+        "Zowie",
+        "Ada",
+        "Intercom",
+        "Zendesk",
+        "Salesforce",
+        "Freshworks"
+      ],
+      "claude": [
+        "Zendesk",
+        "Salesforce",
+        "Freshworks",
+        "Intercom",
+        "Ada",
+        "Decagon",
+        "Sierra",
+        "Lorikeet",
+        "Gorgias",
+        "Tidio",
+        "Chatbase"
+      ],
+      "copilot": [
+        "Tidio",
+        "Intercom",
+        "Zendesk",
+        "Forethought",
+        "Ada",
+        "Cresta",
+        "Talkdesk",
+        "Genesys"
+      ]
+    },
+    "notes": "Manually verified against the Q016 unprocessed captures and normalized exact-query responses. Publisher-only, citation-card-only, navigation, advertisement, integration-only, and generated-follow-up mentions are excluded. Google retains the substantive platform names in the Zowie result snippet; ChatGPT and Gemini Salesforce mentions used only as existing-system examples are excluded. Typewise is present only in ChatGPT."
+  },
+  "Q017": {
+    "status": "approved",
+    "reviewed_date": "2026-07-29",
+    "platforms": {
+      "google": [
+        "Zendesk",
+        "Ada",
+        "DigitalGenius",
+        "Gorgias",
+        "Raft",
+        "Aide"
+      ],
+      "chatgpt": [
+        "Front",
+        "HappyRobot",
+        "Salesforce",
+        "Freshworks",
+        "parcelLab",
+        "Narvar"
+      ],
+      "gemini": [
+        "Raft",
+        "Zowie",
+        "Aide",
+        "DigitalGenius",
+        "parcelLab",
+        "AfterShip",
+        "Cognigy",
+        "Parloa"
+      ],
+      "perplexity": [
+        "Aisera",
+        "Raft",
+        "Calldesk",
+        "Zowie"
+      ],
+      "claude": [
+        "Zowie",
+        "Sierra",
+        "Zendesk",
+        "Cognigy",
+        "NICE",
+        "Salesforce",
+        "KODIF",
+        "Decagon"
+      ],
+      "copilot": [
+        "Zowie",
+        "ReachAll",
+        "ClickPost",
+        "VoiceGenie",
+        "Retell AI"
+      ]
+    },
+    "notes": "Manually verified against the Q017 unprocessed captures and normalized exact-query responses. Publisher-only, source-card-only, integration-only, notification-only, advertisement, navigation, and generated-follow-up mentions are excluded. Gemini Zendesk and Gorgias are integration endpoints only; Claude parcelLab and AfterShip are notification-only. Typewise is not mentioned."
+  },
+  "Q018": {
+    "status": "approved",
+    "reviewed_date": "2026-07-30",
+    "platforms": {
+      "google": [
+        "Fini AI",
+        "Tilde.ai",
+        "ConvoCore",
+        "Zipchat AI",
+        "MessageMind",
+        "Nurix AI"
+      ],
+      "chatgpt": [
+        "Typewise",
+        "Cognigy",
+        "Parloa",
+        "moinAI",
+        "Lime Connect",
+        "DeepL"
+      ],
+      "gemini": [
+        "Intercom",
+        "Zendesk",
+        "ConvoCore"
+      ],
+      "perplexity": [],
+      "claude": [],
+      "copilot": [
+        "Zowie",
+        "Tidio",
+        "PolyAI",
+        "Lorikeet"
+      ]
+    },
+    "notes": "Approved against the complete Q018 captures; generic guidance responses retain empty vendor orders."
+  },
+  "Q019": {
+    "status": "approved",
+    "reviewed_date": "2026-07-30",
+    "platforms": {
+      "google": [
+        "Gorgias",
+        "LivePerson",
+        "Tidio"
+      ],
+      "chatgpt": [
+        "Gorgias",
+        "Yuma AI",
+        "DigitalGenius",
+        "Intercom",
+        "Zendesk",
+        "Ada",
+        "Typewise"
+      ],
+      "gemini": [
+        "Gorgias",
+        "Fini AI",
+        "Intercom",
+        "Tidio"
+      ],
+      "perplexity": [],
+      "claude": [],
+      "copilot": [
+        "Sobot",
+        "Gorgias",
+        "Tidio",
+        "Richpanel",
+        "Re:amaze",
+        "Intercom",
+        "Zendesk",
+        "Freshworks"
+      ]
+    },
+    "notes": "Manually verified against the complete Q019 exact-query captures. Google result-card and publisher-only names, ChatGPT integration-only Kustomer and Front, Gemini integration-only systems, Perplexity source cards, Claude helpdesk integration examples, and Copilot source-only Botpress and generated follow-up mentions are excluded. Typewise is visible only in ChatGPT."
+  },"Q020": {
+    "status": "approved",
+    "reviewed_date": "2026-07-30",
+    "platforms": {
+      "google": ["Salesforce", "HubSpot", "Intercom", "Zendesk", "Ada", "Kustomer"],
+      "chatgpt": ["Typewise", "Salesforce", "HubSpot", "Intercom", "Zendesk", "Ada"],
+      "gemini": ["Zendesk", "Intercom", "Freshworks", "Salesforce"],
+      "perplexity": ["Kustomer", "HubSpot", "Crisp"],
+      "claude": ["Salesforce", "HubSpot", "Microsoft Dynamics 365", "Crisp", "Intercom", "Gorgias", "Zendesk", "Chatbase", "Zoho Desk", "Kustomer"],
+      "copilot": ["Salesforce", "Intercom", "Zendesk", "Microsoft Dynamics 365"]
+    },
+    "notes": "Manually verified against the complete Q020 exact-query captures. CRM integration-only endpoint mentions, publisher/source-card names, generated follow-up mentions, pricing-only examples, and ownership/context-only mentions are excluded. Typewise is visible only in ChatGPT, where it is first."
+  }
+}

@@ -1,0 +1,18 @@
+Platform: Microsoft Copilot
+Query: AI customer support platform with human oversight
+Collected: 2026-07-29
+Login status: Signed in
+Model or mode: Unknown
+Search or browsing enabled: Enabled
+Notes: Fresh Q012 conversation. Complete visible answer, table, risks, and sources retained.
+
+Response (visible main)
+Leading options include Lorikeet (audit-grade with per-action decision trails), IrisAgent (enterprise-scale with grounded responses), and Q‑nomy's AgentFlow (seamless AI-to-human orchestration). These platforms are designed to meet strict regulations like the EU AI Act while maintaining human-in-the-loop checkpoints.
+Comparison of Key Platforms
+Lorikeet | Ranked #1 for auditable AI | Full decision trail: inputs, policies, reviewer | Best for regulated industries
+IrisAgent | Enterprise-grade, grounded in KB | Escalates low-confidence cases to humans | Best for large enterprises
+Q‑nomy AgentFlow | Orchestrates AI + human journeys | AI starts, humans continue seamlessly | Best for service-heavy orgs
+Fin | AI-first platform with native helpdesk | Unified AI + human reporting | Best for mid-size firms
+Risks: Black-box AI may lack per-action audit trails. Integration Complexity: AI-native agents (Ada, Decagon, Sierra) require separate helpdesks. Enterprise contact center platforms (Kore.ai, Cognigy) offer compliance but demand heavy setup.
+Guidance: choose Lorikeet for audit-grade oversight; IrisAgent for enterprise scale and compliance; Q-nomy AgentFlow for hybrid orchestration; Fin for unified AI and human support.
+Visible sources: Las Vegas Sun; Lorikeet; IrisAgent; fin.ai.

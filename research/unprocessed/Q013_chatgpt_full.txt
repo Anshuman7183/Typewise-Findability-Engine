@@ -1,0 +1,696 @@
+Platform: ChatGPT
+Query: How to reduce customer service handling time with AI
+Collected: 2026-07-29
+Login status: Signed in
+Search or browsing enabled: Unknown
+Notes: 
+
+Start by attacking the minutes—not by installing a chatbot
+
+Average handling time consists of the customer interaction, hold time, and after-call work. Treat these as separate problems because each requires a different AI intervention.
+
+1. Break every interaction into measurable stages
+
+Add timestamps for:
+
+Stage	Typical waste	AI intervention
+Customer identification	Repeated verification questions	Pre-validate identity and retrieve account
+Intent discovery	Agent asks several diagnostic questions	Intent detection and adaptive data collection
+Investigation	Searching tickets, policies and systems	Automatic case packet and knowledge retrieval
+Decision	Interpreting policies and eligibility	Policy engine with recommended action
+Execution	Switching between CRM, billing and order tools	AI-triggered workflows and API actions
+Response	Manually composing explanations	Grounded reply generation
+Wrap-up	Notes, tags, disposition and CRM updates	Automatic summary and field completion
+
+Do not rely only on one overall AHT number. Measure how many seconds are spent in each stage for each contact reason.
+
+2. Give the agent a completed “case packet”
+
+Before the agent opens the conversation, AI should prepare:
+
+Verified customer, subscription and account status
+Detected intent and urgency
+Relevant order, payment or product information
+Previous conversations about the same issue
+Likely root cause
+Applicable policy excerpt
+Missing information that still needs to be collected
+Recommended next action
+Draft response
+
+The agent should not have to open five applications and reconstruct what happened.
+
+A useful case packet might look like:
+
+Issue: Duplicate subscription charge
+Customer: Pro plan, active for 18 months
+Evidence: Two successful charges within four minutes
+Policy: Duplicate confirmed charges qualify for automatic refund
+Recommended action: Refund transaction TX-4821
+Risk: Low
+Customer response: Prepared
+Human action required: Approve refund
+
+This is more valuable than a generic “suggested response” because it compresses investigation and decision time.
+
+3. Automate the action, not merely the wording
+
+A response-writing copilot may save 20–40 seconds. An AI system that actually completes the workflow can save several minutes.
+
+Connect the AI to controlled tools such as:
+
+get_order_status
+check_refund_eligibility
+issue_refund
+create_replacement
+reset_account_access
+reschedule_delivery
+update_subscription
+apply_credit
+create_engineering_bug
+schedule_follow_up
+
+Use three execution levels:
+
+Risk level	AI authority
+Low risk	Execute automatically
+Medium risk	Prepare action; agent approves
+High risk	Gather evidence and route to specialist
+
+For example, AI may automatically resend an invoice, but a large refund or suspected account takeover should require approval.
+
+Specialized AI agents are increasingly designed to execute workflows and update systems rather than simply generate answers.
+
+4. Replace knowledge-base searching with evidence retrieval
+
+Do not ask an LLM to answer from its general knowledge.
+
+For each interaction, retrieve only:
+
+The relevant policy
+The applicable troubleshooting procedure
+Customer-specific account information
+Recent product or incident data
+
+Then show the agent:
+
+Recommended answer
+Supporting source
+Confidence level
+Any conflicting policies
+Date the source was last updated
+
+When the answer cannot be supported by an approved source, the AI should explicitly say that it lacks sufficient evidence.
+
+This eliminates the common pattern where an agent searches several loosely related articles, reads each one, and manually adapts the information.
+
+5. Collect diagnostic information before the human joins
+
+A customer should not enter the queue with only:
+
+“My account is not working.”
+
+The AI intake should dynamically gather information based on the detected problem.
+
+For a login problem:
+
+Exact error message
+Authentication method
+Device and browser
+Whether password reset was attempted
+Whether the customer recently changed email
+Relevant account events
+
+For a delayed order:
+
+Order number
+Delivery destination
+Promised delivery date
+Latest carrier event
+Whether the customer wants tracking, replacement or refund
+
+The resulting structured information should be passed directly into the ticket. The agent should not repeat the same questions.
+
+6. Eliminate routing and transfer time
+
+Classify each request using:
+
+Intent and sub-intent
+Product
+Language
+Customer tier
+Sentiment
+Technical complexity
+Financial or regulatory risk
+Skills required
+Previous unsuccessful transfers
+
+Route directly to the person capable of resolving it.
+
+Zendesk reports that AI-based ticket routing can save an average of approximately 45 seconds per ticket compared with manual triage. Genesys reports examples of reduced routing time and fewer transfers after combining AI routing, virtual agents and agent assistance.
+
+7. Automate call assistance and after-call work
+
+During a voice call, AI should:
+
+Transcribe the conversation
+Detect the issue and required workflow
+Surface the correct procedure
+Pre-fill forms while the conversation continues
+Highlight mandatory compliance statements
+Track unresolved questions
+Generate the final summary and disposition
+
+After the call, the agent should review rather than write:
+
+Call summary
+Root-cause category
+Resolution code
+Customer commitment
+Follow-up date
+CRM notes
+Escalation reason
+
+Genesys states that Agent Copilot users have seen results including a five-minute decrease in AHT, a 1.5-minute decrease in hold time and a two-minute decrease in after-call work; these are vendor-reported outcomes rather than guaranteed results.
+
+8. Prioritize by total time consumed—not ticket volume alone
+
+Use this calculation:
+
+Potential monthly saving = monthly volume × current median handle time × safely automatable percentage
+
+Example:
+
+Contact reason	Volume	AHT	Total monthly handling
+Password reset	4,000	3 min	12,000 min
+Refund dispute	800	18 min	14,400 min
+Invoice request	2,000	4 min	8,000 min
+
+Password resets are the largest queue, but refund disputes consume more total agent time. Therefore, the refund workflow may deserve agent-assist automation even when it cannot be fully autonomous.
+
+Worked example: reducing a six-minute refund case
+
+Current process
+
+Identify customer and order: 60 seconds
+Search payment history and policy: 150 seconds
+Determine eligibility: 40 seconds
+Open billing tool and process refund: 60 seconds
+Write explanation and update ticket: 50 seconds
+
+Total: 6 minutes
+
+AI-assisted process
+
+AI identifies intent and retrieves transaction: 15 seconds
+AI checks refund policy and duplicate-payment evidence: 15 seconds
+Agent reviews and approves recommended action: 30 seconds
+Workflow processes refund: 10 seconds
+AI sends grounded response and completes wrap-up: 20 seconds
+
+Total: approximately 1 minute 30 seconds
+
+This modeled example represents a 75% reduction for straightforward, eligible cases, while disputes and unusual transactions remain with specialists.
+
+The implementation order that normally produces value fastest
+Automated summaries and wrap-up
+Low integration risk and immediate time savings.
+Intent detection and routing
+Reduces triage, queue movement and transfers.
+Case packet with customer context
+Reduces system switching and investigation.
+Grounded knowledge recommendations
+Reduces searching and incorrect answers.
+Agent-approved actions
+Refunds, replacements, credits and account changes.
+Autonomous resolution for safe intents
+Only after the assisted workflows are reliable.
+
+Real customer examples report AHT reductions of approximately 10% at Yape, 15% at Engine, 20% at Wonolo and 30% at Angel One, although outcomes depend heavily on workflow design, data quality and integration depth.
+
+Do not optimize AHT in isolation
+
+AHT can fall because agents are solving issues faster—or because they are ending interactions prematurely. Genesys specifically cautions that lower AHT does not automatically mean better service.
+
+Use a release gate such as:
+
+AHT reduced by at least 15%
+First-contact resolution stays flat or improves
+Seven-day repeat contacts do not increase
+Transfers and reopen rates decline
+CSAT remains stable
+No unauthorized financial or account actions
+Every generated answer remains traceable to an approved source
+
+The strongest design is therefore AI intake + automatic case preparation + grounded decision support + controlled system actions + automatic wrap-up. A standalone chatbot addresses only the smallest part of the handling-time problem.
+
+Sources
+·
+112
+
+Genesys
+What is Average Handling Time (AHT)?
+Average handling time (AHT) is a key contact center metric that measures the average duration of a customer interaction — including talk time, hold time and ...
+
+Zendesk
+What are specialized AI agents? Use cases and examples
+2 Jul 2026 — Specialized AI agents can triage requests, execute workflows, update systems, and resolve issues without unnecessary handoffs. When issues move ...Read more
+
+Zendesk Support
+Getting started with AI features in the Zendesk Copilot add-on – Zendesk help
+June 10, 2026 — # Getting started with AI features in the Zendesk Copilot add-on ... * Decrease the time agents need to craft a response to a customer request. ... Generative AI for voice allows you to transcribe and summarize voice call recordings in Zendesk Talk. ... Use Zendesk’s AI features to quickly route tickets to the right agents the first time, saving an average of 45 seconds per ticket compared to manual triage. ... You can even give them a helping hand with just-in-time internal guidance about how to handle tricky tickets.
+
+Genesys
+A Genesys customer success story
+Along with a 20-point increase in its CX score, the Genesys product support team has seen 35% of live interactions shift to chat, a 34% reduction in routing time and three to five minutes saved per call since implementing virtual agents and Genesys Cloud™ Agent Copilot. ... Customers and engineers alike are benefiting from a 43% reduction in case escalations, a five-minute reduction in handle time with Genesys Cloud Agent Copilot, and a 34% reduction in routing time. ... The results of the Genesys support team enhancing its experience orchestration capabilities are significant, but the numbers only tell part of the story. ... Along with the cost and time savings the Genesys support team is seeing since implementing its cloud solution, customer experience scores increased 20 points, demonstrating that efficiency gains did not come at the expense of service quality.
+
+Genesys
+HSBC, a Genesys customer success story
+Like many global organisations, financial services firm HSBC was challenged by a lack of end-to-end visibility into its customer experience.Implementing the Genesys Cloud™ platform not only provided HSBC that visibility, but it’s also delivered a richness of data that has enabled the company to reduce abandonment rates by 48%, handle time by five minutes per interaction and transfers by 32%, as well as increase first-contact resolution. ... 32% reduction ... AI · Agent Copilot · Predictive routing · Workforce engagement management
+
+Genesys
+Agent Copilot demo | Genesys
+Watch the Genesys Cloud Agent Copilot demo and discover how it can transform the abilities of your customer service agents, handling rote, repetitive tasks and improving every single customer service interaction. ... * Agent Copilot users have seen results including a five minute decrease of average handle time, a 1.5 minute decrease in average hold time and a two minute decrease in after-call work time.
+
+Zendesk
+Yape enhances its CX with Zendesk AI Copilot for faster ...
+— Productivity increased by 15 percent, enabling agents to manage more cases smoothly. — Average handle time decreased by around 10 percent, improving overall ...
+
+Salesforce
+Engine resolves 50% of chat requests with agentic service | Salesforce
+Their AI agent Eva — the Engine Virtual Assistant — now delivers end-to-end support for hotel, flight, and car rental bookings across chat and voice and gives reps real-time support, unlocking personalized service that scales. ... When plans get more complicated — like rebooking hotels for a large group after a sudden change — Eva brings in a service rep and creates a case in Agentforce Service with full context, including the conversation history, customer profile, prior bookings, and recommended next steps. ... Eva also reduced the average handle time of customer support cases by 15%.
+
+Salesforce
+Wonolo agents decrease handle times 20% with AI-generated replies.
+When customers need help promoting new jobs or Wonolers need assistance with paperwork, AI-generated chat dialogue helps agents increase efficiency and reduce handle times 20%. ... With added agent confidence, Wonolo can shorten training times, build a consistent brand voice, and reduce agent turnover. ... Now, agents have a 360-degree view of customer data and the ability to resolve cases faster with Service Cloud. ... Wonolo sought a service platform that offered AI for greater agent efficiency, but didn’t feel robotic or unnatural. ... decrease in average handle time (AHT)
+
+Salesforce
+Angel One boosts customer experience with automation & collaboration
+Established in 1996 as a stockbroking firm, Angel One went fully digital in 2019, leveraging AI and data science to simplify investing. ... Salesforce automation cuts average handle time by 30%, boosting efficiency ... All service channels—including phone, email, the website, and mobile app—are seamlessly integrated on a unified platform. ... This way, ‘voice of the customer’ insights from the service team can seamlessly be shared with the product team, helping to guide and enhance product development. ... reduction in average handle time
+
+www.intercom.com
+Customer Service Platform Comparison 2026
+June 30, 2026 — Fin (Intercom) averages a 76% resolution rate across 8,000+ customers, improving approximately 1% per month over the past 24 months. ... Freddy AI Agent works only on Freshchat-supported channels, not email or phone. ... ### Which customer service platform has the highest AI resolution rate in 2026? ... Intercom offers the highest AI resolution rates, a unified AI-plus-helpdesk architecture, and proactive support tools that Zendesk lacks.
+
+www.intercom.com
+Monitor Fin’s performance with clarity and confidence | Intercom Help
+June 24, 2026 — The Support Performance dashboard brings together Fin’s core support metrics—automation rate, resolution rate, involvement rate, and CX Score—in one place. ... * Track resolution, handoffs, and customer sentiment in one view: See how often Fin fully resolves issues, where it hands off, and how customers feel about the experience. ... To view the Support Performance dashboard, go to Fin AI Agent > Analyze > Performance. ... * Displays the total number of new conversations received across all channels (e.g., Chat, Email, Android, iOS). ... * Enables tracking of how effective Fin is at handling customer conversations for the entire conversation volume.
+
+www.intercom.com
+Fin AI Agent Automation Rate | Intercom Help
+June 23, 2026 — Fin AI Agent Automation Rate is a key performance indicator (KPI) that shows what portion of your total customer support conversations are fully resolved by Fin AI Agent, without a human teammate needing to step in. ... Use Automation Rate as your headline metric in weekly or monthly business reviews to answer high-level questions about support volume and capacity: ... Fin AI Agent > Analyze > Performance: Automation Rate appears as a headline metric alongside Involvement Rate and Resolution Rate.
+
+www.zendesk.com
+What is average handle time (AHT) and how do you calculate it?
+June 16, 2026 — Average handle time (AHT) is a customer service metric that measures the average length of a customer's call. ... Average handle time (AHT) measures the average time it takes to complete a customer interaction from start to finish.
+
+support.zendesk.com
+Resources for Zendesk Copilot – Zendesk help
+June 10, 2026 — We've gathered the most helpful resources to help you quickly get started with Zendesk Copilot and begin seeing value immediately. ... * Getting started with AI features in the Zendesk Copilot add-on ... * Explore recipe: Breakdown of CSAT by customer sentiment
+
+support.zendesk.com
+Getting started with AI features in the Zendesk Copilot add-on – Zendesk help
+June 10, 2026 — # Getting started with AI features in the Zendesk Copilot add-on ... * Decrease the time agents need to craft a response to a customer request. ... Generative AI for voice allows you to transcribe and summarize voice call recordings in Zendesk Talk. ... Use Zendesk’s AI features to quickly route tickets to the right agents the first time, saving an average of 45 seconds per ticket compared to manual triage. ... You can even give them a helping hand with just-in-time internal guidance about how to handle tricky tickets.
+
+support.zendesk.com
+About agent copilot – Zendesk help
+June 10, 2026 — Agent copilot is a set of AI-powered features focused on making your agents more productive while still allowing them to provide a high level of customer service. ... Using AI-generated suggestions to respond to tickets helps agents save time and increase productivity.
+
+support.zendesk.com
+Announcing AI-generated procedure drafts for new Copilot customers – Zendesk help
+May 21, 2026 — # Announcing AI-generated procedure drafts for new Copilot customers ... If you have feedback or questions related to this announcement, visit our community forum where we collect and manage customer product feedback.
+
+www.salesforce.com
+New Research: AI Service Agents Improve Customer Satisfaction - Salesforce
+May 20, 2026 — * After they deploy AI agents, customer service organizations report that the #1 improved KPI is customer satisfaction — ranking ahead of service rep productivity, average handle time, customer retention, and first-response time.
+
+www.intercom.com
+How to use Trends to spot shifts in your support data | Intercom Help
+May 14, 2026 — Automatically find and get clear explanations for the biggest shifts in your conversation volume, Fin resolution rate, and CX Score. ... This includes spikes in Conversation volume, drops in Fin AI Agent resolution rate, or changes in the CX Score. ... Intercom uses machine learning to categorize your support conversations into meaningful Topics and Subtopics based on what customers are talking about. ... Real customer context is added
+
+www.intercom.com
+Measure customer service with AI insights built for the AI Agent era | Intercom Help
+May 14, 2026 — It uses AI to rate every conversation including short or low-context interactions, with plain-language explanations that show how customers actually felt—no surveys needed. ... By analyzing real customer conversations, it highlights the highest-impact opportunities to improve automation and increase Fin’s resolution rate faster. ... Informational | General knowledge or FAQ-style queries Fin can answer with support content | Add or improve help content
+
+www.intercom.com
+Top ten ways to optimize Fin | Intercom Help
+May 14, 2026 — Within the Fin AI Agent report, you can view content performance and check the resolution rate of your content. ... If the number in the Fin AI Agent resolved conversations column is significantly lower for a piece of content, it means the information Fin is using is not providing satisfactory answers to customers. ... Fin Guidance lets you train Fin to speak in your brand’s voice, follow your policies, and handle conversations the way you want, including: ... This means Fin will instantly translate answers to match the customer's language using your existing support content 😮
+
+en.wikipedia.org
+Artificial intelligence
+May 5, 2026 — Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence
+
+www.salesforce.com
+AI in Customer Service: Benefits, Use Cases & More | Salesforce
+May 4, 2026 — AI improves customer service efficiency by automating time-consuming tasks such as ticketing, response generation, and case routing. ... * Improved efficiency: AI can handle repetitive inquiries, allowing your customer service reps to focus on higher-value tasks like cross-selling and upselling to maximize revenue.
+
+appexchange.salesforce.com
+Reinventing customer
+March 27, 2026 — AI powered, seamless experience across the customer journey ... Reduction in averagehandling time ... http://d16cvnquvjw7pr.cloudfront.net/resources/whitepapers/Omnichannel-Customer-Service-Gap.pdf ... https://twitter.com/TemkinGroup
+
+www.salesforce.com
+salesforceElevate Your
+March 27, 2026 — Average Handle Time24% decreased ... Discover a service solution that's not just a tool, but a comprehensive platform for unparalleled customer success.EXPLORE THE #1 AI CRM ... A horizontal bar chart showing benefits and percentages: “Self-Service CSAT Increase” 52%, “Agent Retention Improvement” 40%, “Customer Retention Improvement” 30%, “Employee Productivity Increase” 26%, and “AHT Reduction” 20%.
+
+www.intercom.com
+From resolutions to outcomes: Evolving how Fin delivers value - The Intercom Blog
+March 12, 2026 — You pay when the AI resolves a customer’s problem. ... These are known as resolutions and they gave support teams a clear way to measure ROI, easily comparing the cost of AI versus human support. ... Our average resolution rate across customers has increased every month and now stands at 76%, even as Fin increasingly handles more complex queries. ... But our pricing metric only recognized value when the conversation ended in a full “AI resolution” (i.e. a human was never involved).
+
+en.wikipedia.org
+Case (singer)
+February 8, 2026 — Case Woodard (born October 4, 1971) is an American singer, songwriter, record producer and actor. He is best known for the 1990s hits " ...Read more
+
+www.zendesk.com
+Average handle time (AHT): formula & improvement tips | Zendesk India
+November 20, 2025 — Average handle time (AHT) is a customer service metric that measures the average length of a customer's call. ... Average handle time (AHT) is a common customer service metric that helps businesses understand how efficient their support teams are. ... Native, AI-assisted voice also provides human-centred, empathetic responses to various inquiries, helping customers feel at ease during their requests.
+
+en.wikipedia.org
+Customer
+May 15, 2025 — A customer (sometimes known as a client, buyer, or purchaser) is the recipient of a good, service, product, or an idea, obtained from a seller, vendor, or ...Read more
+
+appexchange.salesforce.com
+The 2025 Guide to
+November 12, 2024 — Supercharge Your Agentic AI ... devices, customer support has become ... 25% reduction in average handletime (AHT). ... by faster and more accurate service.
+
+help.salesforce.com
+How do other companies use Einstein for Service to help their businesses? | Salesforce Help
+October 31, 2024 — Iron Mountain, a global leader in information management services, implemented Einstein for Service and achieved an 8% decrease in repeat calls, decreased average handle times by 10%, and reduced chat abandoment rates by 70%. ... * High Satisfaction Rates: An impressive 85% of service agents found the AI-generated responses to be extremely helpful and accurate, contributing to an 8% reduction in repeat calls. ... * Automated Case Summaries: Upon case completion, Einstein generates detailed summaries based on conversation data and transcript history, significantly reducing the time agents spend on manual note-taking.
+web-assets.zendesk.com
+The ultimate
+March 8, 2024 — time (AHT), average call handle time (ACHT), ... more information from the customer.
+
+appexchange.salesforce.com
+068-001 - Customer story Ziggo
+August 29, 2022 — By initially reducing customer service contact hours and funneling ... immediate cost reduction could be achieved. ... investing in innovative AI technology to support their agents with ... agents with real-time, personalized suggestions to answer ... and consistency of answers, and being able to handle more ... Customer Story: Vattenfall
+
+appexchange.salesforce.com
+068-001 - Customer story Ziggo
+June 28, 2022 — to AI in customer service. ... million Over characters automated $% messenger conversations fully automated with the Assisted Intake. billion characters analyze The amount of text that huma agents used to write each year | % cost reduction on human agents by bringing down average handling time. ... None | 1 % Messenger traffic handled by Assisted Intake Increased self-servic with no human interaction needed.Customer Story: VodafoneZiggo
+
+www.intercom.com
+First Contact Resolution | Customer Service and Support Glossary - The Intercom Blog
+May 26, 2022 — First contact resolution (FCR) is a metric that measures how often your customers’ queries are resolved after their first call, email, text, or chat session with your company’s support team(s) ... If you sell a highly customizable product, for instance, where it’s difficult to offer “standard” customer support resources or self-service tools, your support personnel might deal with a larger volume of incoming requests. ... Are there places where your message is unclear, vague, or too complex? ... With a higher FCR rate, chances are both your customers and employees will feel cared for by your business.
+
+www.intercom.com
+Generative AI for Customer Support
+14 Sept 2023 — What is Generative AI for Customer Support? Learn how Gen AI can triage queries, provide instant answers, recap conversations and more.
+
+www.intercom.com
+Intercom Customers | See who trusts Intercom
+See how leading companies use Intercom and Fin AI Agent to transform their customer service. Browse customer stories, case studies, and testimonials.
+
+www.intercom.com
+Transformation in action: How AI is evolving support careers
+27 Feb 2026 — AI is changing what it means to work in support. Here's what this looks like in practice and how to prepare your team.
+
+www.intercom.com
+AI21 Labs automates 82% of its customer support thanks to ...
+96%Fin AI Agent involvement rate. 50.8%Fin AI Agent resolution rate achieved in just over a month. Anthropic case study. Read more. 96%Fin AI Agent involvement ...Read more
+
+www.intercom.com
+AI in Customer Service: The Complete
+Dec 5, 2025 — AI agents provide instant replies and can complete entire workflows, dramatically reducing time-to-resolution. Cost Efficiency. Automation ...
+
+www.intercom.com
+The hardest percentages
+14 Apr 2026 — The “rare” query accounts for over a third of total handling time. The same pattern holds for account investigations, subscription changes, and ...Read more
+
+www.intercom.com
+Smartly increased support capacity by 50% while reducing ...
+Smartly increased support capacity by 50% while reducing operational costs by 30% with Intercom's automation. With Tegan Kerr, VP, Global Customer Support ...Read more
+
+www.intercom.com
+Conversational AI for Customer Service: How It Works
+12 Oct 2023 — Conversational AI is the use of AI-based tools to automate and enhance interactions with customers. The goal is to provide faster, smoother, and more efficient ...Read more
+
+www.intercom.com
+How does Customer Experience Automation help your ...
+Sep 14, 2023 — The objective of CXA is to reduce time spent on manual tasks, increase employee productivity, and deliver seamless, personalized interactions ...
+
+www.intercom.com
+AI Customer Service: How to Get Started in 2026
+12 Oct 2023 — AI customer service is already resolving up to 80% of routine inquiries. Explore the top use cases, proven benefits, and how to get started.
+
+www.intercom.com
+Artificial Intelligence Help Desk: A Guide to Get Started
+12 Oct 2023 — Companies can deploy AI-powered solutions to reduce the time and effort it takes for customers to get a resolution, which can lead to greater ...Read more
+
+www.intercom.com
+Reporting metrics & attributes | Intercom Help
+Metrics using the Conversation created at time anchor also include conversations with no customer message — for example outbound or proactive conversations that never received a reply. ... AI Answer resolution rate | Conversation started at | The percentage of conversations where Fin AI Agent's last answer was an AI Answer, and the customer either replied with positive feedback or didn’t ask to talk to a teammate (out of all Fin AI Agent involved conversations). ... Fin AI Agent answer rate | Conversation started at | The percentage of conversations in which Fin AI Agent sends at least one answer, whether it's an AI Answer or a Custom Answer, out of all Fin AI Agent involved conversations.​An answer from Fin AI Agent is defined as any content that could potentially answer the customer's question.
+
+www.intercom.com
+AI-powered reporting & analytics for customer support teams
+They include a holistic support overview that shows human and AI support in a single report, a teammate performance report for first response times, resolution rates, and CSAT, and a conversation topics report that surfaces what customers are contacting you about. ... The holistic support overview brings human and AI support into a single report, so you can analyze volume distribution, uncover low-satisfaction drivers, and track key metrics like resolution rate, response time, and CSAT across both your AI agent and your team in the Inbox. ... The conversation topics report uses AI to organize conversations by topic automatically, so you can track tags, peak activity periods, and your most common customer issues without manual tagging.
+
+www.intercom.com
+The #1 AI Agent and next-gen Helpdesk for customer service
+Fin is the best-performing AI Agent for customer service, delivering higher-quality customer experiences and higher resolution rates than any other AI Agent. ... With an average resolution rate of 62%, Fin resolves more queries than any other AI Agent—including the most complex queries and multi-step processes like refunds, account changes, or technical troubleshooting. ... The Customer Service Suite delivers superior customer service at scale—bringing AI and human support into one connected system that continuously improves performance. ... TravelPerk Intercom enables us to provide seamless customer service with adaptable workflows, forward thinking technology and a keen interest in our business and customers needs.
+
+www.intercom.com
+AI21 Labs automates 82% of its customer support thanks to Intercom’s bots and automation
+So, AI21 Labs wanted to implement a solution that would enable the team to leverage automation to drive efficiency, host a knowledge base to empower customers to self-serve, and facilitate more seamless collaboration so their team could create stellar customer experiences. ... In fact, using a combination of Custom Bots, Resolution Bot, and Articles, AI21 Labs has been able to boost its support automation efficiency rate (or "ROAR," rate of automated resolution) to an exceptional 82%.
+
+www.zendesk.com
+AI in customer service: Benefits, uses + best practices
+Feb 26, 2026 — AI agents or chatbots can deliver 24/7 support , decreasing hold times and increasing customer satisfaction . Boosted agent efficiency: AI ...Read more
+
+www.zendesk.com
+AI in customer service: Benefits, uses + best practices
+May 19, 2026 — Define success metrics upfront, including customer satisfaction scores (CSAT) , average handle time (AHT) , resolution rate, and deflection rate ...Read more
+
+www.zendesk.com
+Global retailer NEXT boosts efficiency and savings using ...
+Zendesk helps NEXT optimize its CX platform to reduce TCO, while AI empowers advisers to deliver higher service quality and faster handle times.
+
+www.zendesk.com
+What are specialized AI agents? Use cases and examples
+2 Jul 2026 — Specialized AI agents can triage requests, execute workflows, update systems, and resolve issues without unnecessary handoffs. When issues move ...Read more
+
+www.zendesk.com
+What are AI customer service agents? Benefits and use ...
+May 7, 2026 — Learn what AI customer service agents are, how they work, and how to deploy them to improve CSAT, speed resolutions, and scale support.
+
+www.zendesk.com
+AI Agents for Customer Service
+Deploy AI agents that resolve up to 80% of customer interactions. Automate service and improve every outcome—start your free trial.
+
+www.zendesk.com
+13 ways AI will improve the customer experience in 2026
+Jan 15, 2026 — Integrating AI into your customer experience can significantly reduce operational costs by automating low-value tasks, deflecting inbound ...Read more
+
+www.zendesk.com
+What is average handle time (AHT) and how do you ...
+Jun 16, 2026 — Average handle time (AHT) may vary based on your industry and preferred communication channels. Learn how to calculate and improve AHT, ...
+
+www.zendesk.com
+Yape enhances its CX with Zendesk AI Copilot for faster ...
+— Productivity increased by 15 percent, enabling agents to manage more cases smoothly. — Average handle time decreased by around 10 percent, improving overall ...
+
+www.zendesk.com
+59 AI customer service statistics for 2026
+Jan 12, 2026 — Discover how AI is revolutionizing customer support with these key statistics and insights. Learn about the benefits AI brings to customer ...
+
+www.zendesk.com
+Top 22 benefits of chatbots for businesses and customers
+Jan 13, 2026 — Zendesk AI agents helped Photobucket trim first resolution time by 17 percent. Customers want fast and easy service, even during peak hours.Read more
+
+www.zendesk.com
+Customer satisfaction: What it is and why it matters
+Apr 28, 2026 — Quality assuranceImprove your service overtime with automatic human and AI agent scoring ... Average handle time (AHT) is a customer service ...Read more
+
+www.zendesk.com
+AI chatbot use cases for customer service
+Mar 23, 2026 — AI chatbots improve customer service by reducing wait times and increasing availability. They respond instantly and provide support 24/7 without ...Read more
+
+www.zendesk.com
+AI service quality metrics that matter for AI-powered support
+Jun 24, 2026 — AI can reach ~70–90% FCR. Rates below ~60% suggest responses without resolutions. A good AI autonomous resolution rate depends on use case ...
+
+www.zendesk.com
+AI for customer service & support | Zendesk AI platform | Zendesk India
+Image: An agent is assisted by copilot while responding to a customer requesting to apply priority shipping to their order. ... decrease in average handling time ... AI improves customer satisfaction through fast response times, quick ticket resolution and personalised support. ... Generative AI features in Zendesk are currently powered by OpenAI (using zero data retention endpoints) or models hosted on Microsoft Azure, Amazon Bedrock or Google Cloud Platform (where the model provider never has access to prompts or outputs).
+
+www.zendesk.com
+Zendesk copilot | Proactive AI assistant for customer service | Zendesk India
+> “Copilot has cut handling time and boosted response rates. ... > “Zendesk AI has changed the way we speak to our customers, because now we can actually match their tone in conversation, whether they like to have fun using emojis or prefer the conversation to be more formal.” ... Copilot is the only proactive AI assistant designed for your entire team. ... AI agents are designed to be the first point of contact, handling customer conversations end-to-end.
+
+www.zendesk.com
+Zendesk Copilot | Proactive AI Assistant for Customer Service
+> “Copilot has cut handle time and boosted response rates. ... > “Zendesk AI has changed the way we speak to our customers, because now we can actually match their tone in conversation, whether they like to have fun using emojis or prefer the conversation to be more formal.” ... AI agents are designed to be the first point of contact, handling customer conversations end-to-end.
+
+www.genesys.com
+Four real-world AI use cases of customer experience success
+Apr 16, 2025 — Its agents handle around 80,000 monthly calls, plus email, text and ... average wait time by 25% and decreased average handle time by 3%.
+
+www.genesys.com
+Practical AI use cases to drive customer experience success
+17 Dec 2024 — The company has reported a 15% handle-time reduction from leveraging AI-powered routing and a 29% increase in queries resolved without an ...Read more
+
+www.genesys.com
+What is Average Handling Time (AHT)?
+Average handling time (AHT) is a key contact center metric that measures the average duration of a customer interaction — including talk time, hold time and ...
+
+www.genesys.com
+Lower Handle Time by 25%—Without Sacrificing ...
+Mar 7, 2019 — These solutions improve call flows, shorten search times and provide agents with systems that support a more efficient process.
+
+www.genesys.com
+How agent-assist tools improve digital customer interactions
+To gauge the effectiveness of Agent-assist, teams should track a mix of operational and experiential metrics. These may include average handle time, first- ...
+
+www.genesys.com
+Customer Experience Success Stories
+AI and automation Agent assist/agent copilot ・ reduces IT costs by 70% while ・ support with agentic AI, reducing costs by 13% a 20% reduction in operational ...
+
+www.genesys.com
+AI ushers in a new era for the agent experience
+Oct 4, 2024 — DeChellis recommends showing the benefits of AI through measures like reduced average handle time and time saved due to auto-summarisation.
+
+www.genesys.com
+5 Ways to Leverage AI and Agent-Assist to Improve ...
+19 May 2020 — By corresponding with the needs of your employees, agent-assist ensures an effective 30% reduction of the average call handle time. Connect ...Read more
+
+www.genesys.com
+Reinventing customer experience in the cloud
+With Genesys Cloud, CallPageboy is able to increase agent efficiency and engagement — reducing handle time by 20%.
+
+www.genesys.com
+A Genesys customer success story
+Customers and engineers alike are benefiting from a 43% reduction in case escalations, a five-minute reduction in handle time with Genesys Cloud Agent Copilot ...
+
+www.genesys.com
+Using Call Center Metrics for Quality Assurance
+Sep 29, 2021 — But the impact of average handle time (AHT), for example, on your overall business goals isn't always clear. You need to consider this when ...Read more
+
+www.genesys.com
+A Genesys customer success story
+Along with a 20-point increase in its CX score, the Genesys product support team has seen 35% of live interactions shift to chat, a 34% reduction in routing time and three to five minutes saved per call since implementing virtual agents and Genesys Cloud™ Agent Copilot. ... Customers and engineers alike are benefiting from a 43% reduction in case escalations, a five-minute reduction in handle time with Genesys Cloud Agent Copilot, and a 34% reduction in routing time. ... The results of the Genesys support team enhancing its experience orchestration capabilities are significant, but the numbers only tell part of the story. ... Along with the cost and time savings the Genesys support team is seeing since implementing its cloud solution, customer experience scores increased 20 points, demonstrating that efficiency gains did not come at the expense of service quality.
+
+www.genesys.com
+Agent Copilot demo | Genesys
+Watch the Genesys Cloud Agent Copilot demo and discover how it can transform the abilities of your customer service agents, handling rote, repetitive tasks and improving every single customer service interaction. ... * Agent Copilot users have seen results including a five minute decrease of average handle time, a 1.5 minute decrease in average hold time and a two minute decrease in after-call work time.
+
+www.genesys.com
+Agent Copilot demo | Genesys
+Watch the Genesys Cloud Agent Copilot demo and discover how it can transform the abilities of your customer service agents, handling rote, repetitive tasks and improving every single customer service interaction. ... * Agent Copilot users have seen results including a five-minute decrease in average handle time, a 1.5-minute decrease in average hold time, and a two-minute decrease in after-call work time.
+
+www.genesys.com
+Eir, a Genesys customer success story
+Agents are saving up to a minute per call with Agent Copilot’s auto-summarization and wrap-up code capabilities, and customer effort scores have improved by 63%. ... in average handle time ... We’ve seen a reduction of nearly one minute on voice interactions.”
+
+www.genesys.com
+HSBC, a Genesys customer success story
+Like many global organisations, financial services firm HSBC was challenged by a lack of end-to-end visibility into its customer experience.Implementing the Genesys Cloud™ platform not only provided HSBC that visibility, but it’s also delivered a richness of data that has enabled the company to reduce abandonment rates by 48%, handle time by five minutes per interaction and transfers by 32%, as well as increase first-contact resolution. ... 32% reduction ... AI · Agent Copilot · Predictive routing · Workforce engagement management
+
+www.genesys.com
+HSBC, a Genesys customer success story
+Like many global organisations, financial services firm HSBC was challenged by a lack of end-to-end visibility into its customer experience.Implementing the Genesys Cloud™ platform not only provided HSBC that visibility, but it’s also delivered a richness of data that has enabled the company to reduce abandonment rates by 48%, handle time by five minutes per interaction and transfers by 32%, as well as increase first-contact resolution. ... 32% reduction ... AI · Agent Copilot · Predictive routing · Workforce engagement management
+
+www.genesys.com
+Aterian, a Genesys customer success story
+Customers now receive more empathic responses to inquiries about any one of thousands of products, and agents can resolve those inquiries faster — with Agent Copilot recommending solutions and handling post-call work, reducing email handle time by an average of 7%. ... 65% reduction ... Agent Copilot · Email · Voice services ... The AI model parses product manuals into both customer-facing FAQs and agent-facing support materials.
+
+www.genesys.com
+AI Contact Center Solutions: Benefits and How They Work | Genesys
+It’s more than the solution we offer; it’s making sure we orchestrate a world-class experience for our customers,” said Dominic LoBosco, SVP of Customer Support at Genesys. ... Customers and engineers alike are benefiting from a 43% reduction in case escalations, a five-minute reduction in handle time with Genesys Cloud Agent Copilot and a 34% reduction in routing time.
+
+www.genesys.com
+Ein Kundenerfolgsbericht von Genesys
+KI und Automatisierung · Agent Copilot · E-Mail · Sprach- und Textanalysen · Virtuelle Agenten · Web-Messaging · Workforce Management ... Genesys Cloud AI Studio und AI Guides ermöglichen es dem Team, KI-Agenten zu nutzen, um die eigenen Arbeitsabläufe zu vereinfachen und gleichzeitig die Customer Journey zu optimieren. ... Mit einer prägnanten, von KI-Agenten erstellten Zusammenfassung wird die Zeit, die Teamleiter für die Überprüfung von Interaktionen benötigen, voraussichtlich von etwa 10 Minuten auf weniger als eine Minute sinken, was die Überprüfungszeit um fast 100 % reduziert – außer in Fällen, die eine zusätzliche Bewertung erfordern.
+
+www.genesys.com
+ENGIE Australia & New Zealand, a Genesys customer success story
+Since implementing the Genesys Cloud™ platform, the multinational utility company has seen a 40% reduction in manual effort, a 75% improvement in Net Promoter Score, and a 120% reduction in customer complaints. ... Agent Copilot · Gamification · Predictive engagement · Quality management · Speech and text analytics · Supervisor Copilot and Virtual Supervisor · Web messaging · Workforce engagement management ... So, when senior executives at the company discovered that time-consuming manual processes and workflow inefficiencies were impacting agent productivity, they devised a strategic plan to eliminate these issues while improving employee engagement and the customer experience.
+
+www.genesys.com
+Un caso cliente di successo Genesys
+Oltre a un aumento di 20 punti del punteggio fronte CX, il team di supporto prodotti Genesys ha osservato uno spostamento del 35% delle interazioni live verso le chat, una riduzione del 34% nei tempi di routing e un risparmio di tre-cinque minuti per chiamata dal momento dell’implementazione di agenti virtuali e di Genesys Cloud™ Agent Copilot. ... La priorità data al miglioramento delle funzionalità di orchestrazione dell’esperienza per il team di assistenza tecnica ha già portato numerosi vantaggi Tra questi figurano un aumento di 20 punti nel punteggio della Customer Experience, un ROI complessivo di 9,8 volte superiore grazie a Genesys Cloud AI e un risparmio di 157.000 ore di lavoro in tre anni.
+
+www.genesys.com
+Genesys : la success story
+IA et automatisation · Agent Copilot · E-mail · Analyses vocales et textuelles · Agents virtuels · Messagerie web · Gestion des effectifs ... Avec ces rapports plus succincts générés par l’IA agentique, le temps nécessaire aux superviseurs pour examiner les interactions devrait passer d’environ 10 minutes à moins d’une minute, réduisant ainsi le temps de révision de près de 100 % – sauf dans les cas nécessitant une évaluation supplémentaire.
+
+www.case.org
+CASE: Homepage
+CASE is the world leader in helping colleges, universities, and schools make data-informed decisions. Institutions of any size, type, or location around the ...Read more
+
+appexchange.salesforce.com
+FINNAIR - CASE STUDY
+Ultimate.ai is a customer service automation platform. We help agents work ... reduction in average handle time from 631s to 482s, and a www.ultimate.ai.Read more
+
+www.salesforce.com
+AI in Customer Service: Everything You Need to Know
+AI in customer service is transforming how businesses interact with their customers, enabling faster, more accurate, and deeply personalised support.Read more
+
+www.salesforce.com
+Salesforce: The #1 Agentic AI CRM | Salesforce
+Salesforce is the #1 AI CRM, helping companies become Agentic Enterprises where humans and agents drive success together through a unified AI, data, ...
+
+www.salesforce.com
+AI Customer Service Agents
+24/7 availability: AI customer service agents are available around the clock, ensuring customer inquiries are addressed quickly.
+
+www.salesforce.com
+Agentforce in Action: Customer Success Stories
+4 Aug 2025 — Since launch, Agentforce has reduced average handle time by 15%, and ... This will reduce average response times, facilitating more efficient and ...Read more
+
+www.salesforce.com
+Companies Unlocking Data, Improving Business Results ...
+29 Aug 2024 — Live chat usage has gone up 450% since launch, and Heathrow has seen a 27% reduction in average call time handling. Heathrow's greater ...Read more
+
+www.salesforce.com
+Iron Mountain achieves peak productivity with Einstein AI
+The Challenge. Manual orders and case resolution were slowing down customer support ... decrease in average handle times. 70 %. decrease in chat abandoment rates ...Read more
+
+www.salesforce.com
+How Companies Are Embracing Salesforce AI and Agents ...
+Aug 29, 2024 — Live chat usage has gone up 450% since launch, and Heathrow has seen a 27% reduction in average call time handling. Heathrow's greater ...Read more
+
+www.salesforce.com
+Angel One boosts customer experience with automation & ...
+Salesforce automation cuts average handle time by 30%, boosting efficiency · Synchronised teamwork delights customers, enables fast paced software releases.Read more
+
+www.salesforce.com
+Watch: 93% of Service Professionals Save Time with AI
+Watch: 93% of Service Professionals Save Time with AI. With an expectation to contribute even more to revenue — all while case volume rises — ...
+
+www.salesforce.com
+Engine resolves 50% of chat requests with agentic service | Salesforce
+Their AI agent Eva — the Engine Virtual Assistant — now delivers end-to-end support for hotel, flight, and car rental bookings across chat and voice and gives reps real-time support, unlocking personalized service that scales. ... When plans get more complicated — like rebooking hotels for a large group after a sudden change — Eva brings in a service rep and creates a case in Agentforce Service with full context, including the conversation history, customer profile, prior bookings, and recommended next steps. ... Eva also reduced the average handle time of customer support cases by 15%.
+
+www.salesforce.com
+Angel One boosts customer experience with automation & collaboration
+Established in 1996 as a stockbroking firm, Angel One went fully digital in 2019, leveraging AI and data science to simplify investing. ... Salesforce automation cuts average handle time by 30%, boosting efficiency ... All service channels—including phone, email, the website, and mobile app—are seamlessly integrated on a unified platform. ... This way, ‘voice of the customer’ insights from the service team can seamlessly be shared with the product team, helping to guide and enhance product development. ... reduction in average handle time
+
+www.salesforce.com
+Wonolo agents decrease handle times 20% with AI-generated replies.
+When customers need help promoting new jobs or Wonolers need assistance with paperwork, AI-generated chat dialogue helps agents increase efficiency and reduce handle times 20%. ... With added agent confidence, Wonolo can shorten training times, build a consistent brand voice, and reduce agent turnover. ... Now, agents have a 360-degree view of customer data and the ability to resolve cases faster with Service Cloud. ... Wonolo sought a service platform that offered AI for greater agent efficiency, but didn’t feel robotic or unnatural. ... decrease in average handle time (AHT)
+
+www.salesforce.com
+AI agents reply to LY Corporation’s service emails, reducing rep burnout. | Salesforce
+LY Corporation’s contact center comprises seven service locations with 700 front-line customer service reps, together handling 3.3 million inquiries each year via email, phone, and chat. ... All messages are still captured for sentiment analysis, and customers receive a polite response explaining that live assistance isn’t immediately available while offering alternative channels for support. ... “Our message was never ‘AI is taking the jobs you do now,’ but rather, ‘AI will handle the things you couldn’t get to, so you can focus on higher-level customer experiences." ... Agentforce pulls from over 500 knowledge articles indexed in Agentforce Service, along with real-time customer data from CSHUB, LY Corporation’s internal data hub connected via a secure MuleSoft API. ... Customer Story
+
+www.salesforce.com
+Croma delivers consistent service that wins customer loyalty - Salesforce IN
+Customers contact Croma for various reasons - such as product or store location queries, installation follow-ups, and complaints —  on the phone, through WhatsApp, email, or social media. ... This streamlining and automation of service processes has made call centre agents more productive, and reduced average handling time (AHT) by 9%. ... “The service we deliver to our customers is what differentiates us beyond the products that we offer,” says Shivmangal Barai, Head of Customer Service, Croma .
+
+www.salesforce.com
+Learn how reMarkable rolled out agent-first customer service and employee IT support in weeks — not months. | Salesforce
+The company launched Mark, an AI customer service agent that now handles 37% of support cases and matches human agents in customer satisfaction.For internal teams, a second agent, Saga, engages with employees directly in Slack to handle IT requests like onboarding and troubleshooting, freeing up the IT team for higher-value work. ... Customer Story ... Step one was having reMarkable’s customer service team round up 40–50 of the support questions they answer most often. ... This sparked a focused effort to improve the quality and structure of their data using an AI-driven process to enhance keyword matching.
+
+www.salesforce.com
+Algo cuts service call times by 80% with Einstein 1 Service.
+Rather than have agents waste time searching through knowledge articles to find answers, RAG uses AI to automatically retrieve the most relevant information to a particular customer question. ... Agents can dive right into real-world customer scenarios, using AI guidance to grasp the nuances of Algo's products and handle customer interactions with a 90% accuracy rate. ... reduction in service call resolution times
+
+www.salesforce.com
+Fisher & Paykel delivers luxury service with Agentforce and Data Cloud. | Salesforce UK
+Self-service rates will soar to 65% with AI agent-guided troubleshooting powered by unified data. ... reduction in call handle times ... Steady growth and a focus on exceptional service highlighted the need for an always-on customer support model. ... Finding the right answers in a massive knowledge base of over 10,000 articles took time.
+
+www.salesforce.com
+Fisher & Paykel delivers luxury service with Agentforce and Data Cloud. | Salesforce
+reduction in call handle times ... Steady growth and a focus on exceptional service highlighted the need for an always-on customer support model. ... "We’re better off investing our time and effort into building better products, better connected experiences, and delivering superior customer experiences, rather than building teams to DIY AI," said Rudi Khoury, Chief Digital Officer.
+
+www.casece.com
+swift, smooth, smart machines
+CASE has a full line of construction-grade small articulated loaders to help you load, sweep, rake,

@@ -1,0 +1,36 @@
+Platform: Google
+Query ID: Q017
+Query: AI customer service platform for logistics companies
+Collected: 2026-07-29
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+
+Response (visible main)
+Featured snippet — Platform Summary Table
+| Vendor | Certifications | Accuracy / Resolution |
+| Zendesk | SOC 2 Type II, ISO 27001, HIPAA, PCI | Up to ~80% automation (marketed) |
+| Ada | SOC 2 Type II, ISO 27001, GDPR, HIPAA | 70%+ automation claimed |
+| DigitalGenius | SOC 2, GDPR | High ecommerce automation |
+| Gorgias | SOC 2 Type II, GDPR, HIPAA available | Resolution-based automation |
+
+Visible results:
+- Fini AI: AI Customer Support for Travel & Logistics: 7 Platforms.
+- Text, Inc.: 10 Top AI Customer Service Platforms for Logistics. They automate tracking, optimize delivery routes, manage order updates, and connect warehouse managers, drivers, and customers through one system.
+- NICE: AI-driven customer service for logistics uses AI to automate interactions, boost supply-chain visibility, and optimize operations.
+- Raft: AI and logistics platform for freight forwarders and customs brokers; automates workflows, cuts costs, and scales efficiently.
+- WNS: AI-powered support helps freight-forwarding companies automate shipment tracking requests, booking updates, documentation inquiries, and customer communication.
+- DreamzTech: AI-powered support platform for real-time engagement, shipment tracking, and service automation.
+- Aide: agentic AI resolves shipment status, carrier exceptions, and scheduling inside shared inboxes used by 3PL teams.
+
+Visible URLs:
+https://www.usefini.com/guides/ai-customer-support-travel-logistics-parcel-freight
+https://www.text.com/blog/ai-chatbots-for-logistics/
+https://www.nice.com/glossary/ai-driven-customer-service-for-logistics
+https://raft.ai/
+https://www.aiagentsacademy.ai/blog/best-ai-customer-service-platforms-logistics-2026
+https://www.wns.com/industries/shipping-logistics/intelligent-customer-operations
+https://www.dreamztech.com/ai-powered-customer-service-platform-for-logistics-and-delivery-optimization/
+https://assistents.ai/blogs/best-ai-agents-for-logistics-companies
+https://www.getmyai.ai/blog/logistics-support-chatbot-for-enterprises/
+https://aide.app/glossary/what-is-ai-customer-service-for-logistics

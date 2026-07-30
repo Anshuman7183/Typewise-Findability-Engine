@@ -1,0 +1,10 @@
+Platform: Claude
+Query ID: Q018
+Query: Multilingual AI customer support for European businesses
+Collected: 2026-07-30
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Response (visible main)
+Europe has 24 official EU languages plus regional languages. Businesses face German, French, Italian, Spanish, Dutch, Polish and Portuguese demand, GDPR, EU AI Act transparency and data-residency requirements. Core approaches are LLM agents with RAG per language, translation layers that are cheaper but lose idiom/tone/legal nuance, native multilingual models, and hybrid human-AI with human review and escalation. Handle Sie/du and vous/tu localization, disclose AI use, check EU-hosted inference and GDPR DPAs, and test lower-resource locales more heavily. No vendors were substantively recommended; Claude used Claude, GPT, Mistral and finance/healthcare examples as general technology context.
+Generated follow-up suggestions were retained but not selected.

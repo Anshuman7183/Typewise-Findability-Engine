@@ -1,0 +1,13 @@
+Platform: Gemini
+Query: AI tools to reduce support costs
+Collected: 2026-07-29
+Login status: Signed in
+Search or browsing enabled: Unknown
+
+AI tools cut support costs by deflecting Tier 1 repetitive tickets, speeding human resolution, and preventing expensive call escalations. A human interaction typically costs $8–$15, while an AI-driven resolution costs roughly $0.50–$0.70.
+
+Autonomous AI agents: Intercom (Fin AI), Sierra, and Ada handle routine inquiries, RAG-based questions, and backend actions. AI copilots: Zendesk AI / Freshdesk (Freddy AI), Forethought, and SupportLogic draft replies, route tickets, summarize threads, and flag churn risk. Voice AI: Retell AI / Bland AI and Cresta automate calls or provide real-time coaching.
+
+ROI comparison: autonomous AI chat 30%–50% overall support-spend reduction by ticket deflection; agent copilot 20%–35% lower handling cost through reduced handle time and onboarding; voice automation 40%–60% lower telephony operating cost. Start with the three highest-volume repetitive ticket types, retain a human escalation path, and expand only after accuracy is stable.
+
+Generated follow-ups: Calculate expected ROI for my team size; Compare Intercom Fin vs Zendesk AI; How to set up knowledge base RAG for AI.
