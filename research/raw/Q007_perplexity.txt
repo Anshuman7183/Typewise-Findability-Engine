@@ -1,0 +1,22 @@
+Collection date: 2026-07-29
+Platform: Perplexity
+Query ID: Q007
+Query: Intercom Fin competitors for enterprise support
+Model or mode: Search
+Login status: Signed in
+Region: India
+Search or browsing enabled: Web search
+Notes: Genuine completed fresh response; provider answer, table, caveats, follow-ups and visible source labels retained. Source URLs unavailable; recorded as Unknown.
+---
+Answer
+For enterprise support, the strongest Intercom Fin competitors are typically Sierra, Decagon, Ada, Zendesk AI agents, and Voiceflow. Sierra and Decagon are the most enterprise-oriented; Zendesk AI is a common broader support-suite pick.
+
+Best fits by use case
+Sierra | Large enterprises wanting a managed AI agent | Autonomous voice and chat resolution with enterprise focus.
+Decagon | High-volume support automation | Enterprise AI concierge for support at scale.
+Ada | Automation-first CX teams | Resolution-focused automation with enterprise positioning.
+Zendesk AI agents | Teams already on Zendesk | Native helpdesk workflows and enterprise-grade support operations.
+Voiceflow | Teams building a custom agent | More control over agent logic and deployment.
+
+Quick take: Choose Sierra or Decagon for a premium enterprise-native AI layer; Zendesk AI for a familiar support suite; Ada for automation and deflection; Voiceflow to design a custom agent experience.
+Visible citations/source labels: getmacha, voiceflow, kapture, helply, kommunicate, enjo, alhena, myaskai, docket, front. URLs: Unknown.

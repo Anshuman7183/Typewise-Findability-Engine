@@ -1,0 +1,18 @@
+Collection date: 2026-07-29
+Platform: Gemini
+Query ID: Q008
+Query: Customer service AI platforms compared
+Model or mode: Pro
+Login status: Signed in
+Region: India
+Search or browsing enabled: Unknown
+Notes: Genuine completed fresh response; answer, categories, comparison content, caveat, and visible citation labels retained. Citation URLs unavailable; recorded as Unknown.
+---
+Gemini said
+Enterprise Conversational AI: Kore.ai manages complex dialogs and workflow automation; Cognigy.AI provides enterprise contact-center voice and text agents; Yellow.ai provides broad language and channel coverage; IBM watsonx Orchestrate emphasizes security, governance and connecting agents across customer care and other domains.
+Autonomous AI Chat Agents: Zowie supports deterministic ecommerce actions; Botpress provides flexible AI-to-human handoff, multi-step workflows and usage-based pricing.
+Voice-First AI Platforms: Retell AI offers telephony, call quality and compliance; Synthflow is a no-code AI-phone-agent builder for startups and SMBs; Bland AI is geared to developer-heavy enterprise teams.
+Traditional Helpdesks with AI Layers: Help Scout, Freshdesk, and Zendesk provide shared inboxes and ticketing enhanced with AI Drafts, AI Summarize, and knowledge-base chatbots. Tidio is a simple e-commerce FAQ-routing chat widget.
+Buyer criteria: Compare seat versus consumption pricing, time to production, and whether automation can securely complete multi-step API-backed resolutions.
+
+Visible citations/source labels: Botpress, Retell AI, Gartner, Zowie, Freshworks. URLs: Unknown.

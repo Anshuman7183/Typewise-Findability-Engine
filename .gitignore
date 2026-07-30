@@ -1,27 +1,30 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
 venv/
 env/
-.pytest_cache/
 .mypy_cache/
 .coverage
 
-# Streamlit and environments
-.streamlit/secrets.toml
+# Local configuration and secrets
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
 
-# IDE and operating system files
+# Local tooling and operating-system files
+*.log
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Generated outputs only
+# Archived local Git metadata
+.git_backup_20260730/
+
+# Generated outputs are ignored by default, except deterministic final deliverables.
 outputs/*
 !outputs/.gitkeep
-
-# Raw research may contain copied, session-specific result text.
-research/raw/*
-!research/raw/.gitkeep
+!outputs/final_*

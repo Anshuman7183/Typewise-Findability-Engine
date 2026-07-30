@@ -1,0 +1,51 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q015
+Query: How to automate repetitive customer-service requests
+Model or mode: Claude Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Not enabled
+Notes: Genuine complete exact-query response; no citation URLs or citation labels were visible. No follow-up submitted.
+---
+Automating repetitive customer-service requests usually works best as a layered approach — start simple, add intelligence where it pays off. Here's how to think about it:
+
+1. Identify what's actually repetitive
+Pull data from your helpdesk (tickets, chat logs) and bucket requests by type. Typically 20% of request types cover 60-80% of volume — password resets, order status, refund requests, “where is my shipment,” basic how-to questions, etc.
+
+2. Match automation type to request type
+Self-service / deflection (no human needed)
+FAQ pages, knowledge base articles
+Chatbots for well-defined, low-ambiguity questions (order tracking, business hours, return policy)
+Account self-service (password reset, subscription changes, billing updates)
+
+Templated responses (human still involved, but faster)
+Canned replies / macros in your helpdesk (Zendesk, Freshdesk, Intercom, Help Scout all support these)
+Snippets triggered by keywords in the incoming message
+
+Workflow automation (routing & actions, not just replies)
+Auto-tagging and routing tickets based on keywords or sentiment
+Triggers: “refund request” + order under $50 → auto-approve and close
+Auto-escalation rules (SLA breaches, negative sentiment, VIP customers)
+
+AI-driven automation
+LLM-based ticket triage/summarization before it hits an agent
+AI chat agents that handle full conversations for narrow, well-scoped intents (not everything — narrow scope keeps accuracy high)
+AI drafting responses for agents to review/send, rather than fully autonomous replies (safer starting point)
+
+3. Tooling options
+Helpdesk-native automation: Zendesk Triggers/Macros, Freshdesk Scenario Automations, Intercom Workflows — good starting point if you already use one of these
+No-code connectors: Zapier, Make, n8n — glue between your helpdesk, CRM, and other tools
+Dedicated AI support agents: Intercom Fin, Zendesk AI, Ada, Decagon — for building conversational deflection
+Custom: API + LLM if you need something the above don't support (e.g., integrating with a proprietary internal system)
+
+4. Rollout approach that avoids breaking things
+Automate the highest-volume, lowest-ambiguity request first (usually order status or password reset)
+Keep a human-in-the-loop / easy escalation path for anything the automation isn't confident about
+Track deflection rate and CSAT together — automation that saves time but tanks satisfaction isn't a win
+Expand scope gradually as you build confidence in accuracy
+
+If you tell me what tools you're already using (helpdesk platform, ticket volume, whether you want full automation vs. agent-assist), I can get more specific about what setup would fit best.
+
+Visible citations:
+None visible

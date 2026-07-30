@@ -1,0 +1,24 @@
+Collection date: 2026-07-30
+Platform: Gemini
+Query ID: Q019
+Query: AI support automation for e-commerce companies
+Model or mode: Gemini response
+Login status: Signed in
+Region: Unknown
+Capture status: Complete visible response
+
+AI support automation in e-commerce has evolved beyond simple decision-tree chatbots. Modern e-commerce platforms deploy action-oriented AI agents connected directly to store backend systems like Shopify, WooCommerce, and ERPs to resolve customer requests autonomously. Gemini stated 60% to 80% of support ticket volume consists of repetitive transactional requests.
+
+Core workflows: real-time order tracking and carrier updates; returns and exchanges with eligibility checks, labels, store credit or replacements; order modifications; presales sizing, compatibility and stock guidance; and subscription changes.
+
+Leading Platforms Compared
+Gorgias AI | Native Shopify helpdesk integration; exchanges, discount codes, and order edits.
+Fini AI | Reasoning-first engine; real-time API actions with strict audit logs.
+Intercom Fin | Omnichannel chat, email, voice, and complex ticket routing.
+Tidio (Lyro) | Fast setup, budget-friendly pricing, and FAQ resolution.
+
+Guardrails: do not guess on financial or logistical details; define explicit refund and order-edit limits; redact payment and personal information; pass ambiguous matters to a human with context intact; monitor escalation transcripts and knowledge quality.
+
+Integrated systems shown: Shopify, BigCommerce, AfterShip, ShipStation, Loop Returns, Returnly, Klaviyo, Recharge, Bold Subscriptions, and WMS. These are integration-only mentions.
+Generated follow-ups: Compare Gorgias AI vs Intercom Fin for Shopify; Build an AI support escalation matrix; Calculate ROI for e-commerce AI support automation.
+Notes: Complete exact-query response. No target-vendor mention was visible.

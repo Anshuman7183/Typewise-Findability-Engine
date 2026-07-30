@@ -1,0 +1,24 @@
+Collection date: 2026-07-29
+Platform: Gemini
+Query ID: Q007
+Query: Intercom Fin competitors for enterprise support
+Model or mode: Pro
+Login status: Signed in
+Region: India
+Search or browsing enabled: Unknown
+Notes: Genuine completed fresh response; answer, table, headings, caveats, and visible citation labels retained. Citation URLs unavailable; recorded as Unknown.
+---
+Gemini said
+Intercom Fin is recognized as an autonomous support agent. Enterprise teams consider alternatives because of Fin’s per-resolution pricing and Intercom ecosystem lock-in.
+Platform | Best Enterprise Use Case | Typical Pricing Model
+Ada | Multilingual, high-volume self-service | Custom / Usage-based
+Salesforce Agentforce | Salesforce Service Cloud environments | Per-conversation + licensing
+Zendesk AI | High-volume, omnichannel ticketing | Suite seat + per-resolution
+IBM watsonx | Regulated industries (security/governance) | Custom enterprise
+Kustomer | Unified customer profiles (B2B) | Per-seat plus AI add-ons
+Ada: No-code AI automation for global multilingual self-service; usage-based enterprise pricing.
+Salesforce Agentforce: Native CRM agent for complex workflows and Salesforce actions.
+Zendesk AI: Ticket-first case management, scale, structured workflows and reporting; its capabilities are described as bolstered by Forethought.
+IBM watsonx and Cognigy.AI: Governance-heavy and voice/contact-center alternatives.
+Kustomer: Unified profiles and multi-touchpoint customer context.
+Visible citations/source labels: Richpanel, Kapa.ai, Robylon AI, Front, Kapture CX and Gartner. URLs: Unknown.

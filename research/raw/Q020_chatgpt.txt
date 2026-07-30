@@ -1,0 +1,31 @@
+Collection date: 2026-07-30
+Platform: ChatGPT
+Query ID: Q020
+Query: AI customer service platform with CRM integrations
+Model or mode: ChatGPT search
+Login status: Signed in
+Region: Unknown
+Capture status: Complete visible response
+
+Best AI customer-service platforms with CRM integrations
+
+The right choice depends on whether you want AI native to your CRM or an AI layer that works across several existing systems.
+
+| Platform | CRM/integration strength | Best fit |
+| Typewise | Positions itself as a CRM-agnostic AI orchestration layer with 200+ integrations. It can read from and write to CRM, ERP, ITSM, billing, commerce, and knowledge systems, with APIs, webhooks, MCP connectivity, approvals, and human review. | Enterprises with multiple CRMs, legacy systems, multilingual service, or strict human oversight |
+| Salesforce Service Cloud + Agentforce | AI, service cases, customer records, workflows, knowledge, sales data, and reporting remain inside the Salesforce ecosystem. | Companies already using Salesforce as their customer-data system of record |
+| HubSpot Service Hub + Breeze | Customer-service agents operate directly on HubSpot CRM data. HubSpot also documents a native Salesforce integration for Service Hub Professional and Enterprise. | SMB and mid-market teams already using HubSpot for marketing and sales |
+| Intercom + Fin | Fin can be added to Intercom or connected to platforms such as Salesforce, HubSpot and Freshworks, while preserving the existing support workflow and handoff rules. APIs support less standard environments. | SaaS and digital businesses wanting strong conversational automation without a complete platform migration |
+| Zendesk AI | Particularly strong when Zendesk remains the helpdesk. Its Salesforce integration exposes CRM data to support agents and can synchronize customer and ticket information between systems. | Mature ticket-based support organizations with extensive app and workflow requirements |
+| Ada | Connects with Salesforce, HubSpot, Microsoft Dynamics, Zendesk, Freshdesk and custom backends to retrieve customer context, automate actions and hand conversations to human agents. | Unknown |
+
+Visible citations and URLs:
+https://www.typewise.app/?src=aidepot.co&utm_source=chatgpt.com
+https://www.salesforce.com/in/service/cloud/?utm_source=chatgpt.com
+https://www.hubspot.com/products/artificial-intelligence?utm_source=chatgpt.com
+https://www.intercom.com/help/en/articles/10118495-fin-for-platforms-explained?utm_source=chatgpt.com
+https://support.zendesk.com/hc/en-us/articles/4408821555482-Connecting-your-Salesforce-organization-to-Zendesk?utm_source=chatgpt.com
+https://www.ada.cx/platform/?utm_source=chatgpt.com
+
+Visible UI also showed Searched 12 websites and Searching www.typewise.app. ChatGPT caution: ChatGPT can make mistakes. Check important info.
+Notes: Complete exact-query response. No follow-up was sent.

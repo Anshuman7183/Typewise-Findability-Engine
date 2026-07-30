@@ -1,0 +1,21 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q013
+Query: How to reduce customer service handling time with AI
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Disabled
+Notes: generic_guidance. Complete exact-query guidance retained; generated follow-up is not a vendor recommendation.
+---
+Prioritized tactical solutions over generic AI implementation frameworks.
+
+Most AHT is spent hunting for the right answer across scattered documents, past tickets, and tribal knowledge. An AI system that does real-time retrieval over the knowledge base and past resolved tickets cuts the “let me check” pause. Auto-summarize customer history before the agent opens the ticket: a brief describing what happened, what has been tried, and the likely ask removes reading time.
+
+Use draft-and-edit rather than draft-and-approve. Inline suggestions or ghost-text completion can be accepted and modified while typing; an approval-gate UX can add a step. Pre-classify and pre-route using intent classification and entity extraction before assignment. Use post-call summarization rather than manual post-call typing for QA and CRM logging.
+
+AHT can fall while resolution quality or first-contact resolution falls if AI-drafted responses are not grounded. Track FCR alongside AHT, because lower handling time can otherwise become a vanity metric. The bottleneck question is whether time is spent searching, typing, or administration; the answer determines which intervention to build first.
+
+Generated follow-up: What’s your current setup — live chat, ticketing (Zendesk/Intercom/etc.), or voice? That changes which of these applies first.
+
+Visible citations: None. Visible citation URLs: None.

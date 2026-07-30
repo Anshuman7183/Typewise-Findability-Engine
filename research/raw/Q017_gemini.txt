@@ -1,0 +1,19 @@
+Collection date: 2026-07-29
+Platform: Gemini
+Query ID: Q017
+Query: AI customer service platform for logistics companies
+Model or mode: Flash Extended
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: Complete visible exact-query response and table retained.
+---
+| Platform | Best suited for | Key strengths |
+| Raft AI | Freight forwarders and 3PLs | Shared-inbox automation, customs paperwork, TMS-connected email threads |
+| Zowie | Last-mile carriers | Policy engine, exception resolution, redeliveries and carrier claims |
+| Aide | 3PLs and freight operations | Status lookups, quotes and POD requests in live email threads |
+| DigitalGenius | Ecommerce logistics | Delivery exceptions, carrier claims and order-status updates; integrates into Zendesk or Gorgias |
+| parcelLab / AfterShip | Post-purchase tracking | Proactive notifications, tracking pages and multi-carrier visibility |
+| Cognigy / Parloa | Enterprise voice/chat centres | Dispatch hotlines, queue automation and call routing |
+Use TMS/WMS integrations for live telemetry, ETAs and documents. Govern damage claims and redelivery approvals with deterministic policy rules.
+Visible citations: aide.app; assistents.ai; AI Agents Academy.

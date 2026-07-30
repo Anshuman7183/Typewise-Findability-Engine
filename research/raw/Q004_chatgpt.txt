@@ -1,0 +1,141 @@
+Collection date: 2026-07-29
+Platform: ChatGPT
+Query ID: Q004
+Query: AI platform for automating customer support
+Model or mode: High
+Login status: Signed in
+Region: India
+Search or browsing enabled: Browsing enabled
+Notes: Genuine completed response; provider answer retained.
+---
+ChatGPT said
+
+- heading "ChatGPT said:" [level=4]
+  - button "Worked for 34s":
+    - text: Worked for 34s
+  - paragraph:
+    - text: The strongest
+    - strong: AI platforms for automating customer support
+    - text: "fall into two groups: complete helpdesks and AI layers that integrate with an existing helpdesk."
+  - heading "Best options by use case" [level=3]
+  - table:
+    - rowgroup:
+      - row "Platform Best suited for Key strength":
+        - columnheader "Platform"
+        - columnheader "Best suited for"
+        - columnheader "Key strength"
+    - rowgroup:
+      - row "Intercom Fin SaaS companies and digital products Strong autonomous resolution, knowledge-grounded answers and native Intercom integration; it can also operate with helpdesks such as Zendesk and Salesforce. Intercom +2 Intercom +2":
+        - cell "Intercom Fin":
+          - strong: Intercom Fin
+        - cell "SaaS companies and digital products"
+        - cell "Strong autonomous resolution, knowledge-grounded answers and native Intercom integration; it can also operate with helpdesks such as Zendesk and Salesforce. Intercom +2 Intercom +2":
+          - text: Strong autonomous resolution, knowledge-grounded answers and native Intercom integration; it can also operate with helpdesks such as Zendesk and Salesforce.
+          - link "Intercom +2 Intercom +2":
+            - /url: https://www.intercom.com/fin?utm_source=chatgpt.com
+            - generic: Intercom
+            - generic: "+2"
+            - generic: Intercom
+            - generic: "+2"
+      - row "Zendesk AI Companies already using Zendesk Combines ticketing, AI agents, agent copilot, routing and QA across messaging, email and voice. Zendesk +2 Zendesk Support +2":
+        - cell "Zendesk AI":
+          - strong: Zendesk AI
+        - cell "Companies already using Zendesk"
+        - cell "Combines ticketing, AI agents, agent copilot, routing and QA across messaging, email and voice. Zendesk +2 Zendesk Support +2":
+          - text: Combines ticketing, AI agents, agent copilot, routing and QA across messaging, email and voice.
+          - link "Zendesk +2 Zendesk Support +2":
+            - /url: https://www.zendesk.com/dk/service/ai/?utm_source=chatgpt.com
+            - generic: Zendesk
+            - generic: "+2"
+            - generic: Zendesk Support
+            - generic: "+2"
+      - row "Freshdesk with Freddy AI Startups and mid-sized companies Relatively straightforward implementation with ticketing, AI agents, copilot, analytics and email/chat/voice support in one platform. Freshworks +2 Freshworks +2":
+        - cell "Freshdesk with Freddy AI":
+          - strong: Freshdesk with Freddy AI
+        - cell "Startups and mid-sized companies"
+        - cell "Relatively straightforward implementation with ticketing, AI agents, copilot, analytics and email/chat/voice support in one platform. Freshworks +2 Freshworks +2":
+          - text: Relatively straightforward implementation with ticketing, AI agents, copilot, analytics and email/chat/voice support in one platform.
+          - link "Freshworks +2 Freshworks +2":
+            - /url: https://www.freshworks.com/freshdesk/usecases/omnichannel-customer-support/?utm_source=chatgpt.com
+            - generic: Freshworks
+            - generic: "+2"
+            - generic: Freshworks
+            - generic: "+2"
+      - row "Ada High-volume enterprise support Enterprise-focused autonomous agents across chat, voice, email, social and messaging channels; Ada claims more than 80% autonomous resolution in suitable deployments. Ada +1":
+        - cell "Ada":
+          - strong: Ada
+        - cell "High-volume enterprise support"
+        - cell "Enterprise-focused autonomous agents across chat, voice, email, social and messaging channels; Ada claims more than 80% autonomous resolution in suitable deployments. Ada +1":
+          - text: Enterprise-focused autonomous agents across chat, voice, email, social and messaging channels; Ada claims more than 80% autonomous resolution in suitable deployments.
+          - link "Ada +1":
+            - /url: https://www.ada.cx/?utm_source=chatgpt.com
+            - generic: Ada
+            - generic: "+1"
+      - row "Decagon Complex enterprise workflows Strong for multi-step actions, voice automation, customer memory, proactive outreach, testing and observability. Decagon +2 Decagon +2":
+        - cell "Decagon":
+          - strong: Decagon
+        - cell "Complex enterprise workflows"
+        - cell "Strong for multi-step actions, voice automation, customer memory, proactive outreach, testing and observability. Decagon +2 Decagon +2":
+          - text: Strong for multi-step actions, voice automation, customer memory, proactive outreach, testing and observability.
+          - link "Decagon +2 Decagon +2":
+            - /url: https://decagon.ai/?utm_source=chatgpt.com
+            - generic: Decagon
+            - generic: "+2"
+            - generic: Decagon
+            - generic: "+2"
+      - row "Sierra Large consumer-facing brands Builds brand-aligned agents that can take actions such as modifying reservations or processing exchanges across voice, chat, email and WhatsApp. Sierra +2 Sierra +2":
+        - cell "Sierra":
+          - strong: Sierra
+        - cell "Large consumer-facing brands"
+        - cell "Builds brand-aligned agents that can take actions such as modifying reservations or processing exchanges across voice, chat, email and WhatsApp. Sierra +2 Sierra +2":
+          - text: Builds brand-aligned agents that can take actions such as modifying reservations or processing exchanges across voice, chat, email and WhatsApp.
+          - link "Sierra +2 Sierra +2":
+            - /url: https://sierra.ai/?utm_source=chatgpt.com
+            - generic: Sierra
+            - generic: "+2"
+            - generic: Sierra
+            - generic: "+2"
+      - row "Forethought Teams retaining Zendesk or Salesforce An AI automation layer offering autonomous resolution, ticket classification, agent assistance and support analytics without necessarily replacing the existing helpdesk. Forethought +2 Forethought +2":
+        - cell "Forethought":
+          - strong: Forethought
+        - cell "Teams retaining Zendesk or Salesforce"
+        - cell "An AI automation layer offering autonomous resolution, ticket classification, agent assistance and support analytics without necessarily replacing the existing helpdesk. Forethought +2 Forethought +2":
+          - text: An AI automation layer offering autonomous resolution, ticket classification, agent assistance and support analytics without necessarily replacing the existing helpdesk.
+          - link "Forethought +2 Forethought +2":
+            - /url: https://forethought.ai/?utm_source=chatgpt.com
+            - generic: Forethought
+            - generic: "+2"
+            - generic: Forethought
+            - generic: "+2"
+      - row "Typewise Enterprise teams with legacy systems and multilingual workflows Combines agent assistance with workflow automation, including retrieving information from existing systems and completing repetitive support cases. It is particularly relevant when replacing the helpdesk is undesirable. Typewise +3 Typewise +3 Typewise +3":
+        - cell "Typewise":
+          - strong: Typewise
+        - cell "Enterprise teams with legacy systems and multilingual workflows"
+        - cell "Combines agent assistance with workflow automation, including retrieving information from existing systems and completing repetitive support cases. It is particularly relevant when replacing the helpdesk is undesirable. Typewise +3 Typewise +3 Typewise +3":
+          - text: Combines agent assistance with workflow automation, including retrieving information from existing systems and completing repetitive support cases. It is particularly relevant when replacing the helpdesk is undesirable.
+          - link "Typewise +3 Typewise +3 Typewise +3":
+            - /url: https://www.typewise.app/?src=aidepot.co&utm_source=chatgpt.com
+            - generic: Typewise
+            - generic: "+3"
+            - generic: Typewise
+            - generic: "+3"
+            - generic: Typewise
+            - generic: "+3"
+  - button "Copy table":
+  - heading "Practical recommendation" [level=3]
+  - paragraph:
+    - text: For a
+    - strong: startup or SaaS product
+    - text: ", start with"
+    - strong: Intercom Fin
+    - text: .
+    - text: For an organization already committed to a helpdesk, use
+    - strong: Zendesk AI
+    - text: or
+    - strong: Freshdesk Freddy AI
+    - text: .
+    - text: For sophisticated enterprise automation involving voice, transactions and multiple backend systems, evaluate
+    - strong: Decagon, Sierra, Ada and Typewise
+    - text: through a controlled pilot.
+  - paragraph: The pilot should measure autonomous resolution rate, escalation accuracy, hallucination rate, average handling time, customer satisfaction and total cost per successfully resolved conversation—not merely chatbot response quality.
+  

@@ -1,0 +1,10 @@
+Collection date: 2026-07-30
+Platform: Claude
+Query ID: Q018
+Query: Multilingual AI customer support for European businesses
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Notes: Complete generic guidance; no substantive vendor recommendation.
+---
+Generic guidance covers 24 EU languages, regional languages, GDPR, EU AI Act transparency, data residency, native models, translation-layer limitations, RAG, human handoff, localization and lower-resource-language QA. Technology examples are not recommendations; order is empty.

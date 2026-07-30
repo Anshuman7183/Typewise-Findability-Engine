@@ -1,4 +1,4 @@
-﻿"""Canonical final dashboard and executive-report exports for the frozen collection."""
+"""Canonical final dashboard and executive-report exports for the frozen collection."""
 
 from __future__ import annotations
 
@@ -135,6 +135,26 @@ def _competitor_rows(scope: str, observations: list[Any]) -> list[dict[str, Any]
     } for vendor, count in sorted(mentions.items(), key=lambda pair: (-pair[1], pair[0]))]
 
 
+
+def _observation_rows(scope: str, observations: list[Any]) -> list[dict[str, Any]]:
+    """Expose retained observation fields for read-only dashboard filtering."""
+    included = platforms_for_scope(scope)  # type: ignore[arg-type]
+    return [{
+        "scope": scope, "observation_id": item.observation_id, "query_id": item.query_id,
+        "platform": item.platform,
+        "response_classification": "generic guidance" if not item.vendor_order else "vendor-bearing",
+        "vendor_order": item.vendor_order, "typewise_mentioned": item.typewise_mentioned,
+        "typewise_cited": item.typewise_cited, "typewise_position": item.typewise_position,
+    } for item in sorted(observations, key=lambda record: record.observation_id) if item.platform in included]
+
+
+def _typewise_position_metrics(observations: list[Any]) -> dict[str, Any]:
+    positions = [item.typewise_position for item in observations if item.typewise_position is not None]
+    return {
+        "typewise_first_position_count": sum(position == 1 for position in positions),
+        "typewise_average_position": round(sum(positions) / len(positions), 3) if positions else None,
+    }
+
 def _quality_summary(observations: list[Any], review_registry: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     qualities = [assess_capture_quality(item.raw_result, item.platform) for item in observations]
     findings = audit_observations()
@@ -190,13 +210,14 @@ def build_final_analysis() -> dict[str, Any]:
             primary_backlog = backlog
         opportunity_ids = {item.query_id: item.opportunity_id for item in backlog}
         scopes[scope] = {
-            "summary": visibility.summary.model_dump(mode="json"),
+            "summary": {**visibility.summary.model_dump(mode="json"), **_typewise_position_metrics([item for item in observations if item.platform in platforms_for_scope(scope)])},
             "included_platforms": visibility.included_platforms,
             "most_visible_competitor": visibility.most_visible_competitor,
             "platform_visibility": [item.model_dump(mode="json") for item in visibility.visibility_by_platform],
             "category_visibility": [item.model_dump(mode="json") for item in visibility.visibility_by_category],
             "competitors": _competitor_rows(scope, observations),
             "query_results": _scope_query_rows(scope, queries, observations, preview, opportunity_ids),
+            "observations": _observation_rows(scope, observations),
             "cited_domains": [item.model_dump(mode="json") for item in visibility.cited_domain_frequency],
         }
     quality, quality_findings = _quality_summary(observations, registry)
@@ -257,7 +278,7 @@ def render_executive_report(analysis: dict[str, Any]) -> str:
     for scope in ANALYSIS_SCOPES:
         result = analysis["scopes"][scope]
         summary = result["summary"]
-        lines.append(f"- Deterministic calculated metric ({scope}): Typewise mentioned in {summary['typewise_mention_count']}/{summary['total_observations']} ({summary['typewise_mention_rate']:.1%}); cited in {summary['typewise_citation_count']}/{summary['total_observations']} ({summary['typewise_citation_rate']:.1%}); most visible competitor: {result['most_visible_competitor'] or 'none'}.")
+        lines.append(f"- Deterministic calculated metric ({scope}): Typewise mentioned in {summary['typewise_mention_count']}/{summary['total_observations']} ({summary['typewise_mention_rate']:.2%}); cited in {summary['typewise_citation_count']}/{summary['total_observations']} ({summary['typewise_citation_rate']:.2%}); first positions: {summary['typewise_first_position_count']}; average position: {summary['typewise_average_position'] if summary['typewise_average_position'] is not None else 'not mentioned'}; most visible competitor: {result['most_visible_competitor'] or 'none'}.")
     lines.extend(["", "## Methodology", "", "- Observed fact: each record preserves one exact-query, manually retained platform response and reviewed first-substantive vendor order.", "- Deterministic calculated metric: vendors are counted at most once per observation; position is the one-based first appearance; scopes remain explicitly labelled.", "- Interpretive limitation: this snapshot is not market share, statistical significance, or evidence of causality.", "", "## Typewise visibility and competitor findings", ""])
     for scope in ANALYSIS_SCOPES:
         top = analysis["scopes"][scope]["competitors"][:5]
@@ -289,7 +310,9 @@ def write_final_outputs(analysis: dict[str, Any], output_dir: Path = OUTPUT_DIR)
     _write_csv(output_dir / "final_query_results.csv", QUERY_COLUMNS, [_csv_row(row, QUERY_COLUMNS) for row in query_rows])
     _write_csv(output_dir / "final_competitor_visibility.csv", COMPETITOR_COLUMNS, [_csv_row(row, COMPETITOR_COLUMNS) for row in competitor_rows])
     _write_csv(output_dir / "final_typewise_gaps.csv", GAP_COLUMNS, [_csv_row({**row, "interpretive_limitation": "Absence is an observed result, not missing data or proof of an expected mention."}, GAP_COLUMNS) for row in gap_rows])
-    _write_csv(output_dir / "final_opportunity_backlog.csv", OPPORTUNITY_COLUMNS, [_csv_row(row, OPPORTUNITY_COLUMNS) for row in analysis["opportunities"]])
+    opportunity_rows = [_csv_row(row, OPPORTUNITY_COLUMNS) for row in analysis["opportunities"]]
+    _write_csv(output_dir / "final_opportunity_backlog.csv", OPPORTUNITY_COLUMNS, opportunity_rows)
+    _write_csv(output_dir / "final_opportunities.csv", OPPORTUNITY_COLUMNS, opportunity_rows)
     quality_rows = [
         {"metric": "validation_errors", "value": analysis["quality"]["validation_errors"], "interpretation": "Must remain zero for a valid final dataset."},
         {"metric": "quality_warning_count", "value": analysis["quality"]["quality_warning_count"], "interpretation": "Capture-quality limitations, not fabricated replacements."},

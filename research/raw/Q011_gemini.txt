@@ -1,0 +1,48 @@
+Collection date: 2026-07-29
+Platform: Gemini
+Query ID: Q011
+Query: EU-based AI customer service software
+Model or mode: Flash
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Unknown
+Notes: Fresh Q011 conversation. Complete visible answer retained. Source labels were visible; source URLs were unavailable.
+---
+European-founded and EU-headquartered platforms often prioritize strict compliance with GDPR, local data hosting, and alignment with the EU AI Act.
+
+1. Intercom (Dublin, Ireland)
+HQ: Dublin, Ireland
+Key AI Feature: Fin, an AI customer service agent capable of resolving routine and complex support requests autonomously across chat, email, and voice.
+Best For: Scale-ups and mid-to-large enterprises wanting an all-in-one messaging, ticketing, and AI platform.
+EU Compliance: Native EU data residency options, GDPR compliance, and enterprise privacy controls.
+
+2. Tidio (Szczecin, Poland)
+HQ: Szczecin, Poland / San Francisco, US
+Key AI Feature: Lyro, a conversational AI agent designed specifically for e-commerce and SMB support to automate FAQ resolution.
+Best For: Small-to-medium businesses (SMBs) and e-commerce stores using platforms like Shopify.
+EU Compliance: Jointly controlled out of Poland, ensuring GDPR-compliant data processing pipelines.
+
+3. Crisp (Nantes, France)
+HQ: Nantes, France
+Key AI Feature: AI-powered shared inbox, automated reply suggestions, and custom AI chatbot building blocks.
+Best For: Early-stage startups, bootstrapped teams, and developers who prefer transparent, flat-rate pricing.
+EU Compliance: Fully bootstrapped European entity hosted entirely on EU-based infrastructure with strict data protection defaults.
+
+4. Ultimate AI (Berlin, Germany / Helsinki, Finland)
+HQ: Originally Berlin & Helsinki (Acquired by Zendesk)
+Key AI Feature: Enterprise-grade conversational AI agents that integrate directly into existing help desks (Zendesk, Salesforce, Freshdesk).
+Best For: Large enterprises seeking advanced NLP support automation in dozens of languages.
+EU Compliance: Built with a "privacy-first" model originating in Germany and Finland, offering localized data processing and strict GDPR safeguards.
+
+5. Dixa (Copenhagen, Denmark)
+HQ: Copenhagen, Denmark
+Key AI Feature: Conversational AI, intelligent routing, and AI-assisted agent co-pilots that surface contextual data instantly.
+Best For: Customer-centric retail, travel, and financial services brands handling multi-channel support (voice, chat, email, messaging).
+EU Compliance: Full European compliance stack with localized EU data storage and adherence to European regulatory guidelines.
+
+Key Selection Considerations for EU Businesses
+Data Residency: Ensure the vendor allows your data (and model training logs) to remain strictly within EU data centers.
+EU AI Act Alignment: Look for vendor commitments around transparency, oversight, and avoidance of unauthorized AI profiling.
+No-Training Guarantees: Ensure the vendor contracts with model providers under terms that guarantee your proprietary customer data isn't used to train public LLMs.
+
+Visible source labels: N3XTCODER; LEI Lookup - Search and verify Legal Entity Identifiers; fin.ai; G2; workflowautomation.net; Zendesk; www.lorikeetcx.ai.

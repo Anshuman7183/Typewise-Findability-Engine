@@ -1,0 +1,6 @@
+metric,value,interpretation
+validation_errors,0,Must remain zero for a valid final dataset.
+quality_warning_count,106,"Capture-quality limitations, not fabricated replacements."
+generic_guidance_observations,10,Complete responses with empty vendor orders remain valid.
+url_completeness,"{""complete"": 25, ""partial"": 4, ""unavailable"": 91}",Visible URLs may be unavailable even where a genuine answer is retained.
+metadata_completeness,"{""complete"": 31, ""partial"": 89}",Unknown metadata is retained rather than inferred.

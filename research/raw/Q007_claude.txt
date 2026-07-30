@@ -1,0 +1,23 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q007
+Query: Intercom Fin competitors for enterprise support
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: India
+Search or browsing enabled: Unknown
+Notes: Genuine completed fresh response; enterprise comparison, caveats, and visible citation URLs retained.
+---
+Claude responded
+Intercom (the company behind Fin) is being acquired by Salesforce, prompting some enterprises to shop around.
+For enterprise-grade support, the names that keep coming up:
+Standalone enterprise AI agent platforms: Sierra, Decagon, Ada, Forethought.
+Suite players with built-in AI: Zendesk AI, Salesforce Agentforce, Freshworks Freddy AI.
+Sidecar options: IrisAgent, eesel AI, My AskAI.
+Governance/compliance-heavy verticals: vendors pitch on-premise data sovereignty and EU AI Act compliance.
+Fin alternatives are evaluated for per-resolution pricing economics and Intercom platform lock-in; Fin remains widely regarded as strong.
+
+Visible citations:
+IrisAgent — URL: https://irisagent.com/blog/best-fin-intercom-alternatives/
+Getvocal — URL: https://www.getvocal.ai/blog/fin-ai-intercom-alternatives-customer-service
+Richpanel — URL: https://www.richpanel.com/learn/best-intercom-fin-alternatives

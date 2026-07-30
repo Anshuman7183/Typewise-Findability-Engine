@@ -1,0 +1,50 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q016
+Query: AI platform to improve customer-service response time
+Model or mode: Claude Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: Genuine complete exact-query response; caveats, generated follow-up, source labels, and URLs retained. No follow-up submitted.
+---
+Here's the landscape as it stands in mid-2026, organized by what actually matters:
+
+The key shift: response time vs. resolution time
+A lot of vendors market â€œinstant replies,â€ but a fast reply that doesn't solve the problem just delays the real wait. Resolution rate â€” whether the customer's problem actually got solved without escalating â€” is considered the metric that matters more than raw response speed, since any chatbot can reply in under 2 seconds. When evaluating platforms, look at time-to-resolution, not just time-to-first-reply.
+
+Enterprise / high-volume platforms
+Zendesk AI â€” strong ticketing and omnichannel base (email, chat, social), with AI agents built to resolve common queries and deflect tickets autonomously, plus a real-time agent copilot. Good default if you're already on Zendesk.
+Salesforce Einstein for Service, Freshdesk (Freddy AI) â€” Freshdesk's Freddy AI can handle a large share of routine tickets across channels for 24/7 self-service, unifying AI and human agents.
+Intercom Fin, Ada, Decagon, Sierra, Lorikeet â€” newer â€œagentic AIâ€ entrants built around autonomously planning and executing multi-step resolutions rather than just suggesting replies for humans to send.
+
+Ecommerce-specific
+Gorgias â€” built for Shopify/Magento/BigCommerce stores, pulling real-time order/shipping/refund data to automate replies with full order context, plus intent-based routing.
+
+SMB / budget-friendly
+Tidio and Chatbase are noted as the cheapest paths for businesses under roughly 500 tickets/month.
+
+Numbers worth knowing before you buy
+In AI-native deployments, first response time has reportedly dropped from over 6 hours to under 4 minutes, and total resolution time from 32 hours to 32 minutes. AI resolutions average around $0.62 per ticket versus $7.40 for a human agent, per a McKinsey 2026 report. Treat these as best-case, vendor-adjacent figures rather than guarantees for your own operation â€” actual gains depend heavily on ticket complexity and how well the AI is grounded in your knowledge base.
+
+Generated follow-up suggestion:
+A couple of things worth telling me so I can narrow this down: what's your current ticket volume/channel mix (email, chat, voice), and do you already use a helpdesk like Zendesk/Freshdesk/Salesforce that a new AI layer would need to plug into?
+
+Visible citations:
+1. Title: Twig
+URL: https://www.twig.so/blog/ai-customer-support-best-tools
+2. Title: Freshworks
+URL: https://www.freshworks.com/customer-service/support/ai/
+3. Title: Freshworks
+URL: https://www.freshworks.com/customer-service/support/ai/
+4. Title: Lorikeet
+URL: https://www.lorikeetcx.ai/articles/best-ai-customer-support-software
+5. Title: Crescendo
+URL: https://www.crescendo.ai/blog/best-ai-driven-customer-support-automation-platforms
+6. Title: Twig
+URL: https://www.twig.so/blog/ai-customer-support-best-tools
+7. Title: Lorikeet
+URL: https://www.lorikeetcx.ai/articles/best-ai-customer-support-software
+
+Notes: Genuine complete exact-query response; caveats, generated follow-up, visible source labels, and URLs retained. No follow-up submitted.
+

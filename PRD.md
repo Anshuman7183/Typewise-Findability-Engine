@@ -5,10 +5,10 @@
 **Version:** 1.0
 **Project type:** Candidate-built growth experiment
 **Primary objective:** Strengthen application for Typewise AI Growth Engineer
-**Recommended effort cap:** 10–12 focused hours
+**Recommended effort cap:** 10Ã¢â‚¬â€œ12 focused hours
 **Deployment:** Streamlit Community Cloud or another free public host
 **Repository:** Public GitHub repository
-**Status:** Ready for implementation
+**Status:** Collection, final reporting, and local launch-readiness materials complete; external publication, dashboard deployment verification, demo recording, and controlled rerun remain open.
 
 ---
 
@@ -61,7 +61,7 @@ Build a working system that converts buyer-search data into a prioritised growth
 
 The final project should communicate:
 
-> “I did not only suggest growth channels. I investigated Typewise’s discovery problem, built a way to measure it, identified specific opportunities, and launched the first experiment.”
+> Ã¢â‚¬Å“I did not only suggest growth channels. I investigated TypewiseÃ¢â‚¬â„¢s discovery problem, built a way to measure it, identified specific opportunities, and launched the first experiment.Ã¢â‚¬Â
 
 ---
 
@@ -87,7 +87,7 @@ The project does **not** need to produce revenue or pipeline before submission.
 
 ## 5. Hard Scope Limit
 
-The project must remain within a maximum of approximately 10–12 focused hours.
+The project must remain within a maximum of approximately 10Ã¢â‚¬â€œ12 focused hours.
 
 Development stops when the acceptance criteria are satisfied.
 
@@ -152,7 +152,7 @@ Typewise has relevant proof points that are not consistently represented in sear
 
 ### Hypothesis 3
 
-Specific vertical and compliance-oriented topics may provide better discovery opportunities than broad searches such as “best AI customer service platform.”
+Specific vertical and compliance-oriented topics may provide better discovery opportunities than broad searches such as Ã¢â‚¬Å“best AI customer service platform.Ã¢â‚¬Â
 
 ### Hypothesis 4
 
@@ -320,7 +320,7 @@ Evidence types may include:
 * operational outcomes;
 * industry-specific use cases.
 
-The evidence library should contain approximately 10–15 items.
+The evidence library should contain approximately 10Ã¢â‚¬â€œ15 items.
 
 Do not copy large sections of Typewise content. Store short factual summaries and links.
 
@@ -384,10 +384,10 @@ The matcher connects:
 
 ```text
 Buyer question
-→ Typewise visibility gap
-→ Existing Typewise evidence
-→ Recommended growth asset
-→ Suggested distribution channel
+Ã¢â€ â€™ Typewise visibility gap
+Ã¢â€ â€™ Existing Typewise evidence
+Ã¢â€ â€™ Recommended growth asset
+Ã¢â€ â€™ Suggested distribution channel
 ```
 
 Example:
@@ -422,7 +422,7 @@ The project must launch one real public experiment.
 
 **AI Customer Service for European Logistics Teams**
 
-This should be a concise, useful web page—not a generic promotional article.
+This should be a concise, useful web pageÃ¢â‚¬â€not a generic promotional article.
 
 The page should include:
 
@@ -676,17 +676,17 @@ status
 
 ```text
 CSV datasets
-    ↓
+    Ã¢â€ â€œ
 Python data-validation layer
-    ↓
+    Ã¢â€ â€œ
 Vendor and citation extraction
-    ↓
+    Ã¢â€ â€œ
 Visibility metrics
-    ↓
+    Ã¢â€ â€œ
 Proof-to-Query Matcher
-    ↓
+    Ã¢â€ â€œ
 Opportunity scoring
-    ↓
+    Ã¢â€ â€œ
 Streamlit dashboard + exported reports
 ```
 
@@ -711,7 +711,7 @@ It is:
 * easy to inspect;
 * easy to deploy;
 * consistent with your existing skills;
-* sufficient for the project’s purpose.
+* sufficient for the projectÃ¢â‚¬â„¢s purpose.
 
 ---
 
@@ -719,44 +719,44 @@ It is:
 
 ```text
 typewise-findability-engine/
-│
-├── app.py
-├── README.md
-├── requirements.txt
-├── .env.example
-├── LICENSE
-│
-├── data/
-│   ├── queries.csv
-│   ├── observations.csv
-│   └── typewise_evidence.csv
-│
-├── src/
-│   ├── schemas.py
-│   ├── validate_data.py
-│   ├── extract_vendors.py
-│   ├── calculate_visibility.py
-│   ├── match_evidence.py
-│   ├── score_opportunities.py
-│   └── generate_report.py
-│
-├── outputs/
-│   ├── visibility_report.md
-│   └── opportunity_backlog.csv
-│
-├── experiment/
-│   ├── logistics_ai_customer_service.html
-│   └── experiment_results.md
-│
-├── tests/
-│   ├── test_extraction.py
-│   ├── test_metrics.py
-│   └── test_scoring.py
-│
-└── assets/
-    ├── architecture.png
-    ├── dashboard.png
-    └── demo.gif
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ app.py
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ README.md
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ requirements.txt
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ .env.example
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ LICENSE
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ data/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ queries.csv
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ observations.csv
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ typewise_evidence.csv
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ src/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ schemas.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ validate_data.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ extract_vendors.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ calculate_visibility.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ match_evidence.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ score_opportunities.py
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ generate_report.py
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ outputs/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ visibility_report.md
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ opportunity_backlog.csv
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ experiment/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ logistics_ai_customer_service.html
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ experiment_results.md
+Ã¢â€â€š
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ tests/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ test_extraction.py
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ test_metrics.py
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ test_scoring.py
+Ã¢â€â€š
+Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ assets/
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ architecture.png
+    Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ dashboard.png
+    Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ demo.gif
 ```
 
 ---
@@ -879,7 +879,7 @@ Test that:
 * opportunity scores remain within the valid range;
 * missing values do not crash the dashboard.
 
-Approximately 8–12 focused unit tests are sufficient.
+Approximately 8Ã¢â‚¬â€œ12 focused unit tests are sufficient.
 
 Do not pursue exhaustive test coverage.
 
@@ -925,7 +925,7 @@ The demo should be approximately two to three minutes.
 
 ### Opening
 
-> Typewise’s job post describes a clear problem: buyers researching AI customer-service platforms frequently find incumbents before they find Typewise. I built a small system to measure that gap and turn it into growth experiments.
+> TypewiseÃ¢â‚¬â„¢s job post describes a clear problem: buyers researching AI customer-service platforms frequently find incumbents before they find Typewise. I built a small system to measure that gap and turn it into growth experiments.
 
 ### Data
 
@@ -973,7 +973,7 @@ Avoid a long technology-first introduction.
 
 ## 26. Application Integration
 
-When the project is ready, the Typewise application should begin with the artifact rather than your résumé.
+When the project is ready, the Typewise application should begin with the artifact rather than your rÃƒÂ©sumÃƒÂ©.
 
 Recommended structure:
 
@@ -987,7 +987,7 @@ Repository: [link]
 Live experiment: [link]
 
 I analysed 20 high-intent buyer queries across Google and AI research
-surfaces, matched the main visibility gaps against Typewise’s existing
+surfaces, matched the main visibility gaps against TypewiseÃ¢â‚¬â„¢s existing
 evidence, and launched one experiment based on the highest-priority finding.
 ```
 
@@ -1033,7 +1033,7 @@ This project will not:
 * claim to measure every buyer journey;
 * provide production-grade brand monitoring;
 * scrape platforms at scale;
-* replace Typewise’s analytics stack;
+* replace TypewiseÃ¢â‚¬â„¢s analytics stack;
 * execute automated mass outreach;
 * generate hundreds of AI-written articles;
 * become a general-purpose growth SaaS;

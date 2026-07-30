@@ -1,0 +1,10 @@
+Collection date: 2026-07-30
+Platform: Perplexity
+Query ID: Q018
+Query: Multilingual AI customer support for European businesses
+Model or mode: Search
+Login status: Signed in
+Region: Unknown
+Notes: Complete generic guidance; no substantive vendor recommendation.
+---
+Generic European multilingual-support guidance: GDPR, EU data residency, language detection, local phrasing, tone, mid-conversation switching, knowledge grounding, human handoff and multiple channels. Vendor/source cards and follow-ups retained in unprocessed capture; vendor order is empty.

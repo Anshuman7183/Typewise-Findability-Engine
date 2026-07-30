@@ -1,0 +1,32 @@
+Collection date: 2026-07-29
+Platform: Microsoft Copilot
+Query ID: Q008
+Query: Customer service AI platforms compared
+Model or mode: Smart
+Login status: Signed in
+Region: India
+Search or browsing enabled: Search enabled
+Notes: Genuine completed fresh response; answer, comparison table, key insights, provider follow-up, and visible source URLs retained.
+---
+Copilot said
+Intercom Fin | AI-first helpdesk | Resolution-based pricing | Voice included | Mid-market SaaS
+Ada | AI-native agent | No-code bot builder | Self-service automation | Enterprise-ready
+Decagon | Enterprise AI agent | High automation claims | Large deployments | Custom contracts
+Gorgias AI | E-commerce helpdesk | Shopify native | Retail workflows | Affordable plans
+
+Category | AI-first platform | AI-native agent | Enterprise AI agent | E-commerce AI
+Resolution Rate | 66% avg | 70%+ automation | 70-90% claimed | Up to 60% automation
+Pricing Model | $0.99/resolution | Quote-based | $50K+ annual | $10-$750/mo
+Best Use Case | Mid-market SaaS | Self-service automation | Enterprise deployments | Online retail
+Integration | Native helpdesk | Requires external helpdesk | Requires external helpdesk | Shopify/BigCommerce
+Deployment | Fast setup | No-code builder | Enterprise contracts | Tiered plans
+Voice Support | Yes | - | - | -
+Strengths | Unified AI + helpdesk | Easy bot creation | Enterprise credibility | Retail-specific automation
+Weaknesses | Scaling cost | Integration complexity | High minimum contracts | Narrow outside retail
+
+Key Insights: Intercom Fin is suitable for SaaS and consumer-tech firms; Ada offers rapid no-code self-service automation; Decagon suits large-contract enterprise deployments; Gorgias AI fits ecommerce with Shopify and BigCommerce integration.
+Provider follow-up: Would you like me to expand this comparison to include enterprise contact center platforms like Kore.ai and Cognigy, or focus more on affordable options for startups?
+
+Visible citations:
+fin.ai - AI Customer Service Platforms Compared (2026) - URL: https://fin.ai/learn/ai-customer-service-agents-compared?utm_source=copilot.com
+awesomeagents.ai - Best AI Customer Support Tools 2026: 12 Platforms | Awesome Agents - URL: https://awesomeagents.ai/tools/best-ai-customer-support-tools-2026/?utm_source=copilot.com

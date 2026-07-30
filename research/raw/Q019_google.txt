@@ -1,0 +1,28 @@
+Collection date: 2026-07-30
+Platform: Google
+Query ID: Q019
+Query: AI support automation for e-commerce companies
+Model or mode: Google Search with AI Overview
+Login status: Signed in
+Region: Unknown
+Capture status: Complete visible response
+
+AI Overview
+
+AI support automation for e-commerce companies uses software to handle repetitive customer requests such as order tracking, returns, refund and policy questions, stock availability, and product inquiries. Leading platforms mentioned in the overview include Gorgias, LivePerson, and Tidio. The overview says these tools connect to store data and can resolve up to 60% of routine tickets. Human handoff is retained for complex requests.
+
+Benefits shown: 24/7 availability, lower support costs, and coverage during peak seasons.
+
+Visible result cards and snippets included IBM e-commerce automation, Gorgias, Unlocking Tech, Fin, Inriver, Fini AI, Shadowfax, InfyOm, and MindStudio. Publisher and source-card names were retained here as visible content and excluded from the reviewed vendor order where they were not substantive platform recommendations.
+
+Visible URLs:
+https://www.gorgias.com/
+https://www.ibm.com/think/topics/ecommerce-automation
+https://www.unlockingtech.com/industries/retail-and-e-commerce
+https://fin.ai/learn/ai-agents-ecommerce
+https://www.inriver.com/resources/ai-for-ecommerce/
+https://www.usefini.com/guides/best-ai-customer-support-platforms-ecommerce-2026
+https://www.shadowfax.in/blogs/ai-in-e-commerce
+https://infyom.com/industries/ai-automation-in-e-commerce
+
+Notes: Complete exact-query response. No follow-up was sent. No target-vendor mention was visible.

@@ -1,0 +1,45 @@
+Collection date: 2026-07-29
+Platform: ChatGPT
+Query ID: Q011
+Query: EU-based AI customer service software
+Model or mode: High
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: Fresh Q011 conversation. Complete visible answer, table, and source links retained.
+---
+Leading EU-based AI customer-service platforms
+
+Platform | Base | Best suited for | Key strengths
+Parloa | Germany | Large enterprise contact centres | Advanced voice and conversational AI agents, multilingual support, agent testing and lifecycle management. It has offices in Berlin and Munich and serves companies including Allianz, Booking.com and IKEA.
+Dixa | Denmark | E-commerce and omnichannel support | Complete customer-service platform covering phone, email, chat and social channels, with its Mim autonomous AI agent and human handoff. Dixa is headquartered in Copenhagen.
+CM.com | Netherlands | Enterprises needing messaging, voice and transactions | AI agents across WhatsApp, RCS, voice, chat and email, combined with customer context, contact-centre and payment capabilities. Its default data storage is in the Netherlands.
+Trengo | Netherlands | SMB and mid-market omnichannel support | Unified inbox, WhatsApp Business integration, AI agents and no-code automation. It was founded in Utrecht and focuses on making AI accessible to non-technical support teams.
+Crisp | France | Startups and growing SaaS businesses | Affordable all-in-one helpdesk with live chat, email, social messaging, knowledge base, AI agent and agent copilot. Crisp is operated from Nantes, France.
+moinAI | Germany | Privacy-sensitive German and EU organisations | AI agents, chatbots and live chat with GDPR-compliant processing and hosting in Germany. Particularly strong for customer service, lead qualification and website automation.
+Userlike | Germany | Privacy-first chat and messaging support | Website chat, WhatsApp, AI chatbots and an AI Automation Hub, with customer-chat data stored on German servers.
+Tidio | Poland/US | Small businesses and e-commerce | Helpdesk, live chat, workflow chatbots and the Lyro AI agent. It was founded in Poland and maintains Polish offices, although it also has a US headquarters and legal entity.
+
+Best choices by requirement
+Enterprise voice automation: Parloa
+Enterprise omnichannel customer-service suite: Dixa
+WhatsApp, voice and transactional customer journeys: CM.com
+SMB omnichannel support: Trengo
+Affordable startup/SaaS helpdesk: Crisp
+German hosting and strict privacy requirements: moinAI or Userlike
+
+Important distinction
+Typewise is a strong European AI customer-service platform, particularly for multilingual agent assistance, autonomous workflow resolution and integration with existing CRM/helpdesk systems. However, it is Swiss rather than EU-based: its legal entities are in Zürich and San Francisco. It nevertheless offers EU-only AWS hosting, GDPR compliance and ISO 27001 certification.
+
+For a European enterprise shortlist, I would evaluate Parloa, Dixa, CM.com, moinAI and Typewise, while treating Typewise as Europe-based but outside the EU.
+
+Visible citations:
+1. Parloa — https://www.parloa.com/?utm_source=chatgpt.com
+2. Dixa — https://www.dixa.com/about-us?utm_source=chatgpt.com
+3. CM.com — https://www.cm.com/en-dk/?utm_source=chatgpt.com
+4. Trengo — https://trengo.com/blog/press-release-trengo-ai?utm_source=chatgpt.com
+5. Crisp — https://crisp.chat/en/terms/?utm_source=chatgpt.com
+6. Moin — https://www.moin.ai/en/technology?utm_source=chatgpt.com
+7. Lime Connect / Userlike — https://api.userlike.com/en/pricing?utm_source=chatgpt.com
+8. Tidio — https://www.tidio.com/faq/?utm_source=chatgpt.com
+9. Typewise — https://www.typewise.app/?src=aidepot.co&utm_source=chatgpt.com

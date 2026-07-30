@@ -1,0 +1,24 @@
+{
+  "distribution_channel": "Customer-service practitioner newsletters and LinkedIn",
+  "limitation": "This is a prioritisation recommendation from the observed snapshot, not a guarantee of inclusion or causal impact.",
+  "matched_evidence_ids": [
+    "E008",
+    "E004",
+    "E005"
+  ],
+  "measurement_method": "Re-run the exact stored query on the same labelled platforms after the change and compare retained, normalized observations by scope.",
+  "opportunity_id": "OPP001",
+  "query_id": "Q003",
+  "query_text": "Enterprise customer service automation software",
+  "rationale": "Buyer intent 5/5; Typewise relevance 5/5; evidence strength 5/5; competitor dominance 5/5; execution ease 3/5.",
+  "recommended_action": "Buyer guide: evaluating Enterprise customer service automation software",
+  "score": 23,
+  "status": "proposed",
+  "success_metric": "Qualified guide views and buyer conversations",
+  "supporting_platforms": [
+    "gemini",
+    "google",
+    "perplexity"
+  ],
+  "visibility_gap": "Typewise was absent from 3 of 4 collected observations."
+}

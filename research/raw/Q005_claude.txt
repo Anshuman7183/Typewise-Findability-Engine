@@ -1,0 +1,18 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q005
+Query: Best alternative to Intercom Fin
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: India
+Search or browsing enabled: Unknown
+Notes: Genuine completed response; fresh conversation; answer, caveats, follow-up, and visible citation URL retained.
+---
+Claude said
+There is no single best alternative. Salesforce signed a June 15, 2026 deal to acquire Fin, formerly known as Intercom, for roughly $3.6 billion; the deal was signed but not yet closed and product/pricing had not changed.
+The main named competitors people mention: Sierra, Decagon, Ada, Zendesk AI Agents, Salesforce Agentforce, Gorgias, Freshworks Freddy, and Lorikeet.
+Sierra is for regulated action-taking support; Decagon is enterprise agentic automation; Ada is mid-market and helpdesk-agnostic; Zendesk AI Agents suit Zendesk users; Salesforce Agentforce suits Salesforce-native teams; Gorgias suits Shopify but replaces the helpdesk; Freshworks Freddy is budget-friendlier; Lorikeet handles regulated multi-step workflows.
+Caveat: Pluno, Helply, Quickchat, and Weply comparison content is often vendor-written SEO content. Visible follow-up asks for helpdesk, ticket volume, and answer-versus-action requirements.
+Visible citations:
+1. Title: IrisAgent
+URL: https://irisagent.com/blog/best-fin-intercom-alternatives/

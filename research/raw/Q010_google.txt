@@ -1,0 +1,84 @@
+Collection date: 2026-07-29
+Platform: Google
+Query ID: Q010
+Query: Secure AI customer support platform for European enterprises
+Model or mode: Google Search
+Login status: Signed in
+Region: India
+Search or browsing enabled: Enabled
+Notes: Fresh Q010 search; substantive result titles, snippets, caveats, and visible source URLs retained. Navigation, related-search, and interface-only text excluded.
+---
+Web results
+
+Result 1
+Title: Crisp: The AI Customer Support Platform for Every Business
+Snippet: Crisp is the ultimate all-in-one AI-powered multichannel messaging platform that helps businesses connect instantly with their customers or leads. Automate 50% ...
+Displayed URL: https://crisp.chat/en/
+
+Result 2
+Title: The Customer Service AI Platform for Modern Support Teams
+Source: Forethought
+Snippet: Lower support costs and deliver better customer experiences with AI agents that resolve customer issues automatically.
+Displayed URL: https://forethought.ai/
+
+Result 3
+Title: Cognizant Launches Secure AI Services to Help ...
+Snippet: New offering delivers AI-powered defense across the enterprise and supports the practice of provable trust for AI systems.
+Displayed URL: https://news.cognizant.com/2026-05-07-Cognizant-Launches-Secure-AI-Services-to-Help-Enterprises-Safely-Scale-Agentic-Systems
+
+Result 4
+Title: Airia | AI Security & Governance Platform
+Snippet: Secure and govern every AI agent with one control layer for agents, models, tools, data access, runtime policy, red teaming, and audit-ready evidence.
+Displayed URL: https://airia.com/
+
+Result 5
+Title: StackAI: AI Agents for the Enterprise
+Snippet: StackAI empowers enterprises to deploy AI Agents at scale. Resolve inquiries instantly, tickets, resolve issues, and deliver 24/7 support with AI.
+Displayed URL: https://www.stackai.com/
+
+Result 6
+Title: 5 AI Platforms for GDPR-Compliant Support
+Snippet: Cognigy is purpose-built for large European enterprises that require on-premise deployment and multilingual support across dozens of EU markets.
+Displayed URL: https://www.usefini.com/guides/gdpr-compliant-ai-customer-support-vendors
+
+Result 7
+Title: Secure and Responsible AI for Europe
+Snippet: As the leading secure AI platform for enterprise, being a responsible and trusted partner to our commercial and government customers is our ...
+Displayed URL: https://cohere.com/blog/secure-and-responsible-ai-for-europe
+
+Result 8
+Title: Best AI Agents for Customer Service and Support Reviews ...
+Snippet: PolyAI's Agent Studio platform provides enterprise AI agents that conduct natural conversations with customers to solve their problems and deliver automated ...
+Displayed URL: https://www.gartner.com/reviews/market/ai-agents-for-customer-service-and-support
+
+Result 9
+Title: Langdock | The Platform for AI Adoption
+Snippet: Langdock enables you to roll out AI across your entire organization in a safe and flexible way.
+Displayed URL: https://langdock.com/
+
+Result 10
+Title: User friendly AI agents for enterprise
+Snippet: The most user-friendly agent platform for enterprise. Help your users anywhere, anytime, and in any language with a multilingual chatbot from Kindly.
+Displayed URL: https://www.kindly.ai/
+
+Visible citations:
+1. Title: Crisp: The AI Customer Support Platform for Every Business
+URL: https://crisp.chat/en/
+2. Title: The Customer Service AI Platform for Modern Support Teams
+URL: https://forethought.ai/
+3. Title: Cognizant Launches Secure AI Services to Help ...
+URL: https://news.cognizant.com/2026-05-07-Cognizant-Launches-Secure-AI-Services-to-Help-Enterprises-Safely-Scale-Agentic-Systems
+4. Title: Airia | AI Security & Governance Platform
+URL: https://airia.com/
+5. Title: StackAI: AI Agents for the Enterprise
+URL: https://www.stackai.com/
+6. Title: 5 AI Platforms for GDPR-Compliant Support
+URL: https://www.usefini.com/guides/gdpr-compliant-ai-customer-support-vendors
+7. Title: Secure and Responsible AI for Europe
+URL: https://cohere.com/blog/secure-and-responsible-ai-for-europe
+8. Title: Best AI Agents for Customer Service and Support Reviews ...
+URL: https://www.gartner.com/reviews/market/ai-agents-for-customer-service-and-support
+9. Title: Langdock | The Platform for AI Adoption
+URL: https://langdock.com/
+10. Title: User friendly AI agents for enterprise
+URL: https://www.kindly.ai/

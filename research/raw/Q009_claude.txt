@@ -1,0 +1,43 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q009
+Query: GDPR-compliant AI customer service platform
+Model or mode: Unknown
+Login status: Signed in
+Region: India
+Search or browsing enabled: Enabled
+Notes: Genuine completed fresh answer; answer wording, platform qualifications, visible search results, source labels, and caveat retained.
+---
+GDPR compliant AI customer service platform 2026
+
+Here are specific GDPR-compliant AI customer service platforms, with what distinguishes each on data protection grounds:
+
+Intercom (Fin AI) — GDPR-aligned infrastructure with data residency options and right-to-erasure support. Holds 6 compliance certifications including GDPR, ISO 27001, ISO 27701, ISO 27018, SOC 2 Type II, and HIPAA on the Expert plan.
+
+Crisp — Headquartered in Nantes, France, with all data hosted exclusively in Amsterdam (EU); one of the few chatbot platforms that never transfers EU user data outside the EU.
+
+Tidio (Lyro AI) — GDPR compliant with EU data hosting and a publicly available privacy policy covering data subject rights; geared toward Shopify/WooCommerce e-commerce setups.
+
+Freshchat (Freshworks/Freddy AI) — GDPR compliance with EU data center options and omnichannel coverage including WhatsApp.
+
+Zendesk AI, Ada, Salesforce Agentforce, Kore.ai — all offer GDPR-aligned infrastructure with DPAs and data handling controls. Salesforce Agentforce specifically uses grounding and governance controls through the Einstein Trust Layer.
+
+Lorikeet — positioned by its own marketing for regulated EU/UK companies needing end-to-end resolution across voice, chat, email, SMS, and WhatsApp with strong data-residency evidencing.
+
+Fini — combines a reasoning-first architecture, ISO 42001 for AI governance, always-on PII redaction, and EU residency, with SOC 2 Type II, ISO 27001, ISO 42001, GDPR, PCI-DSS Level 1, and HIPAA certifications, EU-region hosting, and a pre-procurement DPA.
+
+Answerly + Mistral — a stack combining an EU-based LLM (Mistral) for data sovereignty with Answerly as the EU-hosted management/deployment layer — used when avoiding US-based LLM providers entirely is a requirement.
+
+A note: several of the “best of” articles above (particularly the Fini/usefini.com ones) are vendor-published content ranking their own product first — worth weighing against independent reviews (G2, Capterra) before deciding.
+
+Visible citations:
+1. Title: Best GDPR-Compliant AI Customer Support Platforms (2026) | Lorikeet
+URL: https://www.lorikeetcx.ai
+2. Title: 9 Best GDPR Compliant AI Chatbot Platforms in 2026
+URL: https://sitegpt.ai
+3. Title: How 7 AI Support Platforms Deliver GDPR-Ready Customer Service [2026 Analysis] | Fini Labs
+URL: https://www.usefini.com
+4. Title: HIPAA & GDPR Compliant AI Agents for Healthcare in 2026
+URL: https://fin.ai
+5. Title: The Complete Guide For a GDPR-compliant AI Customer Support Agent in 2026
+URL: https://blog.buywhitelabel.com

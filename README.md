@@ -1,103 +1,83 @@
-# Typewise Findability Engine
+﻿# Typewise Findability Engine
 
-An independent candidate-built research system for measuring how customer-service buyers discover Typewise.
+A read-only, deterministic research system for measuring how customer-service buyers discover Typewise across six labelled discovery platforms.
 
-## Milestone 6 status
+## Final collection and reporting status
 
-The repository contains 20 validated buyer queries, a verified Typewise evidence library, deterministic observation normalization, scoped visibility analysis, and an atomic manual-import workflow. Six genuine normalized Q001 captures are retained under `research/raw/`; production `data/observations.csv` still contains zero observations pending explicit approval.
+- Buyer queries: 20/20 (`Q001`–`Q020`)
+- Primary observations: 80/80 (Google, ChatGPT, Gemini, Perplexity)
+- Extended observations: 40/40 (Claude, Copilot)
+- Total retained observations: 120
+- Verified Typewise evidence records: 10
+- Reviewed vendor-order entries: 20/20 approved exactly once
+- Collection status: frozen; do not create `Q021`
 
-This milestone does not build the final dashboard, run a live growth experiment, begin Q002, scrape platforms, or automate collection.
+Complete generic-guidance answers are valid observations when they answer the exact stored query and contain no substantive vendor recommendation. Their canonical `vendor_order` is `[]`; they are not missing data.
 
-## Platform tiers and completion gate
+## Run the final reporting layer
 
-Canonical primary platforms are `google`, `chatgpt`, `gemini`, and `perplexity`. Canonical extended platforms are `claude` and `copilot`; do not store `claude_ai` or `microsoft_copilot`.
-
-- Primary scope: 20 queries × 4 platforms = 80 combinations.
-- Extended scope: 20 queries × 2 platforms = 40 supplementary combinations.
-- All-platform maximum: 120 combinations.
-- Project completion gate: at least 60 valid **primary-platform** observations.
-
-Claude and Copilot are supplementary discovery surfaces. They do not change or satisfy the original PRD completion gate.
-
-Normalized capture filenames are:
-
-```text
-Q001_google.txt
-Q001_chatgpt.txt
-Q001_gemini.txt
-Q001_perplexity.txt
-Q001_claude.txt
-Q001_copilot.txt
-```
-
-## Safe collection and import workflow
-
-The default next task remains primary-only:
+Regenerate the deterministic scoped analysis and final dashboard artifacts:
 
 ```powershell
-python -m src.next_collection_task
-python -m src.next_collection_task --include-extended
-python -m src.collection_status
-```
-
-Preview Q001 as one atomic six-file batch:
-
-```powershell
-python -m src.import_observations `
-  --input-dir research/raw `
-  --query-id Q001 `
-  --dry-run
-```
-
-The importer ignores other query files, rejects duplicate query-platform pairs, assigns stable IDs in canonical platform order, and writes nothing if any selected candidate is invalid. It never fabricates missing URLs. Run `--write` only after reviewing `outputs/Q001_cross_platform_audit.md` and `.json`.
-
-## Capture quality
-
-Capture quality is a derived audit model; the PRD observation CSV schema is unchanged. It records candidate status, usability, citation completeness, URL completeness, metadata completeness, and notes.
-
-Citation labels and citation URLs are assessed separately. ChatGPT and Claude show citation labels in the retained Q001 answers even though their URLs were unavailable. Missing source URLs therefore do not mean no citations were shown, and a genuine answer is not failed solely for unavailable URLs.
-
-Vendor normalization includes focused customer-service aliases observed in Q001: Gorgias, Yuma AI (`Yuma AI`, `yuma.ai`), Tidio, eesel AI (`eesel AI`, `eesel.ai`), Decagon, context-qualified Sierra, and Creatio. `Freshdesk` maps to Freshworks; `Freddy AI` requires Freshdesk/Freshworks context. `Fin AI` maps to Intercom only with Intercom context.
-
-## Scoped analysis and outputs
-
-Analysis defaults to `primary` and never silently mixes extended observations:
-
-```powershell
-python -m src.calculate_visibility
 python -m src.calculate_visibility --scope primary
 python -m src.calculate_visibility --scope extended
 python -m src.calculate_visibility --scope all
 python -m src.generate_report --scope primary
+python -m src.generate_report --scope extended
+python -m src.generate_report --scope all
 python -m src.score_opportunities --scope primary
+python -m src.audit_observations
+python -m src.final_reporting
 ```
 
-Outputs carry the selected scope, for example:
+The canonical final output is `outputs/final_analysis.json`. The dashboard reads it without recalculating, importing, or changing production data:
 
-```text
-outputs/visibility_metrics_primary.json
-outputs/visibility_report_primary.md
-outputs/query_gap_analysis_primary.csv
-outputs/opportunity_backlog_primary.csv
-outputs/opportunity_report_primary.md
+```powershell
+streamlit run app.py
 ```
 
-JSON and report metadata state the selected scope and included platforms. Opportunity generation also defaults to primary observations.
+## Final artifacts
+
+- `outputs/final_executive_report.md` — concise executive report.
+- `outputs/final_analysis.json` — machine-readable canonical result for the dashboard.
+- `outputs/final_query_results.csv` — scope-labelled query-level findings.
+- `outputs/final_competitor_visibility.csv` — competitor frequency, first-position, platform, and query distribution.
+- `outputs/final_typewise_gaps.csv` — observed Typewise absences; absence is not missing data.
+- `outputs/final_opportunity_backlog.csv` — ranked, primary-scope data-backed opportunities.
+- `outputs/final_data_quality.csv` — validation and capture-quality findings.
+- `outputs/final_recommended_experiments.csv` — measured experiment proposals with limitations.
+
+Existing scope-labelled visibility reports, quality audit, raw-file manifest, evidence-match preview, and opportunity exports remain available in `outputs/`.
+
+## Scopes and methodology
+
+- `primary`: Google, ChatGPT, Gemini, Perplexity.
+- `extended`: Claude, Copilot.
+- `all`: all six platforms.
+
+Scopes are never silently mixed. Mention and citation rates are calculated only from validated observations in the selected scope. Vendors are canonicalized, counted once per observation, and positioned by first substantive appearance. Integration-only, publisher-only, URL-only, citation-card-only, interface, ownership, advertising, and follow-up-only mentions are excluded under the reviewed extraction protocol.
+
+This is a manual, session-specific snapshot. It is not market share, statistical significance, revenue impact, causal proof, or a guarantee that a content change will affect AI-platform inclusion. Visible citation labels, URLs, metadata, and source completeness are preserved or reported as unavailable rather than fabricated.
 
 ## Verification
 
 ```powershell
 python -m src.validate_data
-python -m pytest
+python -m src.audit_observations
 python -m src.collection_status
-python -m src.calculate_visibility --scope primary
-python -m src.calculate_visibility --scope extended
-python -m src.calculate_visibility --scope all
-python -m src.generate_report --scope primary
-python -m src.score_opportunities --scope primary
-streamlit run app.py
+python -m pytest --durations=20
 ```
 
-The Streamlit view remains a collection-readiness shell. It separates primary, extended, and overall progress and defaults its optional analysis display filter to Primary.
+See [visibility methodology](docs/visibility_methodology.md), [collection protocol](docs/observation_collection_protocol.md), and the archived [manual collection runbook](docs/manual_collection_runbook.md).
 
-See [docs/observation_collection_protocol.md](docs/observation_collection_protocol.md), [docs/manual_collection_runbook.md](docs/manual_collection_runbook.md), and [docs/visibility_methodology.md](docs/visibility_methodology.md).
+## Launch readiness
+
+The local launch package is ready but **not published**. It selects OPP001/Q003 automatically from the deterministic opportunity ordering and provides a buyer guide, deployment configuration, distribution copy, demo script, and isolated R001 controlled-rerun preregistration.
+
+```powershell
+python -m src.launch_readiness
+python -m src.launch_readiness --check
+python -m http.server 8766 --directory growth_assets
+```
+
+See [launch readiness](docs/launch_readiness.md) and [deployment instructions](docs/deployment/streamlit_deployment.md). No dashboard secrets or environment variables are required. Public dashboard verification, external publication, distribution, demo recording, and the rerun remain pending.

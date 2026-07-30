@@ -1,0 +1,93 @@
+Collection date: 2026-07-29
+Platform: Gemini
+Query ID: Q004
+Query: AI platform for automating customer support
+Model or mode: Pro
+Login status: Signed in
+Region: India
+Search or browsing enabled: Unknown
+Notes: Genuine completed response; visible citation labels retained.
+---
+Gemini said
+
+- heading "Gemini said" [level=2]
+  - paragraph: The landscape of AI customer support has shifted from basic chatbots to autonomous "Agentic AI" that can resolve complex, multi-step tickets without human intervention. Rather than just answering FAQs, the top platforms in 2026 plug directly into your backend systems to process refunds, update accounts, and route complex issues.
+  - paragraph: Because the right platform depends entirely on your business model, here is a breakdown of the top tools by their strongest use cases.
+  - heading "The E-Commerce Specialists" [level=2]
+  - paragraph: If you sell physical products, you need an AI that integrates deeply with Shopify, Magento, or BigCommerce to handle WISMO (Where Is My Order), returns, and exchanges.
+  - list:
+    - paragraph:
+      - text: "Yuma AI:"
+      - text: Purpose-built for retail workflows, Yuma integrates seamlessly with existing helpdesks (Zendesk, Kustomer) and commerce stacks without requiring a re-platform.
+      - superscript
+      - text: It boasts high automation rates (up to 89% for some brands) and features a specialized package tracker and pre-sales widget to drive conversions.
+      - superscript
+      - button "View source details for citations from Yuma AI and Yuma AI. Press Enter to open sources dialogue.":
+        - generic: Yuma AI
+        - generic: + 1
+    - paragraph:
+      - text: "Gorgias (AI Agent):"
+      - text: A heavyweight in the e-commerce space, Gorgias brings customer data directly into the support inbox.
+      - superscript
+      - text: Its AI Agent can execute in-ticket Shopify actions like canceling orders or issuing refunds autonomously.
+      - superscript
+      - button "View source details for citations from Reddit and Yuma AI. Press Enter to open sources dialogue.":
+        - generic: Reddit
+        - generic: + 1
+  - heading "Enterprise & Complex Workflows" [level=2]
+  - paragraph: For large companies that require the AI to pull data from multiple disparate backend systems (like Salesforce, proprietary databases, and billing software) to resolve a single ticket.
+  - list:
+    - paragraph:
+      - text: "Decagon:"
+      - text: Built strictly for the enterprise (used by Eventbrite, Rippling), Decagon focuses on multi-step workflow orchestration.
+      - superscript
+      - text: It handles massive voice and chat volumes natively, though it requires a longer deployment cycle and does not offer standard self-serve pricing.
+      - superscript
+      - button "View source details for citation from Fini AI. Press Enter to open sources dialogue.":
+        - generic: Fini AI
+    - paragraph:
+      - text: "Botpress: An enterprise-grade AI agent platform known for its \"hot handoffs.\""
+      - text: When the AI reaches its limit, it escalates the ticket to a human agent with full context and conversation summaries, staying active in the background.
+      - superscript
+      - text: It charges per conversation rather than per seat, making it highly scalable.
+      - superscript
+      - button "View source details for citation from Botpress. Press Enter to open sources dialogue.":
+        - generic: Botpress
+  - heading "Compliance & Heavily Regulated Industries" [level=2]
+  - paragraph: If you operate in fintech, insurance, or healthcare, a "hallucinated" answer isn't just annoying—it's a compliance violation.
+  - list:
+    - paragraph:
+      - text: "Fini:"
+      - text: Fini is built around a "Knowledge Atlas" that enforces strict single-source attribution.
+      - superscript
+      - text: Every response the AI gives traces back to exactly one authoritative policy article, ensuring it never invents information.
+      - superscript
+      - text: It boasts a 99.8% accuracy rate for enterprise deployments and automatically generates new help articles from human escalations.
+      - superscript
+      - button "View source details for citations from Fini AI, Fini AI and Fini AI. Press Enter to open sources dialogue.":
+        - generic: Fini AI
+        - generic: + 2
+  - heading "The Helpdesk Heavyweights" [level=2]
+  - paragraph: If you are already embedded in a major helpdesk ecosystem, the easiest path is often activating their native AI layers.
+  - list:
+    - paragraph:
+      - text: "Intercom (Fin AI):"
+      - text: Packages a customer-facing "Fin AI Agent" with an internal "Fin AI Copilot" for your human reps.
+      - superscript
+      - text: It is incredibly powerful for product-led SaaS companies, though it charges dynamically (typically $1 per resolved conversation) which can scale up costs quickly.
+      - superscript
+      - button "View source details for citations from Yuma AI and Crisp. Press Enter to open sources dialogue.":
+        - generic: Yuma AI
+        - generic: + 1
+    - paragraph:
+      - text: "Zendesk AI:"
+      - text: If you already use Zendesk, their Advanced AI tools seamlessly handle ticket classification, smart routing, and response suggestions.
+      - superscript
+      - text: It scales exceptionally well for massive teams but locks you further into their billing ecosystem.
+      - superscript
+      - button "View source details for citations from Reddit and Reddit. Press Enter to open sources dialogue.":
+        - generic: Reddit
+        - generic: + 1
+  - paragraph: "Use this interactive matrix to filter these platforms based on your specific operational needs and tech stack:"
+  - paragraph:
+    - generic: 

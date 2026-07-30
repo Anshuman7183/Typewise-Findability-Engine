@@ -1,0 +1,39 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q012
+Query: AI customer support platform with human oversight
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Unknown
+Notes: Fresh Q012 conversation; manually updated complete substantive answer retained. Source labels were visible; source URLs unavailable.
+---
+Here's how the current major platforms actually implement human-in-the-loop, as of mid-2026:
+
+Zendesk AI
+Zendesk's Copilot leans heavily on the "suggested reply" model — it recommends responses to human agents based on ticket content and historical data, accelerating resolution without removing the human from the loop, while a separate self-service bot deflects common queries before they ever reach an agent. Notably, one review points out that Zendesk Copilot requires a human agent in the loop for every single response — so it's on the more conservative end (approve-everything) rather than letting AI auto-resolve.
+
+Intercom / Fini / Decagon / Ada / Forethought
+These are grouped as the newer "agentic" wave. The general pattern: AI handles high-confidence cases autonomously and routes complex or low-confidence cases to human agents with full conversation context, intent classification, and customer history — the human isn't approving every AI message, they get a warm handoff with everything needed to resolve the issue. Industry data cited suggests AI now handles 60–80% of routine inquiries when accuracy safeguards are in place, while human agents take the complex, emotional, or high-stakes cases.
+
+Crescendo
+Positions itself around live handoffs rather than pre-send review: it delivers omni-channel "Augmented AI" with seamless, real-time handoffs to human agents, and has integrated GPT-5 into its stack.
+
+BlueTweak
+Runs both models side by side: a suggested-reply workflow where AI drafts and a human validates/edits before sending, plus a "human-on-the-loop" mode where an analytics layer aggregates performance data (CSAT, containment, repeat-contact signals) so teams monitor AI without reviewing every case. It also scores AI and human outputs against the same QA framework to refine confidence thresholds over time.
+
+Plivo
+Frames oversight as a safety mechanism for autonomous agents rather than just a review step: as AI shifts from simple chatbots to goal-driven autonomous agents, they need a "safety governor" — human-in-the-loop acting as an active safety net for live voice and text, not just labeling training data. It cites a median tier-1 deflection rate of 41.2% for enterprise AI agents in 2026.
+
+The general industry pattern
+The most common enterprise approach in 2026 is hybrid: buy a commercial platform for general customer service, and build custom AI agents for high-value, proprietary workflows. And a recurring theme across vendors: the real question isn't whether to use AI, but whether the platform can resolve tickets autonomously when confidence is high while still escalating with full context when it's not.
+
+Quick summary table
+Platform | Oversight style
+Zendesk AI | Approve-every-response (most conservative)
+Intercom/Fini/Decagon/Ada | Tiered autonomy — auto-resolve + warm handoff on escalation
+Crescendo | Real-time live handoff
+BlueTweak | Both pre-send review AND aggregate monitoring
+Plivo | Safety-governor framing for autonomous agents
+
+Visible source labels: Cometly; Fini; Crescendo; BlueTweak; Plivo; Voltifyagency.

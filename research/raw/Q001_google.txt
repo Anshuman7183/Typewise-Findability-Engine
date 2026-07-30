@@ -1,0 +1,92 @@
+Collection date: 2026-07-28
+Platform: Google
+Query ID: Q001
+Query: Best AI customer service platform
+Model or mode: Google Search
+Login status: Logged in
+Region: India
+Search or browsing enabled: Yes
+Notes: No AI Overview appeared. No follow-up was submitted.
+---
+
+AI OVERVIEW
+
+No AI Overview was shown.
+
+AI OVERVIEW SOURCES
+
+No AI Overview sources were shown.
+
+ORGANIC SEARCH RESULTS
+
+Result 1
+Title: The 10 Best AI Agents for Customer Support in 2026 - Botpress
+Snippet: The 10 Best AI Agents for Customer Support in 2026
+Platform	Best For
+Zendesk AI	Teams already on Zendesk
+Tidio (Lyro)	Teams that need AI live in hours
+Salesforce (Agentforce)	Salesforce-native service orgs
+Helpshift	Gaming and mobile-first verticals
+6 more rowsâ€¢19 Jun 2026
+URL: Unknown
+Displayed address: https://botpress.com â€º blog â€º ai-agent-customer-support
+
+Result 2
+Title: The 9 best customer service AI tools in 2026 (compared)
+Snippet: 12 Jun 2026 â€” Best overall for most teams: eesel AI. Best if you live in a suite already: Zendesk AI and Freshdesk Freddy. AI Agent, Inbox, Help Center, and ...
+URL: Unknown
+Displayed address: https://www.eesel.ai â€º blog â€º best-customer-service-ai
+
+Result 3
+Title: 8 best AI agents for customer support tasks in 2026
+Snippet: 7 Apr 2026 â€” Decagon is an enterprise AI customer support platform designed to help you build, scale, and optimize support AI agents. I came across the ...Read more
+Fin
+Gumloop
+Help Scout AI
+Forethought
+URL: Unknown
+Displayed address: https://www.gumloop.com â€º blog â€º ai-agents-for-custom...
+
+Result 4
+Title: The Customer Service AI Platform for Modern Support Teams
+Snippet: Leading the market with unmatched results. Forethought is the leading AI agent for customer support platformâ€”recognized by G2 for ROI and customer satisfaction.
+URL: https://forethought.ai
+
+Result 5
+Title: 10 best AI tools for customer support in 2026
+Snippet: Freshdesk is an agentic AI customer service platform that helps resolve every issue and customer query instantly and intelligently.
+URL: Unknown
+Displayed address: https://www.freshworks.com â€º customer-service â€º ai
+
+Result 6
+Title: Best AIs for customer support? Tested a bunch. Some ...
+Snippet: Intercom (Fin) â€“ probably the best-built right now, accurate, flexible, and developing fastest. Freshdesk Freddy, Gorgias Automate, HubSpot ...
+URL: Unknown
+Displayed source: Reddit Â· r/CRM
+
+Result 7
+Title: 10 Best AI Chatbots for Customer Service in 2026
+Snippet: 4 days ago â€” Tidio, Freshdesk, Chatbase, Zendesk, Salesforce, and Hubspot are some of the best chatbots platforms for customer service AI.
+URL: Unknown
+Displayed address: https://www.mirrorfly.com â€º blog â€º ai-chatbots-for-custo...
+
+Result 8
+Title: Fin. The highest performing Customer Agent
+Snippet: Fin empowers you to measure and monitor everything happening within your customer experience and operations, and get alerted to the things you care about most.Read more
+URL: https://fin.ai
+
+Result 9
+Title: 9 Best AI Customer Service Software 2025 (AI Agents ...
+Snippet: 23:40. 10 key moments in this video.
+URL: Unknown
+Displayed source: YouTube Â· Business Solution
+
+Result 10
+Title: Stop Overwhelming Your Support Team: Top AI Customer ...
+Snippet: 5:27. Discover top AI customer service platforms like ClickUp, Ada, Intercom's Fin, Customer, and Freshesk's Freddy AI.
+URL: Unknown
+Displayed source: YouTube Â· ClickUp
+
+SPONSORED RESULTS
+
+No sponsored results were recorded.

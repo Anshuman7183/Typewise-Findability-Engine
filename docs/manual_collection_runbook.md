@@ -1,4 +1,4 @@
-# Manual collection runbook
+# Manual collection runbook (archived after Q001–Q020 completion)`r`n`r`nCollection is frozen at 120 validated observations. Do not collect Q021 or recollect existing platforms unless a separately approved methodology update reopens collection. This file is retained as the historical protocol for any approved future measurement run.`r`n`r`n# Manual collection runbook
 
 Show the next primary-platform task:
 

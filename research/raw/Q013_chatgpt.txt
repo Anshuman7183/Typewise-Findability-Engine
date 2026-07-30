@@ -1,0 +1,25 @@
+Collection date: 2026-07-29
+Platform: ChatGPT
+Query ID: Q013
+Query: How to reduce customer service handling time with AI
+Model or mode: Unknown
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Unknown
+Notes: generic_guidance. Complete exact-query guidance retained; platform examples and source cards are not vendor recommendations.
+---
+Start by attacking the minutes—not by installing a chatbot.
+
+Average handling time consists of the customer interaction, hold time, and after-call work. Treat these as separate problems because each requires a different AI intervention.
+
+Break every interaction into measurable stages: customer identification (pre-validate identity and retrieve account); intent discovery (intent detection and adaptive data collection); investigation (automatic case packet and knowledge retrieval); decision (policy engine with recommended action); execution (AI-triggered workflows and API actions); response (grounded reply generation); and wrap-up (automatic summary and field completion). Do not rely only on one overall AHT number. Measure how many seconds are spent in each stage for each contact reason.
+
+Give the agent a completed case packet with verified customer, subscription and account status; detected intent and urgency; relevant order, payment or product information; previous conversations; likely root cause; applicable policy; missing information; recommended action; and draft response. The agent should not have to open five applications and reconstruct what happened. Use controlled tools to check order status, check refund eligibility, issue refunds, create replacements, reset account access, reschedule delivery, update subscriptions, apply credit, create engineering bugs, and schedule follow-up. Low-risk actions may execute automatically; medium-risk actions should be prepared for agent approval; high-risk actions should gather evidence and route to a specialist.
+
+Replace knowledge-base searching with evidence retrieval. Retrieve the relevant policy, troubleshooting procedure, customer-specific account information, and recent product or incident data. Show the recommended answer, supporting source, confidence level, conflicting policies, and source-update date. When the answer cannot be supported by an approved source, the AI should explicitly say it lacks sufficient evidence.
+
+Collect diagnostic information before the human joins, eliminate routing and transfer time through intent, product, language, tier, sentiment, complexity, financial or regulatory risk, required skills, and prior transfers, then automate call assistance and after-call work. During voice calls, transcribe, detect issue and workflow, surface the correct procedure, pre-fill forms, highlight mandatory compliance statements, track unresolved questions, and generate the final summary and disposition. After the call, agents should review rather than write summaries, root-cause category, resolution code, customer commitment, follow-up date, CRM notes, and escalation reason.
+
+Prioritize by total time consumed—not ticket volume alone. Do not optimize AHT in isolation: lower AHT does not automatically mean better service. Use release gates requiring AHT reduction, stable or improved first-contact resolution and CSAT, no increase in repeat contacts, lower transfers and reopens, no unauthorized financial or account actions, and traceable generated answers. The strongest design is AI intake plus automatic case preparation, grounded decision support, controlled system actions, and automatic wrap-up.
+
+Visible citations: Genesys; Zendesk; Salesforce; Intercom. Visible citation URLs: Unknown.

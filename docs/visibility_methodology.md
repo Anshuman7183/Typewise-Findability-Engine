@@ -22,9 +22,9 @@ Opportunity generation defaults to primary observations. No metric combines tier
 
 ## Formulas
 
-- Typewise mention rate = scoped observations where Typewise is mentioned ÷ total valid scoped observations.
-- Typewise citation rate = scoped observations containing a captured Typewise website citation ÷ total valid scoped observations.
-- Vendor share of voice = scoped observations mentioning the vendor ÷ total valid scoped observations.
+- Typewise mention rate = scoped observations where Typewise is mentioned Ã· total valid scoped observations.
+- Typewise citation rate = scoped observations containing a captured Typewise website citation Ã· total valid scoped observations.
+- Vendor share of voice = scoped observations mentioning the vendor Ã· total valid scoped observations.
 - Average vendor position uses the one-based first occurrence in observations that contain the vendor.
 
 A vendor is counted at most once per observation. First-appearance order is preserved. Typewise is excluded from the most-visible-competitor calculation; ties resolve alphabetically.
@@ -39,7 +39,7 @@ Canonical cited domains are derived only from captured HTTP(S) URLs, counted at 
 
 ## Citation limitations
 
-Citation-label completeness and URL completeness are separate. A provider can show visible citation labels without exposing their URLs. Such a genuine answer remains usable, with the URL limitation reported rather than converted into “no citations” or a fabricated URL.
+Citation-label completeness and URL completeness are separate. A provider can show visible citation labels without exposing their URLs. Such a genuine answer remains usable, with the URL limitation reported rather than converted into â€œno citationsâ€ or a fabricated URL.
 
 ## Vendor canonicalization
 
@@ -49,4 +49,4 @@ Focused Q001 support includes Gorgias, Yuma AI, Tidio, eesel AI, Decagon, Sierra
 
 ## Limitations
 
-Zero observations produce zero-safe metrics and no rankings. Partial data is a timestamped snapshot affected by time, geography, personalization, account, model, session, and product changes. This milestone does not build the final dashboard or run a growth experiment.
+Zero observations produce zero-safe metrics and no rankings. The final dashboard and executive report read a canonical deterministic export; they do not recalculate metrics or mutate production data. The snapshot remains affected by time, geography, personalization, account, model, session, and product changes. A complete generic-guidance response with an empty vendor order is valid, while its absence of vendors is not treated as missing data. The reporting milestone does not launch a growth experiment or claim that an evidence match requires a platform mention.

@@ -1,0 +1,15 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q014
+Query: AI tools to reduce support costs
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: Fresh Q014 response.
+---
+AI resolution agents: Intercom Fin, Zendesk AI, Ada, Decagon, Forethought, Lorikeet, and Gladly. Level AI provides real-time agent and manager assistance. Built-in AI helpdesks include Zendesk, Freshdesk, Help Scout, HubSpot Service Hub, Gorgias, and Zoho Desk. Lorikeet's Coach supports QA/analytics.
+
+Price models include per resolution, per deflection, and per seat. Human-handled tickets costing roughly $1.25–$4 can be replaced with AI resolutions closer to $0.80–$2.00 while keeping CSAT flat or better, but re-contacts can erase savings. Assess ticket difficulty, resolution definition, agent-assist versus automation, and existing-stack integration.
+
+Generated follow-up retained in unprocessed capture. Visible citation: Lorikeet URL excluded from vendor extraction.

@@ -1,0 +1,36 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q008
+Query: Customer service AI platforms compared
+Model or mode: Unknown
+Login status: Signed in
+Region: India
+Search or browsing enabled: Unknown
+Notes: Genuine completed fresh response; provider comparison tables, caveats, follow-up, and visible source URLs retained.
+---
+Claude responded
+Autonomous resolution agents:
+Sierra | Enterprise, brand-voice-heavy CX | Complex multi-turn conversations.
+Decagon | Enterprise SaaS/fintech | Deep integrations and workflow-heavy automation.
+Intercom Fin | Teams already on Intercom | Resolution-based pricing and Intercom inbox coupling.
+Lorikeet | Regulated industries | Autonomous action with audit trails and per-resolution pricing.
+Salesforce Agentforce | Salesforce-native organizations | Deep CRM tie-in.
+
+Helpdesks with AI layers:
+Zendesk | Mature omnichannel teams | AI agents, agent copilot, triage and auto-QA.
+Freshdesk | Startups to enterprises | Zia AI assistant, sentiment and anomaly flags.
+Gorgias | E-commerce/Shopify | Order, refund and subscription integrations.
+Help Scout | Small/growing teams | AI Drafts, AI Summarize and AI Answers.
+Kustomer | CRM + support | Unified customer profiles.
+
+Overlay tools: eesel AI layers onto Zendesk, Freshdesk and Gorgias; Forethought, Ada and Kore.ai are deflection-first overlays.
+Voice/automation: Crescendo.ai provides chat, voice, email and SMS support; Zoho Desk suits the Zoho ecosystem.
+Lightweight/SMB: Tidio and Landbot suit lead-generation and simple chat.
+Caveats: Compare resolution rather than deflection, pricing model, compliance/audit needs, and fit with the existing stack.
+
+Visible citations:
+Lorikeet - URL: https://www.lorikeetcx.ai/articles/best-ai-customer-support-software
+Eesel AI - URL: https://www.eesel.ai/blog/best-customer-service-ai
+Monday.com - URL: https://monday.com/blog/service/ai-customer-service-software/
+Freshworks - URL: https://www.freshworks.com/customer-service/support/ai/
+Crescendo - URL: https://www.crescendo.ai/blog/best-ai-driven-customer-support-automation-platforms

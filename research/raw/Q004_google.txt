@@ -1,0 +1,311 @@
+Collection date: 2026-07-29
+Platform: Google
+Query ID: Q004
+Query: AI platform for automating customer support
+Model or mode: Google Search
+Login status: Signed in
+Region: India
+Search or browsing enabled: Google Search
+Notes: No CAPTCHA or unusual-traffic warning visible.
+---
+AI OVERVIEW
+No AI Overview was shown.
+
+AI OVERVIEW SOURCES
+No AI Overview sources were shown.
+
+ORGANIC SEARCH RESULTS
+- heading "Search Results" [level=1]
+- main:
+  - separator
+  - heading "Featured snippet from the web" [level=2]
+  - heading "Top AI tools for customer support in 2026 (ranked)" [level=3]
+  - table "Top AI tools for customer support in 2026 (ranked)":
+    - rowgroup:
+      - row "Rank Tool Resolution Rate":
+        - columnheader "Rank"
+        - columnheader "Tool"
+        - columnheader "Resolution Rate"
+      - row "1 Automation Anywhere 80% - 90%":
+        - cell "1"
+        - cell "Automation Anywhere"
+        - cell "80% - 90%"
+      - row "2 ServiceNow 30% - 40%":
+        - cell "2"
+        - cell "ServiceNow"
+        - cell "30% - 40%"
+      - row "3 Salesforce Agentforce 75% - 85%":
+        - cell "3"
+        - cell "Salesforce Agentforce"
+        - cell "75% - 85%"
+      - row "4 Zendesk AI 75% - 80%":
+        - cell "4"
+        - cell "Zendesk AI"
+        - cell "75% - 80%"
+  - link "1 more row":
+    - /url: https://www.automationanywhere.com/company/blog/best-ai-tools-for-customer-support
+  - generic: •
+  - generic: 18 Jun 2026
+  - link "Best AI Tools for Customer Support in 2026 Automation Anywhere https://www.automationanywhere.com › Blog":
+    - /url: https://www.automationanywhere.com/company/blog/best-ai-tools-for-customer-support
+    - heading "Best AI Tools for Customer Support in 2026" [level=3]: Best AI Tools for Customer Support in 2026
+    - generic: Automation Anywhere
+    - generic: https://www.automationanywhere.com › Blog
+  - button "About this result":
+  - link:
+    - /url: https://support.google.com/websearch?p=featured_snippets&hl=en-IN
+  - link "About featured snippets":
+    - /url: https://support.google.com/websearch?p=featured_snippets&hl=en-IN
+  - generic: •
+  - button "Feedback":
+    - generic: Feedback
+  - heading "Web results" [level=2]
+  - link "The Customer Service AI Platform for Modern Support Teams Forethought https://forethought.ai":
+    - /url: https://forethought.ai/
+    - heading "The Customer Service AI Platform for Modern Support Teams" [level=3]: The Customer Service AI Platform for Modern Support Teams
+    - generic: Forethought
+    - generic: https://forethought.ai
+  - button "About this result":
+  - emphasis: Deploy AI agents that collaborate across your customer journey
+  - text: by identifying, solving, classifying, and supporting your team without added overhead.
+  - link "Best 6 AI Software For Customer Service Teams in 2026 Crisp https://crisp.chat › blog › ai-software-customer-service":
+    - /url: https://crisp.chat/en/blog/ai-software-customer-service/
+    - heading "Best 6 AI Software For Customer Service Teams in 2026" [level=3]: Best 6 AI Software For Customer Service Teams in 2026
+    - generic: Crisp
+    - generic: https://crisp.chat › blog › ai-software-customer-service
+  - button "About this result":
+  - generic: 4 Sept 2025 —
+  - emphasis: AI goes far beyond automating simple replies
+  - text: . It helps teams write better answers, summarize long threads, detect topics, adapt tone, update ...
+  - img "Rated 4.7 out of 5, (461) user reviews":
+    - text: "4.7"
+    - text: (461)
+  - text: ·
+  - text: Free · ‎Communication
+  - list:
+    - link "Why should you bring in AI to...":
+      - /url: https://crisp.chat/en/blog/ai-software-customer-service/#why-should-you-bring-in-ai-to-your-customer-service-teams
+      - generic: Why should you bring in AI to...
+    - link "Best practices to implement AI...":
+      - /url: https://crisp.chat/en/blog/ai-software-customer-service/#best-practices-to-implement-ai-within-your-company
+      - generic: Best practices to implement AI...
+  - link "AI in Customer Service IBM https://www.ibm.com › think › topics › ai-in-customer-...":
+    - /url: https://www.ibm.com/think/topics/ai-in-customer-service
+    - heading "AI in Customer Service" [level=3]: AI in Customer Service
+    - generic: IBM
+    - generic: https://www.ibm.com › think › topics › ai-in-customer-...
+  - button "About this result":
+  - generic: 15 May 2025 —
+  - emphasis: AI gives businesses a competitive edge
+  - text: by analyzing customer behavior in real time, anticipating needs, improving decision-making and resolving ...
+  - link "Read more":
+    - /url: https://www.ibm.com/think/topics/ai-in-customer-service#:~:text=AI%20gives%20businesses%20a%20competitive,resolving%20issues%20before%20they%20escalate.
+  - 'link "Freshdesk: AI-powered platform for modern customer service Freshworks https://www.freshworks.com › freshdesk"':
+    - /url: https://www.freshworks.com/freshdesk/
+    - 'heading "Freshdesk: AI-powered platform for modern customer service" [level=3]': "Freshdesk: AI-powered platform for modern customer service"
+    - generic: Freshworks
+    - generic: https://www.freshworks.com › freshdesk
+  - button "About this result":
+  - emphasis: Freshdesk is an AI-powered customer service solution
+  - text: that's easy to set up, simple to use, and built to boost agent productivity and deliver seamless ...
+
+  - 'link "AI customer service: strategy, agents, and solutions guide Databricks https://www.databricks.com › ... › Data + AI Foundations"':
+    - /url: https://www.databricks.com/blog/ai-customer-service
+    - 'heading "AI customer service: strategy, agents, and solutions guide" [level=3]': "AI customer service: strategy, agents, and solutions guide"
+    - generic: Databricks
+    - generic: https://www.databricks.com › ... › Data + AI Foundations
+  - button "About this result":
+  - emphasis: AI customer service
+  - text: combines natural language processing, machine learning, and predictive analytics to automate routine inquiries while freeing human agents
+  - link "What are AI Customer Service Platforms? - NiCE nice.com https://www.nice.com › Glossary":
+    - /url: https://www.nice.com/glossary/ai-customer-service-platforms
+    - heading "What are AI Customer Service Platforms? - NiCE" [level=3]: What are AI Customer Service Platforms? - NiCE
+    - generic: nice.com
+    - generic: https://www.nice.com › Glossary
+  - button "About this result":
+  - emphasis: AI customer service platforms
+  - text: are advanced software solutions that leverage artificial intelligence (AI) to enhance and automate customer service operations.
+  - link "Read more":
+    - /url: https://www.nice.com/glossary/ai-customer-service-platforms#:~:text=AI%20customer%20service%20platforms%20are,and%20automate%20customer%20service%20operations.
+  - heading "People also ask" [level=2]
+  - button "Which platforms use AI to automate customer support?":
+    - generic: Which platforms use AI to automate customer support?
+  - button "Which AI model is best for customer support?":
+    - generic: Which AI model is best for customer support?
+  - button "Which platform is best for AI automation?":
+    - generic: Which platform is best for AI automation?
+  - button "What are the 5 major AI platforms?":
+    - generic: What are the 5 major AI platforms?
+  - heading "Web results" [level=2]
+  - 'link "AI for Customer Support: What tools are the best for SaaS/ ... Reddit · r/automation 70+ comments · 1 year ago"':
+    - /url: https://www.reddit.com/r/automation/comments/1krzg1h/ai_for_customer_support_what_tools_are_the_best/
+    - 'heading "AI for Customer Support: What tools are the best for SaaS/ ..." [level=3]': "AI for Customer Support: What tools are the best for SaaS/ ..."
+    - generic: Reddit · r/automation
+    - generic: 70+ comments · 1 year ago
+  - button "About this result":
+  - generic: Hey Folks - First off... I've gotten a RIDICULOUS amount of value from everyone in r/Automation - I'm a long time lurker. First time poster but ...
+  - link "73 answers":
+    - /url: https://www.reddit.com/r/automation/comments/1krzg1h/ai_for_customer_support_what_tools_are_the_best/oee25uu/
+  - generic: ·
+  - generic: "Top answer:"
+  - generic: QueryPal trains itself off your customer support tickets and internal documents if that's ...
+  - link "Has anyone successfully implemented AI for ...":
+    - /url: https://www.reddit.com/r/startups/comments/1ckuui7/has_anyone_successfully_implemented_ai_for/
+    - text: Has anyone successfully implemented
+    - emphasis: AI
+    - text: for ...
+  - generic: 84 answers
+  - generic: 5 May 2024
+  - link "Do you guys know any good AI to replace customer ...":
+    - /url: https://www.reddit.com/r/smallbusiness/comments/1m5i5hu/do_you_guys_know_any_good_ai_to_replace_customer/
+    - text: Do you guys know any good
+    - emphasis: AI
+    - text: to replace
+    - emphasis: customer
+    - text: ...
+  - generic: 132 answers
+  - generic: 21 Jul 2025
+  - link "More results from www.reddit.com":
+    - /url: /search?q=AI+platform+for+automating+customer+support+site:www.reddit.com&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&sa=X&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQrQIoAnoECC0QAw
+  - link "AI for customer service & support | Zendesk AI platform Zendesk https://www.zendesk.com › service › ai":
+    - /url: https://www.zendesk.com/in/service/ai/
+    - heading "AI for customer service & support | Zendesk AI platform" [level=3]: AI for customer service & support | Zendesk AI platform
+    - generic: Zendesk
+    - generic: https://www.zendesk.com › service › ai
+  - button "About this result":
+  - emphasis: Zendesk AI
+  - text: powers customer service with AI agents, copilots, automation and QA. Resolve complex enquiries across chat, email and voice.
+  - link "11 Best AI Chatbots for Customer Support in 2026 - Fin fin.ai https://fin.ai › learn › best-ai-chatbots-customer-support":
+    - /url: https://fin.ai/learn/best-ai-chatbots-customer-support
+    - heading "11 Best AI Chatbots for Customer Support in 2026 - Fin" [level=3]: 11 Best AI Chatbots for Customer Support in 2026 - Fin
+    - generic: fin.ai
+    - generic: https://fin.ai › learn › best-ai-chatbots-customer-support
+  - button "About this result":
+  - generic: 13 Apr 2026 —
+  - text: The leading
+  - emphasis: platforms
+  - text: for
+  - emphasis: customer support automation
+  - text: in 2026 include Fin (Intercom), Zendesk
+  - emphasis: AI
+  - text: ", Ada, Tidio (Lyro), Freshdesk (Freddy"
+  - emphasis: AI
+  - text: ), ...
+  - link "Read more":
+    - /url: https://fin.ai/learn/best-ai-chatbots-customer-support#:~:text=The%20leading%20platforms%20for%20customer,Salesforce%20Agentforce%2C%20Gorgias%2C%20and%20Kore.ai.
+  - heading "People also search for" [level=2]
+  - link "Free ai platform for automating customer support":
+    - /url: /search?sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&q=Free+ai+platform+for+automating+customer+support&sa=X&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ1QJ6BAgpEAE
+    - generic: Free ai platform for automating customer support
+  - link "Best ai platform for automating customer support":
+    - /url: /search?sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&q=Best+ai+platform+for+automating+customer+support&sa=X&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ1QJ6BAhCEAE
+    - generic: Best ai platform for automating customer support
+  - link "Free AI tools for customer service":
+    - /url: /search?sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&q=Free+AI+tools+for+customer+service&sa=X&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ1QJ6BAhBEAE
+    - generic: Free AI tools for customer service
+  - link "Customer support AI agent GitHub":
+    - /url: /search?sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&q=Customer+support+AI+agent+GitHub&sa=X&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ1QJ6BAg-EAE
+    - generic: Customer support AI agent GitHub
+  - link "AI customer support chatbot":
+    - /url: /search?sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&q=AI+customer+support+chatbot&sa=X&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ1QJ6BAg9EAE
+    - generic: AI customer support chatbot
+  - link "AI customer support platform":
+    - /url: /search?sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&q=AI+customer+support+platform&sa=X&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ1QJ6BAg6EAE
+    - generic: AI customer support platform
+  - link "AI in customer service examples":
+    - /url: /search?sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&q=AI+in+customer+service+examples&sa=X&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ1QJ6BAgxEAE
+    - generic: AI in customer service examples
+  - link "Forethought AI":
+    - /url: /search?sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&q=Forethought+AI&sa=X&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ1QJ6BAgrEAE
+    - generic: Forethought AI
+  - navigation:
+    - heading "Page navigation" [level=1]
+    - text: "1"
+    - link "Page 2":
+      - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=10&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8tMDegQITBAE
+      - text: "2"
+    - link "Page 3":
+      - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=20&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8tMDegQITBAG
+      - text: "3"
+    - link "Page 4":
+      - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=30&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8tMDegQITBAI
+      - text: "4"
+    - link "Page 5":
+      - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=40&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8tMDegQITBAK
+      - text: "5"
+    - link "Page 6":
+      - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=50&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8tMDegQITBAM
+      - text: "6"
+    - link "Page 7":
+      - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=60&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8tMDegQITBAO
+      - text: "7"
+    - link "Page 8":
+      - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=70&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8tMDegQITBAQ
+      - text: "8"
+    - link "Page 9":
+      - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=80&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8tMDegQITBAS
+      - text: "9"
+    - link "Page 10":
+      - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=90&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8tMDegQITBAU
+      - text: "10"
+    - heading "Next" [level=2]:
+      - link "Next":
+        - /url: /search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnu-V-ohHfOODc6AiQqZQtaqBZgvjA:1785308973220&ei=Ladpauz9DIqR4-EProHMqAI&start=10&sa=N&sstk=AU9db-A95xizxCycbX_TK3Uste6a3f3vrNhSW2te7EqYxuFc_YOuEQO-rxZTHzbpudmp4fXQj31DWmFcyxgugO9YPLnaMQ5EA33AMQ&ved=2ahUKEwisyKaZqveVAxWKyDgGHa4AEyUQ8NMDegQITBAW
+        - generic: Next
+  - navigation
+- contentinfo:
+  - heading "Footer links" [level=1]
+  - generic: Results are personalised
+  - generic: "-"
+  - link "Try without personalisation":
+    - /url: https://www.google.com/search?q=AI+platform+for+automating+customer+support&sca_esv=6d51a9cfa37d5925&sxsrf=APpeQnvsQCZYwapANwBLWaAg-OIKNMzUTg:1785308958144&source=hp&ei=Hqdpav6WBoCahvcPxtvO6Qc&iflsig=ABILxe8AAAAAamm1LlkvEBHtAKho5_r6sTlpucGliPw4&ved=0ahUKEwj-nYySqveVAxUAjeEIHcatM30Q4dUDCCs&uact=5&oq=AI+platform+for+automating+customer+support&gs_lp=Egdnd3Mtd2l6IitBSSBwbGF0Zm9ybSBmb3IgYXV0b21hdGluZyBjdXN0b21lciBzdXBwb3J0SE5QAFgAcAB4AJABAJgBAKABAKoBALgBA8gBAPgBAvgBAZgCAKACAJgDAJIHAKAHALIHALgHAMIHAMgHAIAIAQ&sclient=gws-wiz&peek_pws=0
+    - generic: Try without personalisation
+  - text: India
+  - button "Gouri Nagar, Old Town, Bhubaneswar, Odisha - Based on your places (Home)":
+    - generic: Gouri Nagar, Old Town, Bhubaneswar, Odisha
+    - text: "-"
+    - generic: Based on your places (Home)
+  - text: "-"
+  - button "Update location": Update location
+  - link "Help":
+    - /url: https://support.google.com/websearch/?p=ws_results_help&hl=en-IN&fg=1
+  - link "Send feedback":
+    - /url: "#"
+  - link "Privacy":
+    - /url: https://policies.google.com/privacy?hl=en-IN&fg=1
+  - link "Terms":
+    - /url: https://policies.google.com/terms?hl=en-IN&fg=1
+
+SPONSORED RESULTS
+  - region "Ads":
+    - heading "Sponsored result" [level=2]
+    - link "AI Agents for Customer Support - Trusted by 1000+ Customers DevRev https://www.devrev.ai › ai-agents":
+      - /url: https://devrev.ai/plp/customer-support-teams-in
+      - heading "AI Agents for Customer Support - Trusted by 1000+ Customers" [level=3]: AI Agents for Customer Support - Trusted by 1000+ Customers
+      - generic: DevRev
+      - generic: https://www.devrev.ai › ai-agents
+    - button "Why this ad?":
+    - generic: Don’t replace human judgment, amplify it using DevRev AI agents for support. Book a demo
+    - generic: 10K+ visits in past month
+    - button "Hide sponsored result":
+      - separator
+      - generic: Hide sponsored result
+  - heading "Sponsored results" [level=2]
+  - link "AI Customer Support Software - End Manual Ticket Work DevRev https://www.devrev.ai › ai_teammate › support":
+    - /url: https://devrev.ai/plp/customer-support-teams-in
+    - heading "AI Customer Support Software - End Manual Ticket Work" [level=3]: AI Customer Support Software - End Manual Ticket Work
+    - generic: DevRev
+    - generic: https://www.devrev.ai › ai_teammate › support
+  - button "Why this ad?":
+  - generic: Don’t replace human judgment, amplify it using DevRev AI agents for support. Book a demo
+  - generic: 10K+ visits in past month
+  - link "Amazon Quick - AI Assistant - Amazon Quick Integrations Amazon Web Services https://aws.amazon.com":
+    - /url: https://aws.amazon.com/quick/
+    - heading "Amazon Quick - AI Assistant - Amazon Quick Integrations" [level=3]: Amazon Quick - AI Assistant - Amazon Quick Integrations
+    - generic: Amazon Web Services
+    - generic: https://aws.amazon.com
+  - button "Why this ad?":
+  - generic: One AI platform that works with your existing tools. Connect in minutes. Try for Free.
+  - button "Hide sponsored results":
+    - separator
+    - generic: Hide sponsored results

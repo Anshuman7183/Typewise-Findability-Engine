@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 
 from .analysis_models import AnalysisResult
@@ -40,11 +39,9 @@ def render_markdown_report(result: AnalysisResult, *, query_count: int, evidence
     """Render an honest report from an analysis result without inventing findings."""
     summary = result.summary
     lines = [
-        "# Typewise Visibility Report", "", "## Snapshot metadata", "",
-        f"- Generated at (UTC): {datetime.now(timezone.utc).replace(microsecond=0).isoformat()}",
+        "# Typewise Visibility Report", "", "## Snapshot metadata", "",        "- Generated from: deterministic validated local CSV snapshot.",
         f"- Analysis scope: `{result.scope}`.",
         f"- Included platforms: {', '.join(result.included_platforms)}.",
-        "- Source: validated local CSV snapshot.",
         "- Snapshot limitation: results may vary by time, geography, personalization, account, model, session, and product changes.",
         "", "## Dataset coverage", "",
         f"- Buyer queries: {query_count}", f"- Typewise evidence items: {evidence_count}",

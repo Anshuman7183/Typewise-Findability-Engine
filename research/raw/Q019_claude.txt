@@ -1,0 +1,20 @@
+Collection date: 2026-07-30
+Platform: Claude
+Query ID: Q019
+Query: AI support automation for e-commerce companies
+Model or mode: Claude response
+Login status: Signed in
+Region: Unknown
+Capture status: Complete visible response
+
+AI support automation is a high-ROI e-commerce use case because tickets are repetitive, documented, and tied to structured order, inventory, and shipping data.
+
+Core use cases: order status and tracking; returns and refunds; product questions; pre-purchase recommendations; ticket triage and routing; and proactive outreach on delays, damaged items, or subscription renewals.
+
+Typical architecture: chat widget/helpdesk integration; knowledge-base retrieval grounded in policies, FAQs and product documents; backend API access into Shopify/order systems; and escalation rules for angry customers, refunds above a threshold, or ambiguous requests.
+
+Risks: promises the bot cannot honor, missing escalation paths, insufficient transcript monitoring, weak knowledge-base refinement, and edge cases involving fraud, chargebacks, or vulnerable customers where human judgment matters.
+
+Integration examples shown: Zendesk, Intercom, Gorgias, Freshdesk, Shopify, and order systems. They are not substantive recommendations here.
+Generated follow-up: specific platforms/vendors, ROI or deflection rate, and build-vs-buy guidance.
+Notes: Complete generic-guidance response; vendor_order = []. No target-vendor mention was visible.

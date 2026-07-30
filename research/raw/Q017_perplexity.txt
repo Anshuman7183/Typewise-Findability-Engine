@@ -1,0 +1,20 @@
+Collection date: 2026-07-29
+Platform: Perplexity
+Query ID: Q017
+Query: AI customer service platform for logistics companies
+Model or mode: Search
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: Complete visible exact-query response, sources and generated follow-ups retained. No follow-up submitted.
+---
+Aisera: logistics and last-mile support with order/shipment tracking, notifications, agent assist and automated-resolution workflows.
+Raft: AI for freight forwarders and customs brokers with workflow automation.
+Calldesk: AI voice agents for WISMO, delivery exceptions and returns.
+Zowie: enterprise logistics AI agents emphasizing automation, multilingual support and ROI.
+For WISMO volume prioritize carrier-data integration and self-service; Calldesk is voice-focused; Raft and Aisera fit back-office workflow automation. Aisera is broadest, Calldesk voice-focused, Raft freight/customs specialized.
+Visible sources:
+https://aisera.com/solutions/industries/logistics/
+https://raft.ai/
+https://calldesk.ai/logistics
+https://getzowie.com/blog/top-10-ai-agent-platforms-for-logistics-customer-service-2026

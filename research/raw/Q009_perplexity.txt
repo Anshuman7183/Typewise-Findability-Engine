@@ -1,0 +1,29 @@
+Collection date: 2026-07-29
+Platform: Perplexity
+Query ID: Q009
+Query: GDPR-compliant AI customer service platform
+Model or mode: Unknown
+Login status: Signed in
+Region: India
+Search or browsing enabled: Enabled
+Notes: Genuine completed fresh response; shortlist, qualifications, caveats, visible source labels, and provider follow-ups retained. Visible source URLs unavailable.
+---
+If you’re looking for a GDPR-compliant AI customer service platform, a few vendors explicitly market themselves that way, including Wonderchat and Auralis. The right choice depends on whether you need features like on-prem deployment, source-cited answers, or regulated-industry support.
+
+Shortlist
+Platform | GDPR claims | Notable features
+Wonderchat | States it is GDPR compliant and SOC 2 certified | On-prem deployment option, flexible model selection, source-cited responses, geared toward regulated industries
+Auralis | States GDPR-compliant AI support | Transparent processing, data subject rights support, compliance guidance for support workflows
+
+What to verify
+A signed DPA is available. Data residency and subprocessors fit your requirements. The vendor supports deletion, access, and export requests. Logging, retention, encryption, and access controls are documented. The platform’s AI features don’t send personal data to unauthorised third parties.
+
+Provider follow-up questions:
+I need a solution for email and chat, cloud-based, GDPR only, small team
+We require an on-premise voice and chat solution, GDPR and HIPAA compliant
+
+Visible citations:
+1. Title: Wonderchat — AI Customer Service Platform | Secure & Compliant
+URL: Unknown
+2. Title: Auralis — GDPR Compliant AI Solution for Customer Support
+URL: Unknown

@@ -1,0 +1,17 @@
+Collection date: 2026-07-29
+Platform: Perplexity
+Query ID: Q014
+Query: AI tools to reduce support costs
+Model or mode: Search
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: Fresh Q014 response.
+---
+AI tools can reduce support costs through repetitive-ticket automation, self-service deflection, and faster complex-case handling.
+
+Intercom supports AI chat automation and human handoff. Zendesk AI is for existing Zendesk users. Freshdesk/Freshworks AI bundles support tooling. Tidio supports SMB chat and FAQ deflection. Chatbase and Wonderchat build support bots from help content. tawk.to is a lower-cost live-chat option with AI features.
+
+Start with high-volume low-complexity tickets, connect help-center and policy documents, retain human escalation, and measure deflection, resolution time, and customer satisfaction before expansion.
+
+Visible citations: fin; Comm100; Wonderchat; Robylon; BlueTweak; CoSupport. URLs: Unknown. Generated follow-ups retained in unprocessed capture.

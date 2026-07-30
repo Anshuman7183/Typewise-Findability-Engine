@@ -1,0 +1,111 @@
+{
+  "account_sign_in_state": "Unknown at preregistration; record the visible state at each collection without changing it to obtain a preferred answer.",
+  "baseline_metrics": {
+    "best_typewise_position": 6,
+    "platforms_with_typewise": [
+      "chatgpt"
+    ],
+    "typewise_cited": true,
+    "typewise_mentioned": true
+  },
+  "baseline_observations": [
+    {
+      "observation_id": "OBS013",
+      "platform": "google",
+      "query_id": "Q003",
+      "response_classification": "vendor-bearing",
+      "scope": "primary",
+      "typewise_cited": false,
+      "typewise_mentioned": false,
+      "typewise_position": null,
+      "vendor_order": [
+        "Salesforce",
+        "Zendesk",
+        "Freshworks",
+        "Zoho Desk",
+        "NICE",
+        "HubSpot",
+        "DevRev"
+      ]
+    },
+    {
+      "observation_id": "OBS014",
+      "platform": "chatgpt",
+      "query_id": "Q003",
+      "response_classification": "vendor-bearing",
+      "scope": "primary",
+      "typewise_cited": true,
+      "typewise_mentioned": true,
+      "typewise_position": 6,
+      "vendor_order": [
+        "Salesforce",
+        "Zendesk",
+        "Genesys",
+        "NICE",
+        "ServiceNow",
+        "Typewise",
+        "Ada",
+        "Freshworks",
+        "Decagon",
+        "Intercom"
+      ]
+    },
+    {
+      "observation_id": "OBS015",
+      "platform": "gemini",
+      "query_id": "Q003",
+      "response_classification": "vendor-bearing",
+      "scope": "primary",
+      "typewise_cited": false,
+      "typewise_mentioned": false,
+      "typewise_position": null,
+      "vendor_order": [
+        "Salesforce",
+        "Zendesk",
+        "ServiceNow",
+        "Helpshift",
+        "Intercom"
+      ]
+    },
+    {
+      "observation_id": "OBS016",
+      "platform": "perplexity",
+      "query_id": "Q003",
+      "response_classification": "vendor-bearing",
+      "scope": "primary",
+      "typewise_cited": false,
+      "typewise_mentioned": false,
+      "typewise_position": null,
+      "vendor_order": [
+        "Salesforce",
+        "Microsoft Dynamics 365",
+        "Zendesk",
+        "ServiceNow",
+        "Genesys",
+        "Freshworks",
+        "Kustomer"
+      ]
+    }
+  ],
+  "collection_protocol": "Use the retained exact query once per platform, preserve the full visible response and metadata, send no follow-up prompts, and classify complete generic guidance with vendor_order = [].",
+  "failure_criteria": "No additional Typewise mention/citation or position improvement, incomplete collection, unusable capture, or changed query invalidates a directional comparison.",
+  "generic_response_handling": "A complete exact-query generic response remains valid with vendor_order = []; it is not recollected to force vendor recommendations.",
+  "non_interference_rule": "Do not overwrite data/observations.csv, retained captures, reviewed orders, or baseline metrics. Write only to research/reruns/R001_enterprise_customer_service_automation/ and outputs/reruns/R001_comparison.json after the rerun is complete.",
+  "plan_id": "R001",
+  "platforms": [
+    "google",
+    "chatgpt",
+    "gemini",
+    "perplexity"
+  ],
+  "query": {
+    "query_id": "Q003",
+    "query_text": "Enterprise customer service automation software"
+  },
+  "region": "Unknown at preregistration; record the visible region if available.",
+  "selected_opportunity_id": "OPP001",
+  "status": "pre_registered_not_executed",
+  "success_criteria": "Record a pre/post change only if the exact query is collected once on all four platforms and Typewise is mentioned or cited on an additional platform, or improves its best observed position, while retaining full capture evidence.",
+  "timing_window": "No earlier than 14 days and no later than 42 days after verified public publication; record exact dates and do not substitute a different query.",
+  "ui_or_source_change_handling": "Record changed UI, missing source cards, unavailable URLs, login/CAPTCHA, or unavailable metadata verbatim. Do not infer or fabricate missing fields."
+}

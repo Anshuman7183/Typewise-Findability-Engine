@@ -1,0 +1,31 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q011
+Query: EU-based AI customer service software
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Unknown
+Notes: Fresh Q011 conversation. Complete visible answer and source links retained.
+---
+Here's a quick rundown of what's out there if you're looking for EU-based (or EU-hosted) AI customer service tools, since data residency and GDPR/AI Act compliance are usually the big drivers for this kind of search:
+
+European-founded / EU-hosted options
+Parloa (Germany) — a European-founded voice and conversational AI platform with a fast-growing customer base in Germany and the broader DACH and European market, and increasing international expansion, with European origins giving it a practical advantage for organisations prioritising GDPR-compliant voice AI with data processing within European infrastructure, particularly strong in German-speaking markets.
+Hay — a source-available AI customer service platform for e-commerce and SaaS teams where AI resolutions are bundled into a flat monthly fee rather than charged per-resolution. It's built on the Model Context Protocol, connecting AI reasoning to actions like processing refunds via Shopify, creating tickets in Zendesk, and updating records in HubSpot, and it's EU-hosted with a self-hosted option too, if code auditability matters to you.
+Eurekos — more of a training/knowledge-portal platform (with an AI layer called Saga AI for content discovery and adaptive learning) than a pure support-ticketing tool, but worth knowing if your "customer service" need leans toward self-service education.
+
+Global platforms with strong EU hosting/compliance options
+Zendesk — has positioned AI as its central strategic bet, with AI agents handling autonomous resolution of common queries, a Copilot for real-time agent suggestions, and AI-powered triage and routing based on intent and sentiment. Not EU-founded, but commonly deployed with EU data residency.
+Salesforce Service Cloud — full agentic customer service platform across every channel; has an EU-specific offering.
+
+One regulatory thing worth flagging: the EU AI Act classifies most chatbots as "limited-risk," requiring basic transparency like disclosing "this is an AI assistant," with more stringent "high-risk" rules kicking in if the bot handles sensitive tasks like loan decisions or biometric ID. 2026 is the year enforcement becomes tangible for CX platforms, with transparency and high-risk system controls applying broadly, and additional requirements extending into 2027 — so it's worth checking a vendor's compliance roadmap, not just their hosting location.
+
+Generated follow-up (not part of vendor extraction)
+Want me to narrow this down — e.g., by team size, channel (chat/voice/email), budget, or how deep you need the AI automation to go (simple chatbot vs. autonomous resolution)?
+
+Visible citations:
+1. Viewpoint Analysis — https://www.viewpointanalysis.com/post/customer-service-ai-software-options-2026
+2. SourceForge — https://sourceforge.net/software/ai-customer-service/europe/
+3. Azeon — https://azeon.ai/state-of-ai-customer-service/
+4. Advisecx — https://www.advisecx.com/resources/eu-ai-act-2026-cx-impact

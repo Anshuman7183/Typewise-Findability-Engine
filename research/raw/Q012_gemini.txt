@@ -1,0 +1,20 @@
+Collection date: 2026-07-29
+Platform: Gemini
+Query ID: Q012
+Query: AI customer support platform with human oversight
+Model or mode: Flash
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Unknown
+Notes: Fresh Q012 conversation. Complete visible answer retained; source labels were visible but URLs unavailable.
+---
+Combining AI customer support with human oversight—often called a Human-in-the-Loop (HITL) or Hybrid AI model—gives you the speed and 24/7 availability of automation without risking brand reputation or frustrating customers.
+Key Ways Human Oversight Works in Practice: Confidence Threshold Escalation transfers low-certainty chats to live agents with summary and reasoning; AI Copilot / Agent Assist leaves human agents to review, edit, and send; high-risk tasks trigger a human approval workflow; dashboards enable review of conversation logs and corrections.
+Top Platforms with Strong Human-AI Collaboration
+Intercom (Fin) | Fin shares the exact same inbox as live agents. Escalation is instant, and agents see Fin's conversation history alongside customer attributes.
+Zendesk AI | Features AI Copilot that assists agents in real time, auto-summarizes tickets, and routes via skill-based triggers.
+ASAPP | Built around Human-in-the-Loop Agent (HILA) architecture, dynamically coordinating between full automation and real-time human agent collaboration.
+Forethought | Agentic AI Copilot surfaces answers inside existing tools, auto-classifying tickets and generating drafted replies for human approval.
+Fini | Uses a reasoning-first engine that passes the exact reasoning trail to human agents upon low-confidence escalation.
+Key Rule of Thumb: A live agent should receive a 2-sentence context summary, sentiment breakdown, and the exact knowledge sources the AI consulted before taking over.
+Visible source labels: ASAPP; Fini AI; Zendesk.

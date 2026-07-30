@@ -1,0 +1,10 @@
+Collection date: 2026-07-30
+Platform: Gemini
+Query ID: Q018
+Query: Multilingual AI customer support for European businesses
+Model or mode: Flash Extended
+Login status: Signed in
+Region: Unknown
+Notes: Complete vendor-bearing response and table retained.
+---
+Fin AI (Intercom), Zendesk AI and ConvoCore. Claims cover 45+, 109+ and 30+ languages, native generation, automatic switching, voice, routing, knowledge-base syncing, GDPR, EU residency, PII scrubbing, human escalation and locale-specific formality. Generated follow-ups excluded from order.

@@ -1,0 +1,24 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q017
+Query: AI customer service platform for logistics companies
+Model or mode: Sonnet 5 Medium
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: Complete visible exact-query response, citations and generated follow-up retained. No follow-up submitted.
+---
+Shipment tracking can represent up to 70% of inbound support. Use live TMS/carrier data plus policy-executed exceptions; separate LLM conversation from deterministic rules for refunds, customs values and claims.
+Zowie: logistics-specialized deterministic Decision Engine; reported 30% phone-call reduction and 53% chat resolution at InPost.
+Sierra: multi-model orchestration and safety guardrails for large enterprises.
+Zendesk AI Agents: suited to existing Zendesk ticketing.
+Cognigy, LivePerson, NICE CXone, Observe.AI and Salesforce Einstein: enterprise tier for logistics-specific deployment capabilities.
+Kodif and Decagon: ecommerce/retail tracking, returns, refunds and cancellations with no-code operations workflows.
+parcelLab and AfterShip are notification-only, not conversational platforms.
+Evaluate volume, APIs for TMS/WMS/tracking, risk tolerance for autonomous versus copilot operation and multilingual support.
+Visible citations:
+https://www.usefini.com/guides/ai-support-platforms-logistics-freight
+https://www.aiagentsacademy.ai/blog/best-ai-customer-service-platforms-logistics-2026
+https://getzowie.com/blog/top-10-ai-agent-platforms-for-logistics-customer-service-2026
+https://www.eesel.ai/blog/ai-customer-support-for-logistics
+https://www.viewpointanalysis.com/post/customer-service-ai-software-options-2026

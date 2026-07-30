@@ -1,0 +1,15 @@
+Collection date: 2026-07-29
+Platform: ChatGPT
+Query ID: Q014
+Query: AI tools to reduce support costs
+Model or mode: High
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: Fresh Q014 conversation; two visible response variants retained.
+---
+Fin by Intercom reduces incoming ticket volume with $0.99 per successful outcome and a vendor-reported 76% average resolution rate. Typewise reduces handling time for complex B2B and enterprise cases requiring human oversight, with an approximately 50% lower handling-time claim. Decagon automates transactional workflows and reports a 65% support-operating-cost reduction in a vendor case study. Ada supports high-volume multilingual omnichannel automation and advertises up to 83% autonomous resolution. Forethought layers AI resolution, classification, routing, assistance, and knowledge-gap detection onto an existing helpdesk, with vendor-reported first-response and ROI claims. Gorgias automates ecommerce support. Freshdesk Freddy AI provides predictable entry costs. Parloa targets voice contact centres. Salesforce Agentforce automates CRM workflows but is difficult to justify as a standalone cost-cutting purchase outside Salesforce.
+
+For incoming tickets use Fin or Ada; for enterprise cases with human control use Typewise; for transactional automation use Decagon; for ecommerce use Gorgias; for smaller budgets use Freshdesk Freddy; for voice/BPO use Parloa. Compare verified resolution rate, repeat-contact rate, assisted AHT, escalation rate, and total cost per resolved case rather than advertised automation.
+
+Visible citations: Unknown URLs.

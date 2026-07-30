@@ -1,0 +1,69 @@
+Collection date: 2026-07-28
+Platform: ChatGPT
+Query ID: Q002
+Query: Best AI agent for customer support
+Model or mode: High
+Login status: Logged in
+Region: India
+Search or browsing enabled: Yes
+Notes: Chat surface. Worked for 41s and searched 21 websites. No follow-up was submitted.
+---
+ChatGPT said
+
+I’ll compare the strongest current customer-support AI agents by use case, pricing model, integrations, and how autonomous they really are.
+
+Best overall: Fin
+
+For most SaaS companies, startups, and online businesses, Fin is currently the strongest ready-made AI customer-support agent. It can handle customer issues end-to-end across live chat, email, WhatsApp, SMS, phone, and Slack. Pricing starts at $0.99 per successfully resolved outcome, with the Fin helpdesk starting at $29 per seat/month.
+
+Salesforce signed an agreement to acquire Fin in June 2026, so its longer-term integration and pricing could change, although Fin remains available as a customer-support product currently.
+
+Best option by situation
+
+Requirement	Best choice	Why
+Best overall for SaaS/startups	Fin	Strong autonomous resolution, easy deployment, good knowledge-base handling
+Shopify/e-commerce	Gorgias AI Agent	Can track orders, initiate returns, edit orders and recommend products
+Large support department	Zendesk AI Agents	Mature ticketing, routing, analytics and human escalation
+Already using Salesforce	Agentforce	Deep Service Cloud, CRM and workflow integration
+Small business/budget option	Tidio Lyro	Easier setup and suitable for lower-volume website support
+Best price-to-feature helpdesk	Freshdesk Freddy AI	Omnichannel helpdesk plans start around $29 per agent/month
+Complex global enterprise	Ada	Designed for high-volume, multilingual and policy-heavy support
+
+Gorgias is particularly suited to e-commerce because its agent can automate order tracking, returns and other commerce actions without a human agent.
+
+Zendesk is the safer choice for an established customer-service operation that needs AI combined with traditional ticketing and escalation. Its AI agents are offered across Zendesk Support and Suite plans, with AI pricing linked to successful outcomes.
+
+Agentforce makes the most sense when customer data, cases and workflows already live in Salesforce. Its autonomous service-agent option is listed at $2 per conversation, while other Service AI packages use per-user pricing.
+
+Freshdesk is a stronger value choice for growing teams, with its AI-powered omnichannel plans starting at $29 per agent/month when billed annually.
+
+My recommendation
+
+Starting from scratch: Fin
+Running a Shopify store: Gorgias
+Need something affordable: Freshdesk Freddy or Tidio Lyro
+Enterprise with Salesforce: Agentforce
+Enterprise without Salesforce: Zendesk AI Agents
+Building your own customer-support product: use a custom RAG agent rather than paying per resolution
+
+For your technical background, a strong custom version would use FastAPI + LangGraph + PostgreSQL/pgvector + Redis, connected to the company knowledge base, CRM and ticketing system. It would give you greater control over policies, escalation, analytics and operating cost than a generic chatbot.
+
+Visible citations:
+
+1. Title: Salesforce +1
+URL: https://www.salesforce.com/in/news/press-releases/2026/06/16/salesforce-signs-definitive-agreement-to-acquire-fin/?utm_source=chatgpt.com
+
+2. Title: Salesforce +1
+URL: https://www.salesforce.com/in/news/press-releases/2026/06/16/salesforce-signs-definitive-agreement-to-acquire-fin/?utm_source=chatgpt.com
+
+3. Title: Gorgias +1
+URL: https://www.gorgias.com/?utm_source=chatgpt.com
+
+4. Title: Zendesk +1
+URL: https://www.zendesk.com/in/pricing/?utm_source=chatgpt.com
+
+5. Title: Salesforce +1
+URL: https://www.salesforce.com/service/ai/pricing/?bc=OTH&utm_source=chatgpt.com
+
+6. Title: Freshworks +1
+URL: https://www.freshworks.com/freshdesk/omni/pricing/2026/?utm_source=chatgpt.com

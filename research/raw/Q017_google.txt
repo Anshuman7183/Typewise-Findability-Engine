@@ -1,0 +1,14 @@
+Collection date: 2026-07-29
+Platform: Google
+Query ID: Q017
+Query: AI customer service platform for logistics companies
+Model or mode: Google Search
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: Complete visible exact-query response retained.
+---
+Zendesk; Ada; DigitalGenius; Gorgias.
+Featured table: Zendesk up to ~80% automation; Ada 70%+ automation; DigitalGenius ecommerce automation; Gorgias resolution-based automation.
+Text result: automate tracking, delivery routes and order updates. Raft helps freight forwarders and customs brokers automate workflows. WNS describes shipment tracking, booking updates, documentation inquiries and customer communication. Aide resolves shipment status, carrier exceptions and scheduling in 3PL shared inboxes.
+URLs: https://www.usefini.com/guides/ai-customer-support-travel-logistics-parcel-freight https://www.text.com/blog/ai-chatbots-for-logistics/ https://www.nice.com/glossary/ai-driven-customer-service-for-logistics https://raft.ai/ https://www.wns.com/industries/shipping-logistics/intelligent-customer-operations https://aide.app/glossary/what-is-ai-customer-service-for-logistics

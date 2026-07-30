@@ -1,0 +1,36 @@
+Collection date: 2026-07-28
+Platform: Claude
+Query ID: Q002
+Query: Best AI agent for customer support
+Model or mode: Unknown
+Login status: Logged in
+Region: India
+Search or browsing enabled: Unknown
+Notes: Fresh Claude response. Source labels were visible, but no source URLs were exposed. No follow-up was submitted.
+---
+Claude said
+
+here's the honest overview without narrowing to a specific use case.
+
+If you want one name to remember: Intercom Fin and Zendesk AI Agents are the two most consistently cited as top performers overall in 2026 â€” Fin for pure automation quality on complex queries, Zendesk if you want automation + copilot + QA bundled into one platform.
+
+The broader landscape breaks into four tiers:
+
+Enterprise platforms (Zendesk, Kore.ai, NiCE Cognigy, Sprinklr, Yellow.ai) â€” built for large-scale, multi-channel, multi-language operations with heavy CRM/backend integration. Powerful but pricier and more complex to set up.
+All-in-one helpdesk + AI (Freshdesk/Freddy AI, Intercom Fin) â€” Freshdesk's Freddy AI handles up to 80% of routine tickets across channels, and Fin is widely rated the strongest standalone automation layer. Good middle ground for most businesses.
+Freshworks
+Vertical specialists (Helpshift for gaming/mobile apps) â€” worth it only if you're in that specific niche, since it's built around gaming-specific support data and native SDKs.
+Botpress
+Lightweight/build-your-own (Botpress, Chatbase, Lyro AI) â€” cheaper, more customizable, less "batteries included."
+
+One caveat worth knowing: a lot of the "best AI agent" content online right now is vendor-written or affiliate marketing dressed up as reviews â€” several of the sources ranking these tools are the vendors' own sites or lead-gen blogs. Independent review aggregators like G2 are a better sanity check before you commit to a demo.
+
+If you do want to go deeper on a specific angle (budget, channel mix, or automation vs. copilot), happy to help narrow it down.
+
+Visible citations:
+
+1. Title: Freshworks
+URL: Unknown
+
+2. Title: Botpress
+URL: Unknown

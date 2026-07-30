@@ -1,0 +1,29 @@
+Collection date: 2026-07-29
+Platform: Perplexity
+Query ID: Q013
+Query: How to reduce customer service handling time with AI
+Model or mode: Unknown
+Login status: Signed in
+Region: Unknown
+Search or browsing enabled: Enabled
+Notes: generic_guidance. Complete exact-query guidance retained; source citations and generated follow-up are not vendor recommendations.
+---
+To reduce customer service handling time with AI, focus on after-call work, agent searching, and bad routing. The biggest gains come from automating wrap-up work, surfacing the right context live, and routing the right cases to the right agent before the conversation starts.
+
+Auto-generate after-call work: AI can draft the summary, tags, disposition, and CRM update so agents only review and save. Use real-time agent assist to push the right policy, order history, or knowledge-base answer on screen. Route by intent and sentiment, not queue order, so urgent, complex, or high-value cases reach specialists and simple requests are automated.
+
+Do not force agents to move faster: AHT may drop but repeat contacts and CSAT can get worse. Start with after-call-work automation, add live context for the top ten contact reasons, and route for complexity rather than volume. If a team handles 100 tickets a day and AI saves two minutes per ticket in wrap-up and lookup time, that is about three hours saved per agent per day.
+
+Generated follow-up: I can turn this into a non-generic playbook for your exact support setup — chat, email, phone, or Zendesk/Intercom — and map the highest-impact AI use cases by channel.
+
+Visible citations:
+1. Chatarmin — https://chatarmin.com/en/blog/ai-handling-time-customer-service
+2. Call Center Studio — https://callcenterstudio.com/genel/how-to-reduce-average-handle-time-aht-by-20-using-ai-tools/
+3. Pylon — https://www.usepylon.com/blog/ai-powered-customer-support-guide
+4. CX Today — https://www.cxtoday.com/ai-automation-in-cx/the-secret-to-reducing-handle-time-without-cutting-corners/
+5. CloudNow Consulting — https://www.cloudnowconsulting.com/news/how-ai-can-reduce-average-handle-time-without-sacrificing-customer-experience
+6. YouTube — https://www.youtube.com/watch?v=KhPDyRsBcH4
+7. eDesk — https://www.edesk.com/blog/how-ai-makes-customer-service-more-efficient/
+8. IBM — https://www.ibm.com/think/insights/accelerate-customer-service-response-time-ai
+9. Reddit — https://www.reddit.com/r/CustomerSuccess/comments/1pu2ua7/cut_our_support_response_time_from_4_hours_to_20/
+10. Crisp — https://crisp.chat/en/blog/improve-customer-service-response-time/

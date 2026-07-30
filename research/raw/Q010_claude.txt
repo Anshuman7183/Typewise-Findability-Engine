@@ -1,0 +1,24 @@
+Collection date: 2026-07-29
+Platform: Claude
+Query ID: Q010
+Query: Secure AI customer support platform for European enterprises
+Model or mode: Unknown
+Login status: Unknown
+Region: Unknown
+Search or browsing enabled: Unknown
+Notes: Normalized from the existing manually updated Q010 Claude capture; wording, table order, qualifications, caveats, and visible claims retained.
+---
+Here’s a platform-specific comparison focused on security and compliance fit for European enterprises:
+
+Platform | HQ / Data residency | Compliance posture | Deployment options | Notable EU/enterprise customers | Pricing model
+Parloa | Berlin, Germany; EU + US infra | GDPR-aligned, DPA available; largest EU-native scale player | Cloud, enterprise contact-center integrations | Microsoft, Accenture, KPMG, Booking.com | Custom/enterprise (ARR-based deals)
+Cognigy (now part of NICE) | DÃ¼sseldorf, Germany | EU-headquartered vendor, DPA available, strong in regulated contact-center use | Cloud, on-prem, and private cloud options | Lufthansa, Bosch, Toyota, Mercedes-Benz | Custom (contact sales)
+PolyAI | London, UK | UK/EU vendor, voice-specialist | Cloud, voice infrastructure | Enterprise voice/contact-center deals | Custom (contact sales)
+Lorikeet | US-based | GDPR-aligned, EU + UK data residency, PII redaction, RBAC, contractual no-train LLM terms, SOC 2, BAA-ready | Cloud, per-resolution model | Positioned for regulated EU/UK companies | ~$0.80/resolution (chat/email/SMS), ~$1.00 (voice)
+Sierra | US-headquartered | Enterprise security program, DPA available; less EU-native | Cloud | Large enterprise logos | Custom, reportedly $50Kâ€“$200K/year
+Decagon | US-based | Enterprise security program; engineering-heavy setup | Cloud | Large enterprise/tech-forward teams | Custom (contact sales)
+Zendesk (AI/Answer Bot) | US-based, EU data centers available | GDPR compliance across suite, EU data residency option, comprehensive DPA | Cloud, incumbent helpdesk suite | Broad existing Zendesk installed base | Per-agent + AI add-on tiers
+Freshchat / Freshworks (Freddy AI) | India/US-based, EU data center option | GDPR compliance, EU data center option | Cloud, omnichannel incl. WhatsApp | Mid-market EU businesses | Per-agent pricing
+Gradient Labs | UK-based | Built specifically for regulated industries (finance, insurance) | Cloud | Regulated-industry EU/UK clients | Custom (contact sales)
+
+Key pattern: Parloa and Cognigy are the EU-native incumbents with the deepest enterprise trust already built (Lufthansa, Bosch, Mercedes-Benz), while Lorikeet and Gradient Labs show the sharpest, most explicit "compliance as architecture" positioning — useful reference points if you're building a challenger on the EU-trust angle rather than trying to out-scale Parloa directly.
