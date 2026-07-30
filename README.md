@@ -156,15 +156,6 @@ The Q001–Q020 collection is frozen at 120 observations. Production data and re
 - Evidence matching and deterministic opportunity scoring
 - Read-only dashboard, final reports, exports, and local launch materials
 
-### Pending external work
-
-- Public dashboard deployment and verification
-- Publication and distribution of the prepared asset
-- Demo recording
-- The pre-registered controlled rerun
-
-See the [roadmap](ROADMAP.md) for the current distinction between local completion and external work.
-
 ## Author and disclosure
 
-Built by Anshuman Nayak as an independent research and engineering project. It is not an official Typewise product or publication.
+Built by Anshuman Anand Nayak as an independent research and engineering project. It is not an official Typewise product or publication.
