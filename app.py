@@ -1,54 +1,412 @@
-"""Read-only Streamlit dashboard backed by canonical final-report artifacts."""
+"""Read-only Streamlit presentation for the frozen Typewise research snapshot."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT_DIR = ROOT / "outputs"
-ANALYSIS_PATH = OUTPUT_DIR / "final_analysis.json"
+ANALYSIS_PATH = ROOT / "outputs" / "final_analysis.json"
+SCOPE_ORDER = ("primary", "extended", "all")
+SCOPE_LABELS = {"primary": "Primary", "extended": "Extended", "all": "All"}
+PLATFORM_LABELS = {
+    "google": "Google",
+    "chatgpt": "ChatGPT",
+    "gemini": "Gemini",
+    "perplexity": "Perplexity",
+    "claude": "Claude",
+    "copilot": "Microsoft Copilot",
+}
+PLATFORM_ORDER = tuple(PLATFORM_LABELS)
+SECTIONS = (
+    "Overview",
+    "Visibility",
+    "Query gaps",
+    "Competitors",
+    "Opportunities",
+    "Evidence",
+    "Data quality",
+)
+SCOPED_SECTIONS = {"Visibility", "Query gaps", "Competitors"}
+SNAPSHOT_DIVIDER = chr(0x00B7)
+DOWNLOAD_ARTIFACTS = (
+    ("Executive report", "final_executive_report.md", "text/markdown"),
+    ("Query results", "final_query_results.csv", "text/csv"),
+    ("Typewise gaps", "final_typewise_gaps.csv", "text/csv"),
+    ("Opportunities", "final_opportunities.csv", "text/csv"),
+    ("Analysis JSON", "final_analysis.json", "application/json"),
+)
 
 
 @st.cache_data
 def load_analysis() -> dict:
-    """Load the deterministic reporting artifact without recalculating or writing data."""
+    """Load the canonical reporting artifact without recalculating or writing data."""
     return json.loads(ANALYSIS_PATH.read_text(encoding="utf-8"))
 
 
 def frame(rows: list[dict]) -> pd.DataFrame:
+    """Create a display frame from canonical rows only."""
     return pd.DataFrame(rows) if rows else pd.DataFrame()
 
 
 def percent(value: float) -> str:
-    return f"{value:.1%}"
+    """Format a canonical numeric rate for display."""
+    return f"{value:.2%}"
 
 
-def filter_observations(rows: list[dict], scope: str) -> pd.DataFrame:
-    """Apply dashboard filters to canonical observation rows only."""
-    data = frame(rows)
-    if data.empty:
-        return data
-    platforms = st.multiselect("Platforms", sorted(data["platform"].unique()), default=sorted(data["platform"].unique()), key=f"platform_filter_{scope}")
-    data = data[data["platform"].isin(platforms)]
-    query_options = sorted(data["query_id"].unique())
-    selected_queries = st.multiselect("Queries", query_options, default=query_options, key=f"query_filter_{scope}")
-    classifications = sorted(data["response_classification"].unique())
-    selected_classes = st.multiselect("Response classification", classifications, default=classifications, key=f"class_filter_{scope}")
-    vendor_options = sorted({vendor for vendors in data["vendor_order"] for vendor in vendors})
-    selected_vendor = st.selectbox("Vendor appearing in reviewed order", ["All vendors", *vendor_options], key=f"vendor_filter_{scope}")
-    filtered = data[data["query_id"].isin(selected_queries) & data["response_classification"].isin(selected_classes)]
-    if selected_vendor != "All vendors":
-        filtered = filtered[filtered["vendor_order"].apply(lambda values: selected_vendor in values)]
-    return filtered
+def inject_styles() -> None:
+    """Apply a compact dark presentation with a restrained red accent."""
+    st.markdown(
+        """
+        <style>
+        .stApp { background: #0e1117; color: #e8edf3; }
+        .block-container { max-width: 1240px; padding-top: 1.75rem; padding-bottom: 2rem; }
+        [data-testid="stSidebar"] { background: #11161e; border-right: 1px solid #2a333e; }
+        [data-testid="stSidebar"] > div:first-child { padding-top: 1.35rem; }
+        h1, h2, h3 { letter-spacing: -0.02em; }
+        h1 { margin-bottom: 0.25rem; }
+        [data-testid="stMetric"] {
+            background: #151b23;
+            border: 1px solid #303945;
+            border-top: 2px solid #cf4a4a;
+            border-radius: 8px;
+            padding: 0.8rem 0.95rem;
+        }
+        [data-testid="stMetricLabel"] { color: #aeb9c5; font-size: 0.82rem; }
+        [data-testid="stMetricValue"] { color: #f5f7fa; font-size: 1.55rem; }
+        [data-testid="stDataFrame"] { border: 1px solid #303945; border-radius: 8px; overflow: hidden; }
+        .supporting-line { color: #aeb9c5; font-size: 1rem; margin: 0.05rem 0; }
+        .limitation-line { color: #8793a1; font-size: 0.86rem; margin: 0.45rem 0 1.35rem; }
+        .method-note { color: #b9c2cb; background: #151b23; border: 1px solid #303945; border-left: 3px solid #cf4a4a; border-radius: 6px; padding: 0.65rem 0.8rem; font-size: 0.9rem; margin: 0.7rem 0 1.2rem; }
+        .section-label { color: #cf4a4a; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.1rem; }
+        .sidebar-note { color: #8793a1; font-size: 0.8rem; line-height: 1.4; }
+        .snapshot-meta { color: #8793a1; font-size: 0.78rem; margin: 0.35rem 0 0.8rem; }
+        .coverage-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem; margin: 0.25rem 0 0.95rem; }
+        .coverage-item { background: #121820; border: 1px solid #2a333e; border-radius: 7px; padding: 0.55rem 0.65rem; }
+        .coverage-item span { color: #8793a1; display: block; font-size: 0.72rem; margin-bottom: 0.12rem; }
+        .coverage-item strong { color: #dce3eb; font-size: 0.95rem; font-weight: 600; }
+        .footer { color: #7f8a98; border-top: 1px solid #2a333e; font-size: 0.78rem; margin-top: 1.7rem; padding-top: 0.8rem; }
+        .st-key-section_navigation [role="radiogroup"] { flex-wrap: wrap; gap: 0.25rem; max-width: 100%; }
+        .st-key-section_navigation button { white-space: nowrap; }
+        @media (max-width: 980px) { .coverage-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 760px) {
+          .block-container { padding: 1.2rem 0.85rem 2rem; }
+          [data-testid="stMetric"] { padding: 0.65rem 0.7rem; }
+          [data-testid="stMetricValue"] { font-size: 1.3rem; }
+          .coverage-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def sidebar_filters(scopes: dict, section: str) -> tuple[str, pd.DataFrame]:
+    """Show only filters used by the active canonical analysis view."""
+    with st.sidebar:
+        st.markdown("### Explore")
+        scope = st.selectbox(
+            "Scope",
+            SCOPE_ORDER,
+            format_func=lambda value: SCOPE_LABELS[value],
+            key="global_scope",
+        )
+        rows = frame(scopes[scope]["observations"])
+        if section != "Visibility":
+            st.markdown(
+                "<p class='sidebar-note'>The selected scope controls this view.</p>",
+                unsafe_allow_html=True,
+            )
+            return scope, rows
+
+        platforms = sorted(rows["platform"].unique())
+        selected_platforms = st.multiselect(
+            "Platforms",
+            platforms,
+            format_func=lambda value: PLATFORM_LABELS[value],
+            placeholder="All platforms",
+        )
+        effective_platforms = selected_platforms or platforms
+        working = rows[rows["platform"].isin(effective_platforms)]
+        query_ids = sorted(working["query_id"].unique())
+        selected_queries = st.multiselect("Queries", query_ids, placeholder="All queries")
+        effective_queries = selected_queries or query_ids
+        classifications = sorted(working["response_classification"].unique())
+        selected_classifications = st.multiselect(
+            "Response classification",
+            classifications,
+            placeholder="All response types",
+        )
+        effective_classifications = selected_classifications or classifications
+        vendors = sorted({vendor for order in working["vendor_order"] for vendor in order})
+        selected_vendor = st.selectbox("Vendor in reviewed order", ["All vendors", *vendors])
+        filtered = working[
+            working["query_id"].isin(effective_queries)
+            & working["response_classification"].isin(effective_classifications)
+        ]
+        if selected_vendor != "All vendors":
+            filtered = filtered[filtered["vendor_order"].apply(lambda order: selected_vendor in order)]
+        st.markdown(
+            "<p class='sidebar-note'>Leave a multi-select empty to include all values.</p>",
+            unsafe_allow_html=True,
+        )
+    return scope, filtered
+
+
+def hide_sidebar() -> None:
+    """Remove the unused sidebar from sections that do not expose filters."""
+    st.markdown(
+        "<style>[data-testid='stSidebar'], [data-testid='stSidebarCollapsedControl'] { display: none !important; }</style>",
+        unsafe_allow_html=True,
+    )
+
+
+def download_results() -> None:
+    """Expose existing final artifacts without regenerating or mutating them."""
+    st.subheader("Download results")
+    columns = st.columns(3)
+    for index, (label, filename, mime) in enumerate(DOWNLOAD_ARTIFACTS):
+        artifact = ROOT / "outputs" / filename
+        if artifact.exists():
+            columns[index % len(columns)].download_button(
+                label,
+                data=artifact.read_bytes(),
+                file_name=filename,
+                mime=mime,
+                key=f"download_{filename}",
+                width="stretch",
+            )
+
+
+def coverage_strip(dataset: dict) -> None:
+    """Render secondary coverage with less visual weight than the primary metrics."""
+    items = (
+        ("Queries", dataset["queries"]),
+        ("Primary observations", dataset["primary_observations"]),
+        ("Extended observations", dataset["extended_observations"]),
+        ("Total observations", dataset["total_observations"]),
+        ("Review coverage", "Complete" if dataset["review_complete"] else "Incomplete"),
+    )
+    content = "".join(
+        f"<div class='coverage-item'><span>{label}</span><strong>{value}</strong></div>"
+        for label, value in items
+    )
+    st.markdown(f"<div class='coverage-strip'>{content}</div>", unsafe_allow_html=True)
+
+
+def platform_visibility_chart(scopes: dict) -> None:
+    """Chart canonical platform rates without introducing UI-side calculations."""
+    rows = frame(scopes["all"]["platform_visibility"])[
+        ["segment", "typewise_mention_rate", "typewise_citation_rate"]
+    ].rename(
+        columns={
+            "segment": "Platform",
+            "typewise_mention_rate": "Mention rate",
+            "typewise_citation_rate": "Citation rate",
+        }
+    )
+    rows["Platform"] = rows["Platform"].map(PLATFORM_LABELS)
+    chart_rows = rows.melt(
+        id_vars="Platform",
+        value_vars=["Mention rate", "Citation rate"],
+        var_name="Metric",
+        value_name="Rate",
+    )
+    chart = (
+        alt.Chart(chart_rows)
+        .mark_bar()
+        .encode(
+            x=alt.X("Rate:Q", axis=alt.Axis(format=".0%", title=None), scale=alt.Scale(domain=[0, 1])),
+            y=alt.Y(
+                "Platform:N",
+                sort=[PLATFORM_LABELS[platform] for platform in PLATFORM_ORDER],
+                title=None,
+            ),
+            yOffset=alt.YOffset("Metric:N"),
+            color=alt.Color(
+                "Metric:N",
+                scale=alt.Scale(
+                    domain=["Mention rate", "Citation rate"],
+                    range=["#cf4a4a", "#9aa7b5"],
+                ),
+                legend=alt.Legend(title=None, orient="bottom"),
+            ),
+            tooltip=[
+                alt.Tooltip("Platform:N"),
+                alt.Tooltip("Metric:N"),
+                alt.Tooltip("Rate:Q", format=".2%"),
+            ],
+        )
+        .properties(height=290)
+    )
+    st.altair_chart(chart, width="stretch")
+
+
+def competitor_frequency_chart(competitors: pd.DataFrame, limit: int, height: int) -> None:
+    """Show a bounded canonical competitor ranking without resorting it in the UI."""
+    rows = competitors.head(limit)[["vendor", "mention_count"]].rename(
+        columns={"vendor": "Vendor", "mention_count": "Mentions"}
+    )
+    if rows.empty:
+        st.caption("No competitor frequency data is available.")
+        return
+    chart = (
+        alt.Chart(rows)
+        .mark_bar(color="#cf4a4a")
+        .encode(
+            x=alt.X("Mentions:Q", axis=alt.Axis(title=None, tickMinStep=1)),
+            y=alt.Y("Vendor:N", sort=rows["Vendor"].tolist(), title=None),
+            tooltip=[alt.Tooltip("Vendor:N"), alt.Tooltip("Mentions:Q", format=",")],
+        )
+        .properties(height=height)
+    )
+    st.altair_chart(chart, width="stretch")
+
+
+def overview(scopes: dict, dataset: dict, opportunities: list[dict]) -> None:
+    """Render the 30-second summary strictly from canonical fields."""
+    primary = scopes["primary"]["summary"]
+    all_scope = scopes["all"]["summary"]
+    absent_queries = [row for row in scopes["primary"]["query_results"] if not row["typewise_mentioned"]]
+
+    st.markdown("<p class='section-label'>Frozen research snapshot</p>", unsafe_allow_html=True)
+    cards = st.columns(4)
+    cards[0].metric("Primary mention rate", percent(primary["typewise_mention_rate"]))
+    cards[1].metric("Primary citation rate", percent(primary["typewise_citation_rate"]))
+    cards[2].metric("Queries with no primary mention", len(absent_queries))
+    cards[3].metric("Ranked opportunities", len(opportunities))
+
+    st.markdown("<p class='section-label'>Dataset coverage</p>", unsafe_allow_html=True)
+    coverage_strip(dataset)
+    st.markdown(
+        f"<p class='snapshot-meta'>Snapshot metadata: frozen collection {SNAPSHOT_DIVIDER} reviewed orders complete.</p>",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        "<p class='method-note'>Collection is complete. These results reflect responses captured during the research period and may change over time.</p>",
+        unsafe_allow_html=True,
+    )
+
+    st.subheader("What stands out")
+    st.markdown(
+        "\n".join(
+            [
+                f"- Typewise appeared in **{primary['typewise_mention_count']} of {primary['total_observations']}** primary observations.",
+                f"- Typewise was cited in **{primary['typewise_citation_count']} of {primary['total_observations']}** primary observations.",
+                f"- Typewise was absent across all primary platforms for **{len(absent_queries)} queries**.",
+                f"- **{scopes['primary']['most_visible_competitor']}** led the primary scope.",
+            ]
+        )
+    )
+
+    st.subheader("Scope comparison")
+    scope_rows = [
+        {
+            "Scope": SCOPE_LABELS[scope],
+            "Typewise mention rate": percent(scopes[scope]["summary"]["typewise_mention_rate"]),
+            "Typewise citation rate": percent(scopes[scope]["summary"]["typewise_citation_rate"]),
+            "Leading competitor": scopes[scope]["most_visible_competitor"] or "None observed",
+        }
+        for scope in SCOPE_ORDER
+    ]
+    st.dataframe(pd.DataFrame(scope_rows), hide_index=True, width="stretch")
+
+    left, right = st.columns(2, gap="large")
+    with left:
+        st.subheader("Typewise visibility by platform")
+        platform_visibility_chart(scopes)
+    with right:
+        st.subheader("Top competitor frequency")
+        competitor_frequency_chart(frame(scopes["all"]["competitors"]), limit=8, height=290)
+
+    st.caption(
+        f"All-platform reference: Typewise mention rate {percent(all_scope['typewise_mention_rate'])}; "
+        f"citation rate {percent(all_scope['typewise_citation_rate'])}."
+    )
+    download_results()
+
+
+def visibility(scopes: dict, scope: str, filtered_observations: pd.DataFrame) -> None:
+    """Render scope metrics and filtered canonical observations."""
+    scoped = scopes[scope]
+    summary = scoped["summary"]
+    cards = st.columns(5)
+    cards[0].metric("Observations", summary["total_observations"])
+    cards[1].metric("Mention rate", percent(summary["typewise_mention_rate"]))
+    cards[2].metric("Citation rate", percent(summary["typewise_citation_rate"]))
+    cards[3].metric("Typewise first positions", summary["typewise_first_position_count"])
+    average_position = summary["typewise_average_position"]
+    cards[4].metric("Average position", f"{average_position:.2f}" if average_position is not None else "Not mentioned")
+
+    query_rows = frame(scoped["query_results"])
+    if not filtered_observations.empty:
+        query_rows = query_rows[query_rows["query_id"].isin(filtered_observations["query_id"].unique())]
+    else:
+        query_rows = query_rows.iloc[0:0]
+    st.subheader("Filtered observations")
+    st.dataframe(filtered_observations, hide_index=True, width="stretch")
+    st.subheader("Query-level visibility")
+    st.dataframe(query_rows, hide_index=True, width="stretch")
+    st.subheader("Platform comparison")
+    st.dataframe(frame(scoped["platform_visibility"]), hide_index=True, width="stretch")
+
+
+def query_gaps(scopes: dict, scope: str) -> None:
+    """Show canonical query absences without treating them as missing data."""
+    rows = frame(scopes[scope]["query_results"])
+    gaps = rows[~rows["typewise_mentioned"]].copy()
+    gaps.insert(4, "Typewise status", "Absent (observed)")
+    st.caption("Absence is an observed result, not missing data. Evidence matches are research preparation, not proof of an expected platform mention.")
+    st.dataframe(gaps, hide_index=True, width="stretch")
+
+
+def competitors(scopes: dict, scope: str) -> None:
+    """Show canonical competitor ranking and frequency."""
+    rows = frame(scopes[scope]["competitors"])
+    st.dataframe(rows, hide_index=True, width="stretch")
+    competitor_frequency_chart(rows, limit=12, height=330)
+    st.caption("Frequency is per observation. Reviewed extraction excludes integration-only and non-substantive mentions.")
+
+
+def opportunities(analysis: dict) -> None:
+    st.dataframe(frame(analysis["opportunities"]), hide_index=True, width="stretch")
+    st.caption("The score is a deterministic, evidence-backed prioritization model, not a prediction or causal guarantee.")
+
+
+def evidence(analysis: dict) -> None:
+    st.dataframe(frame(analysis["evidence"]), hide_index=True, width="stretch")
+    st.caption("A verified evidence match supports a research direction; it does not prove a platform should mention Typewise.")
+
+
+def data_quality(analysis: dict) -> None:
+    quality = analysis["quality"]
+    cards = st.columns(4)
+    cards[0].metric("Validation errors", quality["validation_errors"])
+    cards[1].metric("Warnings", quality["quality_warning_count"])
+    cards[2].metric("Generic guidance", quality["generic_guidance_observations"])
+    cards[3].metric("Approved reviews", quality["reviewed_queries_approved"])
+    st.subheader("Capture coverage")
+    st.write("Warning categories", quality["warning_categories"])
+    st.write("URL completeness", quality["url_completeness"])
+    st.write("Metadata completeness", quality["metadata_completeness"])
+    st.dataframe(frame(analysis["quality_findings"]), hide_index=True, width="stretch")
+    st.subheader("Methodological limitations")
+    for limitation in quality["methodological_limitations"]:
+        st.write(f"- {limitation}")
+
 
 def main() -> None:
-    st.set_page_config(page_title="Typewise Findability Engine", layout="wide")
+    st.set_page_config(page_title="Typewise Findability Engine", page_icon="T", layout="wide", initial_sidebar_state="expanded")
+    inject_styles()
     st.title("Typewise Findability Engine")
-    st.caption("Read-only dashboard of the frozen Q001â€“Q020 collection. Metrics are deterministic calculations from retained, validated observationsâ€”not market share or causal proof.")
+    st.markdown("<p class='supporting-line'>A cross-platform audit of how Typewise appears in customer-service software discovery.</p>", unsafe_allow_html=True)
+    st.markdown("<p class='supporting-line'>Based on 20 buyer queries and 120 observations collected across Google and five AI assistants.</p>", unsafe_allow_html=True)
+    st.markdown("<p class='limitation-line'>Results are snapshots of the collection period, not estimates of market share.</p>", unsafe_allow_html=True)
+
     if not ANALYSIS_PATH.exists():
         st.error("Final reporting artifacts are missing. Run `python -m src.final_reporting` before starting the dashboard.")
         return
@@ -60,87 +418,40 @@ def main() -> None:
 
     dataset = analysis["dataset"]
     scopes = analysis["scopes"]
-    tabs = st.tabs(["Executive summary", "Visibility analysis", "Query-gap analysis", "Competitor analysis", "Opportunity backlog", "Evidence view", "Data quality"])
+    section = st.segmented_control(
+        "Dashboard section",
+        SECTIONS,
+        default="Overview",
+        selection_mode="single",
+        label_visibility="collapsed",
+        key="section_navigation",
+        width="stretch",
+    )
+    if section in SCOPED_SECTIONS:
+        scope, filtered_observations = sidebar_filters(scopes, section)
+    else:
+        hide_sidebar()
+        scope, filtered_observations = "primary", frame([])
 
-    with tabs[0]:
-        primary = scopes["primary"]["summary"]
-        extended = scopes["extended"]["summary"]
-        all_scope = scopes["all"]["summary"]
-        cards = st.columns(6)
-        cards[0].metric("Queries", dataset["queries"])
-        cards[1].metric("Primary observations", dataset["primary_observations"])
-        cards[2].metric("Extended observations", dataset["extended_observations"])
-        cards[3].metric("Total observations", dataset["total_observations"])
-        cards[4].metric("Data-backed opportunities", len(analysis["opportunities"]))
-        cards[5].metric("Review coverage", "Complete" if dataset["review_complete"] else "Incomplete")
-        st.subheader("Typewise visibility by scope")
-        st.dataframe(pd.DataFrame([
-            {"scope": scope, "mention rate": percent(item["summary"]["typewise_mention_rate"]), "citation rate": percent(item["summary"]["typewise_citation_rate"]), "most visible competitor": item["most_visible_competitor"] or "None observed"}
-            for scope, item in scopes.items()
-        ]), hide_index=True, use_container_width=True)
-        st.info("Observed fact: collection and review are complete. Interpretive limitation: the retained answers are time- and session-specific snapshots.")
+    if section == "Overview":
+        overview(scopes, dataset, analysis["opportunities"])
+    elif section == "Visibility":
+        visibility(scopes, scope, filtered_observations)
+    elif section == "Query gaps":
+        query_gaps(scopes, scope)
+    elif section == "Competitors":
+        competitors(scopes, scope)
+    elif section == "Opportunities":
+        opportunities(analysis)
+    elif section == "Evidence":
+        evidence(analysis)
+    else:
+        data_quality(analysis)
 
-    with tabs[1]:
-        scope = st.selectbox("Analysis scope", ["primary", "extended", "all"], format_func=str.title, key="visibility_scope")
-        scoped = scopes[scope]
-        summary = scoped["summary"]
-        cards = st.columns(5)
-        cards[0].metric("Observations", summary["total_observations"])
-        cards[1].metric("Mention rate", percent(summary["typewise_mention_rate"]))
-        cards[2].metric("Citation rate", percent(summary["typewise_citation_rate"]))
-        cards[3].metric("Typewise first positions", summary["typewise_first_position_count"])
-        cards[4].metric("Typewise average position", f"{summary['typewise_average_position']:.2f}" if summary["typewise_average_position"] is not None else "Not mentioned")
-        filtered_observations = filter_observations(scoped["observations"], scope)
-        query_rows = frame(scoped["query_results"])
-        if not filtered_observations.empty:
-            query_rows = query_rows[query_rows["query_id"].isin(filtered_observations["query_id"].unique())]
-        st.caption("Filtered retained observations")
-        st.dataframe(filtered_observations, hide_index=True, use_container_width=True)
-        st.caption("Query-level visibility and reviewed first-appearance context")
-        st.dataframe(query_rows, hide_index=True, use_container_width=True)
-        st.caption("Platform comparison")
-        st.dataframe(frame(scoped["platform_visibility"]), hide_index=True, use_container_width=True)
-
-    with tabs[2]:
-        scope = st.selectbox("Gap scope", ["primary", "extended", "all"], format_func=str.title, key="gap_scope")
-        rows = frame(scopes[scope]["query_results"])
-        gaps = rows[~rows["typewise_mentioned"]].copy()
-        gaps.insert(4, "Typewise status", "Absent (observed)")
-        st.caption("Absence is an observed result, not missing data. Evidence matches are research preparation, not proof of an expected platform mention.")
-        st.dataframe(gaps, hide_index=True, use_container_width=True)
-
-    with tabs[3]:
-        scope = st.selectbox("Competitor scope", ["primary", "extended", "all"], format_func=str.title, key="competitor_scope")
-        competitors = frame(scopes[scope]["competitors"])
-        st.dataframe(competitors, hide_index=True, use_container_width=True)
-        if not competitors.empty:
-            st.bar_chart(competitors.set_index("vendor")["mention_count"])
-        st.caption("Frequency is per observation, aliases are canonicalized before analysis, and integration-only mentions remain excluded by the reviewed extraction protocol.")
-
-    with tabs[4]:
-        backlog = frame(analysis["opportunities"])
-        st.dataframe(backlog, hide_index=True, use_container_width=True)
-        st.caption("Evidence-backed recommendation: use the ranked backlog for experiments. Limitation: its scoring model is prioritization, not a prediction or guarantee.")
-
-    with tabs[5]:
-        evidence = frame(analysis["evidence"])
-        st.dataframe(evidence, hide_index=True, use_container_width=True)
-        st.caption("These are the 10 verified Typewise evidence records and deterministic query matches. A match does not prove a platform should have mentioned Typewise.")
-
-    with tabs[6]:
-        quality = analysis["quality"]
-        cards = st.columns(4)
-        cards[0].metric("Validation errors", quality["validation_errors"])
-        cards[1].metric("Warnings", quality["quality_warning_count"])
-        cards[2].metric("Generic guidance", quality["generic_guidance_observations"])
-        cards[3].metric("Approved reviews", quality["reviewed_queries_approved"])
-        st.write("Warning categories", quality["warning_categories"])
-        st.write("URL completeness", quality["url_completeness"])
-        st.write("Metadata completeness", quality["metadata_completeness"])
-        st.dataframe(frame(analysis["quality_findings"]), hide_index=True, use_container_width=True)
-        st.subheader("Methodological limitations")
-        for limitation in quality["methodological_limitations"]:
-            st.write(f"- {limitation}")
+    st.markdown(
+        "<div class='footer'>Independent research project by Anshuman Anand Nayak. Not an official Typewise product or publication.</div>",
+        unsafe_allow_html=True,
+    )
 
 
 if __name__ == "__main__":
