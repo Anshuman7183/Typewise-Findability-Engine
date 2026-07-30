@@ -33,6 +33,27 @@ SECTIONS = (
 )
 SCOPED_SECTIONS = {"Visibility", "Query gaps", "Competitors"}
 SNAPSHOT_DIVIDER = chr(0x00B7)
+ORDER_DIVIDER = chr(0x2192)
+DISPLAY_LABELS = {
+    "analysis_readiness": "Analysis readiness",
+    "best_typewise_position": "Best position",
+    "category": "Category",
+    "citation_domains": "Citation domains",
+    "competitors_mentioned": "Competitors mentioned",
+    "leading_competitor": "Leading competitor",
+    "observation_id": "Observation ID",
+    "opportunity_id": "Opportunity ID",
+    "platform": "Platform",
+    "platforms_with_typewise": "Platforms with Typewise",
+    "query_id": "Query ID",
+    "query_text": "Buyer query",
+    "response_classification": "Response type",
+    "scope": "Scope",
+    "typewise_cited": "Typewise cited",
+    "typewise_mentioned": "Typewise mentioned",
+    "typewise_position": "Typewise position",
+    "vendor_order": "Vendor order",
+}
 DOWNLOAD_ARTIFACTS = (
     ("Executive report", "final_executive_report.md", "text/markdown"),
     ("Query results", "final_query_results.csv", "text/csv"),
@@ -109,53 +130,30 @@ def sidebar_filters(scopes: dict, section: str) -> tuple[str, pd.DataFrame]:
     """Show only filters used by the active canonical analysis view."""
     with st.sidebar:
         st.markdown("### Explore")
-        scope = st.selectbox(
-            "Scope",
-            SCOPE_ORDER,
-            format_func=lambda value: SCOPE_LABELS[value],
-            key="global_scope",
-        )
-        rows = frame(scopes[scope]["observations"])
+        scope = st.selectbox("Scope", SCOPE_ORDER, format_func=lambda value: SCOPE_LABELS[value], key="global_scope")
+        scoped = scopes[scope]
+        rows = frame(scoped["observations"])
         if section != "Visibility":
-            st.markdown(
-                "<p class='sidebar-note'>The selected scope controls this view.</p>",
-                unsafe_allow_html=True,
-            )
+            st.markdown("<p class='sidebar-note'>The selected scope controls this view.</p>", unsafe_allow_html=True)
             return scope, rows
-
         platforms = sorted(rows["platform"].unique())
-        selected_platforms = st.multiselect(
-            "Platforms",
-            platforms,
-            format_func=lambda value: PLATFORM_LABELS[value],
-            placeholder="All platforms",
-        )
-        effective_platforms = selected_platforms or platforms
-        working = rows[rows["platform"].isin(effective_platforms)]
+        selected_platforms = st.multiselect("Platforms", platforms, format_func=lambda value: PLATFORM_LABELS[value], placeholder="All platforms")
+        working = rows[rows["platform"].isin(selected_platforms or platforms)]
         query_ids = sorted(working["query_id"].unique())
         selected_queries = st.multiselect("Queries", query_ids, placeholder="All queries")
-        effective_queries = selected_queries or query_ids
+        selected_query_text(selected_queries, query_lookup(scoped))
         classifications = sorted(working["response_classification"].unique())
-        selected_classifications = st.multiselect(
-            "Response classification",
-            classifications,
-            placeholder="All response types",
-        )
-        effective_classifications = selected_classifications or classifications
+        selected_classifications = st.multiselect("Response type", classifications, placeholder="All response types")
         vendors = sorted({vendor for order in working["vendor_order"] for vendor in order})
         selected_vendor = st.selectbox("Vendor in reviewed order", ["All vendors", *vendors])
         filtered = working[
-            working["query_id"].isin(effective_queries)
-            & working["response_classification"].isin(effective_classifications)
+            working["query_id"].isin(selected_queries or query_ids)
+            & working["response_classification"].isin(selected_classifications or classifications)
         ]
         if selected_vendor != "All vendors":
             filtered = filtered[filtered["vendor_order"].apply(lambda order: selected_vendor in order)]
-        st.markdown(
-            "<p class='sidebar-note'>Leave a multi-select empty to include all values.</p>",
-            unsafe_allow_html=True,
-        )
+        st.markdown("<p class='sidebar-note'>Leave a multi-select empty to include all values.</p>", unsafe_allow_html=True)
     return scope, filtered
-
 
 def hide_sidebar() -> None:
     """Remove the unused sidebar from sections that do not expose filters."""
@@ -181,6 +179,64 @@ def download_results() -> None:
                 width="stretch",
             )
 
+
+def human_label(name: str) -> str:
+    """Translate internal schema names for display without changing their source keys."""
+    return DISPLAY_LABELS.get(name, name.replace("_", " ").title())
+
+
+def compact_list(value: object, limit: int = 4) -> str:
+    """Keep long canonical lists readable in narrow tables while retaining full details below."""
+    if not isinstance(value, list):
+        return "" if value is None else str(value)
+    if len(value) <= limit:
+        return ", ".join(str(item) for item in value)
+    return f"{', '.join(str(item) for item in value[:limit])} + {len(value) - limit} more"
+
+
+def readable_value(value: object) -> str:
+    if isinstance(value, bool):
+        return "Yes" if value else "No"
+    if isinstance(value, list):
+        return compact_list(value)
+    if value is None:
+        return "Not mentioned"
+    return str(value)
+
+
+def display_table(rows: pd.DataFrame, columns: list[str], column_config: dict | None = None) -> None:
+    """Render selected canonical fields with readable labels and no index column."""
+    table = rows.reindex(columns=columns).copy()
+    for column in table.columns:
+        if column in {"vendor_order", "competitors_mentioned", "citation_domains", "platforms_with_typewise"}:
+            table[column] = table[column].apply(compact_list)
+        elif column in {"typewise_mentioned", "typewise_cited"}:
+            table[column] = table[column].map({True: "Yes", False: "No"})
+        elif column in {"typewise_position", "best_typewise_position"}:
+            table[column] = table[column].apply(lambda value: "Not mentioned" if pd.isna(value) else str(int(value)) if isinstance(value, float) and value.is_integer() else str(value))
+    table = table.rename(columns={column: human_label(column) for column in table.columns})
+    st.dataframe(table, hide_index=True, width="stretch", column_config=column_config)
+
+
+def query_lookup(scoped: dict) -> dict[str, dict]:
+    """Read exact query text from the canonical query-level analysis."""
+    return {row["query_id"]: row for row in scoped["query_results"]}
+
+
+def selected_query_text(selected_ids: list[str], queries: dict[str, dict]) -> None:
+    """Render exact selected buyer queries as compact, separate native elements."""
+    selected = [query_id for query_id in sorted(selected_ids) if query_id in queries]
+    if not selected:
+        return
+    if len(selected) > 5:
+        container = st.expander("Selected buyer queries", expanded=False)
+    else:
+        st.markdown("#### Selected buyer queries")
+        container = st.container()
+    with container:
+        for query_id in selected:
+            st.markdown(f"**{query_id}**")
+            st.caption(queries[query_id]["query_text"])
 
 def coverage_strip(dataset: dict) -> None:
     """Render secondary coverage with less visual weight than the primary metrics."""
@@ -330,8 +386,49 @@ def overview(scopes: dict, dataset: dict, opportunities: list[dict]) -> None:
     download_results()
 
 
+def observation_details(observations: pd.DataFrame, queries: dict[str, dict]) -> None:
+    """Provide a structured full-row panel using retained canonical fields only."""
+    if observations.empty:
+        return
+    choices = observations["observation_id"].tolist()
+    selected_id = st.selectbox(
+        "Select an observation for full details",
+        choices,
+        format_func=lambda value: f"{value} - {observations.loc[observations['observation_id'] == value, 'query_id'].iloc[0]} / {PLATFORM_LABELS[observations.loc[observations['observation_id'] == value, 'platform'].iloc[0]]}",
+    )
+    row = observations.loc[observations["observation_id"] == selected_id].iloc[0].to_dict()
+    query = queries.get(row["query_id"], {})
+    position = row.get("typewise_position")
+    position_value = "Not mentioned" if position is None or pd.isna(position) else str(int(position)) if isinstance(position, float) and position.is_integer() else str(position)
+    vendor_order = row.get("vendor_order") or []
+    competitors = query.get("competitors_mentioned") or []
+
+    with st.container(border=True):
+        st.markdown("#### Observation details")
+        st.caption(f"{row['observation_id']} {SNAPSHOT_DIVIDER} {row['query_id']} {SNAPSHOT_DIVIDER} {PLATFORM_LABELS[row['platform']]}")
+        st.markdown("**Buyer query**")
+        st.write(query.get("query_text", "Not retained in canonical final analysis"))
+        columns = st.columns(3)
+        summary = (
+            ("Platform", PLATFORM_LABELS[row["platform"]]),
+            ("Scope", SCOPE_LABELS.get(row["scope"], str(row["scope"]).title())),
+            ("Response type", str(row["response_classification"]).capitalize()),
+            ("Typewise mentioned", "Yes" if row["typewise_mentioned"] else "No"),
+            ("Typewise cited", "Yes" if row["typewise_cited"] else "No"),
+            ("Typewise position", position_value),
+        )
+        for index, (label, value) in enumerate(summary):
+            with columns[index % len(columns)]:
+                st.markdown(f"**{label}**")
+                st.write(value)
+        st.markdown("**Vendor order**")
+        st.write(f" {ORDER_DIVIDER} ".join(vendor_order) if vendor_order else "No substantive vendors were identified in this response.")
+        st.markdown("**Competitors mentioned**")
+        st.write(", ".join(competitors) if competitors else "No competitors were identified.")
+        st.caption("Citation domains, capture metadata, and observation-level quality warnings are available in the retained research files but are not included in the canonical dashboard artifact.")
+
 def visibility(scopes: dict, scope: str, filtered_observations: pd.DataFrame) -> None:
-    """Render scope metrics and filtered canonical observations."""
+    """Render scope metrics and filtered canonical observations with query context."""
     scoped = scopes[scope]
     summary = scoped["summary"]
     cards = st.columns(5)
@@ -342,18 +439,34 @@ def visibility(scopes: dict, scope: str, filtered_observations: pd.DataFrame) ->
     average_position = summary["typewise_average_position"]
     cards[4].metric("Average position", f"{average_position:.2f}" if average_position is not None else "Not mentioned")
 
+    queries = query_lookup(scoped)
+    observations = filtered_observations.copy()
+    observations.insert(1, "query_text", observations["query_id"].map(lambda value: queries[value]["query_text"]))
     query_rows = frame(scoped["query_results"])
-    if not filtered_observations.empty:
-        query_rows = query_rows[query_rows["query_id"].isin(filtered_observations["query_id"].unique())]
-    else:
-        query_rows = query_rows.iloc[0:0]
+    query_rows = query_rows[query_rows["query_id"].isin(observations["query_id"].unique())] if not observations.empty else query_rows.iloc[0:0]
+    observation_columns = ["query_id", "query_text", "platform", "scope", "response_classification", "typewise_mentioned", "typewise_cited", "typewise_position", "vendor_order"]
+    table_config = {
+        "Query ID": st.column_config.TextColumn(width="small"),
+        "Buyer query": st.column_config.TextColumn(width="large"),
+        "Platform": st.column_config.TextColumn(width="medium"),
+        "Scope": st.column_config.TextColumn(width="small"),
+        "Response type": st.column_config.TextColumn(width="medium"),
+        "Typewise mentioned": st.column_config.TextColumn(width="small"),
+        "Typewise cited": st.column_config.TextColumn(width="small"),
+        "Typewise position": st.column_config.TextColumn(width="small"),
+        "Vendor order": st.column_config.TextColumn(width="large"),
+    }
     st.subheader("Filtered observations")
-    st.dataframe(filtered_observations, hide_index=True, width="stretch")
+    display_table(observations, observation_columns, table_config)
+    observation_details(observations, queries)
     st.subheader("Query-level visibility")
-    st.dataframe(query_rows, hide_index=True, width="stretch")
+    display_table(query_rows, ["query_id", "query_text", "typewise_mentioned", "typewise_cited", "best_typewise_position", "leading_competitor", "opportunity_id"], {
+        "Query ID": st.column_config.TextColumn(width="small"),
+        "Buyer query": st.column_config.TextColumn(width="large"),
+        "Leading competitor": st.column_config.TextColumn(width="medium"),
+    })
     st.subheader("Platform comparison")
-    st.dataframe(frame(scoped["platform_visibility"]), hide_index=True, width="stretch")
-
+    display_table(frame(scoped["platform_visibility"]), list(frame(scoped["platform_visibility"]).columns))
 
 def query_gaps(scopes: dict, scope: str) -> None:
     """Show canonical query absences without treating them as missing data."""
@@ -361,24 +474,26 @@ def query_gaps(scopes: dict, scope: str) -> None:
     gaps = rows[~rows["typewise_mentioned"]].copy()
     gaps.insert(4, "Typewise status", "Absent (observed)")
     st.caption("Absence is an observed result, not missing data. Evidence matches are research preparation, not proof of an expected platform mention.")
-    st.dataframe(gaps, hide_index=True, width="stretch")
+    display_table(gaps, list(gaps.columns))
 
 
 def competitors(scopes: dict, scope: str) -> None:
     """Show canonical competitor ranking and frequency."""
     rows = frame(scopes[scope]["competitors"])
-    st.dataframe(rows, hide_index=True, width="stretch")
+    display_table(rows, list(rows.columns))
     competitor_frequency_chart(rows, limit=12, height=330)
     st.caption("Frequency is per observation. Reviewed extraction excludes integration-only and non-substantive mentions.")
 
 
 def opportunities(analysis: dict) -> None:
-    st.dataframe(frame(analysis["opportunities"]), hide_index=True, width="stretch")
+    rows = frame(analysis["opportunities"])
+    display_table(rows, list(rows.columns))
     st.caption("The score is a deterministic, evidence-backed prioritization model, not a prediction or causal guarantee.")
 
 
 def evidence(analysis: dict) -> None:
-    st.dataframe(frame(analysis["evidence"]), hide_index=True, width="stretch")
+    rows = frame(analysis["evidence"])
+    display_table(rows, list(rows.columns))
     st.caption("A verified evidence match supports a research direction; it does not prove a platform should mention Typewise.")
 
 
@@ -393,7 +508,8 @@ def data_quality(analysis: dict) -> None:
     st.write("Warning categories", quality["warning_categories"])
     st.write("URL completeness", quality["url_completeness"])
     st.write("Metadata completeness", quality["metadata_completeness"])
-    st.dataframe(frame(analysis["quality_findings"]), hide_index=True, width="stretch")
+    quality_rows = frame(analysis["quality_findings"])
+    display_table(quality_rows, list(quality_rows.columns))
     st.subheader("Methodological limitations")
     for limitation in quality["methodological_limitations"]:
         st.write(f"- {limitation}")
