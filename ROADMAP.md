@@ -13,8 +13,9 @@
 
 1. Publish the prepared asset on a Typewise-controlled website or content platform.
 2. Perform one honest distribution action and record its actual outcome.
-3. Deploy the read-only Streamlit dashboard and verify a public URL.
 4. Record the prepared 3–5 minute demo.
 5. Execute R001 only inside its pre-registered timing window, preserving the baseline and reporting the comparison separately.
 
 Collection must not proceed to Q021 without a separately approved methodology and plan update.
+
+The read-only Streamlit dashboard is publicly verified at [typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/). Asset publication, distribution, demo recording, and R001 remain pending.

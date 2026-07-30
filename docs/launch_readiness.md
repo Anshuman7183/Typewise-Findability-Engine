@@ -6,7 +6,7 @@
 - Analysis/reporting: complete.
 - Launch readiness: complete when the checks below pass locally.
 - External publication: pending.
-- Public dashboard verification: pending.
+- Public dashboard verification: complete at [typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/).
 - Demo recording: pending.
 - Controlled rerun: pending and pre-registered only.
 
