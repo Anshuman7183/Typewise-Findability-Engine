@@ -1,0 +1,2 @@
+# The study's pinned requirements.
+-r case-studies/typewise/requirements.txt

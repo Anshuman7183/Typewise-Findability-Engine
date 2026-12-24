@@ -28,3 +28,8 @@ Thumbs.db
 outputs/*
 !outputs/.gitkeep
 !outputs/final_*
+
+# The same rules for the Typewise study after it moved.
+case-studies/typewise/outputs/*
+!case-studies/typewise/outputs/.gitkeep
+!case-studies/typewise/outputs/final_*
