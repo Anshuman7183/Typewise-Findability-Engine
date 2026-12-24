@@ -1,0 +1,277 @@
+"""Sifarish tests. No internet and no real keys: every reply here is made up."""
+
+import json
+from datetime import datetime, timezone
+
+import pytest
+
+from sifarish import collect, providers, settings, storage, validate
+
+ENV = {
+    "GEMINI_API_KEY": "fake-gemini-key",
+    "GROQ_API_KEY": "fake-groq-key",
+    "CLOUDFLARE_API_TOKEN": "fake-cloudflare-token",
+    "CLOUDFLARE_ACCOUNT_ID": "fake-account-id",
+}
+RUN = "2026-W52"
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError("a test tried to use the internet")
+
+    monkeypatch.setattr(providers.urllib.request, "urlopen", refuse)
+
+
+def good_reply(url):
+    if "googleapis" in url:
+        body = {
+            "candidates": [{"finishReason": "STOP", "content": {"parts": [
+                {"text": "hidden thinking", "thought": True}, {"text": "Test answer"}]}}],
+            "modelVersion": "test-gemini",
+            "usageMetadata": {"totalTokenCount": 7},
+        }
+    else:
+        body = {
+            "choices": [{"finish_reason": "stop", "message": {"content": "Test answer"}}],
+            "model": "test-model",
+            "usage": {"total_tokens": 7},
+        }
+    return 200, {}, json.dumps(body)
+
+
+class FakeSend:
+    """Stands in for the network. `reply(url, call_number)` decides what comes back."""
+
+    def __init__(self, reply=None):
+        self.reply = reply or (lambda url, number: good_reply(url))
+        self.urls = []
+
+    def __call__(self, url, headers, body):
+        self.urls.append(url)
+        return self.reply(url, len(self.urls))
+
+
+def run(tmp_path, send, *args, env=ENV, sleeps=None):
+    sleep = sleeps.append if sleeps is not None else (lambda seconds: None)
+    return collect.main(["--run", RUN, *args], send=send, sleep=sleep, env=env, runs_dir=tmp_path)
+
+
+def saved(tmp_path):
+    return storage.load_answers(tmp_path / RUN / "answers.jsonl")[0]
+
+
+def only_groq(monkeypatch):
+    monkeypatch.setattr(settings, "PROVIDERS", [p for p in settings.PROVIDERS if p["name"] == "groq"])
+
+
+# Saving
+
+def test_saves_every_answer_with_all_fields(tmp_path):
+    assert run(tmp_path, FakeSend(), "--limit", "2") == 0
+    records = saved(tmp_path)
+    assert len(records) == 2 * 3 * 3
+    assert all(set(storage.ANSWER_FIELDS) == set(r) for r in records)
+    assert {r["answer_text"] for r in records} == {"Test answer"}
+    assert {r["model"] for r in records} == {"test-gemini", "test-model"}
+
+
+def test_full_week_is_90_per_model_and_passes_validation(tmp_path):
+    send = FakeSend()
+    run(tmp_path, send)
+    assert len(send.urls) == 270
+    errors, counts = validate.check_run(tmp_path / RUN, storage.load_questions(settings.QUESTIONS_PATH))
+    assert errors == []
+    assert counts["groq"] == {"done": 90, "failed": 0, "missing": 0}
+
+
+def test_request_is_the_question_alone():
+    for provider in settings.PROVIDERS:
+        body = providers.build_request(provider, "Which tea?", ENV)[2]
+        messages = body.get("messages") or body["contents"]
+        assert len(messages) == 1 and messages[0]["role"] == "user"
+        assert "systemInstruction" not in body and "tools" not in body
+
+
+def test_cut_off_answer_is_marked(monkeypatch, tmp_path):
+    only_groq(monkeypatch)
+    body = {"choices": [{"finish_reason": "length", "message": {"content": "Half an"}}]}
+    run(tmp_path, FakeSend(lambda url, n: (200, {}, json.dumps(body))), "--limit", "1")
+    assert all(r["cut_off"] is True for r in saved(tmp_path))
+
+
+def test_dry_run_calls_and_saves_nothing(tmp_path):
+    send = FakeSend()
+    assert run(tmp_path, send, "--dry-run") == 0
+    assert send.urls == [] and list(tmp_path.iterdir()) == []
+
+
+def test_week_label():
+    assert storage.week_id(datetime(2026, 12, 24, tzinfo=timezone.utc)) == "2026-W52"
+    assert storage.week_id(datetime(2027, 1, 1, tzinfo=timezone.utc)) == "2026-W53"
+
+
+# Continuing and not overwriting
+
+def test_continues_after_a_stop_and_keeps_old_lines(tmp_path):
+    def stops_after_four(url, number):
+        if number > 4:
+            raise KeyboardInterrupt
+        return good_reply(url)
+
+    with pytest.raises(KeyboardInterrupt):
+        run(tmp_path, FakeSend(stops_after_four), "--limit", "2")
+    before = (tmp_path / RUN / "answers.jsonl").read_bytes()
+
+    send = FakeSend()
+    run(tmp_path, send, "--limit", "2")
+    assert len(send.urls) == 18 - 4
+    assert (tmp_path / RUN / "answers.jsonl").read_bytes().startswith(before)
+    assert len(storage.done_keys(saved(tmp_path))) == len(saved(tmp_path)) == 18
+
+
+def test_running_a_finished_run_changes_nothing(tmp_path):
+    run(tmp_path, FakeSend(), "--limit", "1")
+    before = (tmp_path / RUN / "answers.jsonl").read_bytes()
+    send = FakeSend()
+    run(tmp_path, send, "--limit", "1")
+    assert send.urls == []
+    assert (tmp_path / RUN / "answers.jsonl").read_bytes() == before
+
+
+def test_changed_settings_do_not_mix_into_an_old_run(monkeypatch, tmp_path):
+    run(tmp_path, FakeSend(), "--limit", "1")
+    monkeypatch.setattr(settings, "TEMPERATURE", 0.2)
+    send = FakeSend()
+    assert run(tmp_path, send) == 1
+    assert send.urls == []
+
+
+def test_run_plan_cannot_be_overwritten(tmp_path):
+    storage.write_new_json(tmp_path / "run.json", {"a": 1})
+    with pytest.raises(FileExistsError):
+        storage.write_new_json(tmp_path / "run.json", {"a": 2})
+
+
+def test_appending_after_a_broken_line_starts_a_new_line(tmp_path):
+    path = tmp_path / "answers.jsonl"
+    path.write_text('{"half', encoding="utf-8")
+    storage.append_answer(path, {"status": "ok"})
+    assert storage.load_answers(path) == ([{"status": "ok"}], [1])
+
+
+# Limits and failures
+
+@pytest.mark.parametrize("body", [
+    '{"error": {"message": "Rate limit reached on tokens per day (TPD)"}}',
+    '{"error": {"details": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}}',
+    '{"errors": [{"code": 3036, "message": "daily free allocation"}]}',
+])
+def test_daily_limit_stops_cleanly_without_recording_a_failure(monkeypatch, tmp_path, capsys, body):
+    only_groq(monkeypatch)
+    send = FakeSend(lambda url, n: good_reply(url) if n <= 2 else (429, {}, body))
+    assert run(tmp_path, send) == 0
+    assert len(send.urls) == 3
+    assert [r["status"] for r in saved(tmp_path)] == ["ok", "ok"]
+    assert "free limit reached" in capsys.readouterr().out
+
+
+def test_minute_limit_waits_then_continues(monkeypatch, tmp_path):
+    only_groq(monkeypatch)
+    send = FakeSend(lambda url, n: (429, {"Retry-After": "7"}, "slow down") if n == 1 else good_reply(url))
+    sleeps = []
+    run(tmp_path, send, "--limit", "1", sleeps=sleeps)
+    assert 7.0 in sleeps
+    assert [r["status"] for r in saved(tmp_path)] == ["ok"] * 3
+
+
+def test_minute_limit_that_never_clears_stops_after_three_retries(monkeypatch, tmp_path):
+    only_groq(monkeypatch)
+    send = FakeSend(lambda url, n: (429, {}, "slow down"))
+    assert run(tmp_path, send) == 0
+    assert len(send.urls) == 4
+    assert saved(tmp_path) == []
+
+
+def test_server_error_is_retried_three_times_then_recorded(monkeypatch, tmp_path):
+    only_groq(monkeypatch)
+    send = FakeSend(lambda url, n: (500, {}, "broken") if n <= 4 else good_reply(url))
+    run(tmp_path, send, "--limit", "1")
+    records = saved(tmp_path)
+    assert [r["status"] for r in records] == ["failed", "ok", "ok"]
+    assert "HTTP 500" in records[0]["error"]
+
+    run(tmp_path, FakeSend(), "--limit", "1")  # a failed answer is asked again
+    assert len(saved(tmp_path)) == 4
+    errors, counts = validate.check_run(tmp_path / RUN, storage.load_questions(settings.QUESTIONS_PATH))
+    assert errors == []
+    assert counts["groq"] == {"done": 3, "failed": 0, "missing": 87}
+
+
+def test_repeated_failures_stop_the_provider(monkeypatch, tmp_path):
+    only_groq(monkeypatch)
+    send = FakeSend(lambda url, n: (400, {}, "bad request"))
+    run(tmp_path, send)
+    assert len(send.urls) == 3
+
+
+def test_empty_answer_is_a_failure(monkeypatch, tmp_path):
+    only_groq(monkeypatch)
+    body = {"choices": [{"finish_reason": "length", "message": {"content": ""}}]}
+    run(tmp_path, FakeSend(lambda url, n: (200, {}, json.dumps(body))), "--limit", "1")
+    assert {r["status"] for r in saved(tmp_path)} == {"failed"}
+
+
+def test_missing_key_skips_that_provider(tmp_path):
+    send = FakeSend()
+    run(tmp_path, send, "--limit", "1", env={"GROQ_API_KEY": "fake-groq-key"})
+    assert {r["provider"] for r in saved(tmp_path)} == {"groq"}
+
+
+# Keys
+
+def test_keys_are_never_saved_or_printed(tmp_path, capsys):
+    echo = " ".join(ENV.values())
+    run(tmp_path, FakeSend(lambda url, n: (400, {}, echo)), "--limit", "1")
+    run(tmp_path, FakeSend(lambda url, n: (401, {}, echo)), "--limit", "1")
+    on_disk = "".join(p.read_text(encoding="utf-8") for p in tmp_path.rglob("*") if p.is_file())
+    output = capsys.readouterr().out
+    assert "[removed]" in on_disk
+    for secret in ENV.values():
+        assert secret not in on_disk and secret not in output
+
+
+def test_env_file_is_read(tmp_path):
+    (tmp_path / ".env").write_text('# note\nGROQ_API_KEY="abc"\nGEMINI_API_KEY=\n', encoding="utf-8-sig")
+    assert collect.read_env(tmp_path / ".env") == {"GROQ_API_KEY": "abc", "GEMINI_API_KEY": ""}
+
+
+# Validation
+
+def test_question_list_is_valid():
+    assert validate.check_questions(storage.load_questions(settings.QUESTIONS_PATH)) == []
+
+
+def test_question_problems_are_found():
+    rows = storage.load_questions(settings.QUESTIONS_PATH)
+    rows[1] = dict(rows[0])
+    errors = " ".join(validate.check_questions(rows))
+    assert "should be S002" in errors and "duplicate question" in errors
+
+
+def test_duplicates_missing_fields_and_bad_lines_are_found(tmp_path):
+    run(tmp_path, FakeSend(), "--limit", "1")
+    path = tmp_path / RUN / "answers.jsonl"
+    first = saved(tmp_path)[0]
+    storage.append_answer(path, first)
+    storage.append_answer(path, {k: v for k, v in first.items() if k != "time_utc"})
+    with open(path, "a", encoding="utf-8") as handle:
+        handle.write("not json\n")
+    errors = " ".join(validate.check_run(tmp_path / RUN, storage.load_questions(settings.QUESTIONS_PATH))[0])
+    assert "duplicate answer" in errors and "missing fields: time_utc" in errors and "not valid JSON" in errors
+
+
+def test_validate_command_reports_no_runs(tmp_path, capsys):
+    assert validate.main(runs_dir=tmp_path) == 0
+    assert "No runs saved yet" in capsys.readouterr().out

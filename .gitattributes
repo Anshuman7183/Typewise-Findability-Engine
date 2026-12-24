@@ -1,0 +1,2 @@
+# Raw answers are stored byte for byte.
+data/runs/** -text
