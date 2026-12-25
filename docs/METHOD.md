@@ -19,20 +19,21 @@ Model names and settings are in one file, [`sifarish/settings.py`](../sifarish/s
 | --- | --- | --- | --- |
 | `gemini` | `gemini-3.5-flash-lite`, Gemini API free tier | Off | 3 |
 | `gptoss` | `openai/gpt-oss-120b`, Groq free plan | Off | 3 |
-| `gptoss_search` | The same model with Groq's `browser_search` tool | On | 1 |
+| `gptoss_search` | The same model with Groq's `browser_search` tool, on 13 of the 20 questions | On | 1 |
 | apps | Copied by hand from the ChatGPT and Gemini apps | As the app decides | 1 |
 
-`gptoss` against `gptoss_search` is the key comparison: the model and settings are the same, and only search is added. The search source has 1 repeat instead of 3 because search uses about ten times more of the free daily allowance, so it is a **smaller set** (40 answers against 120).
+`gptoss` against `gptoss_search` is the key comparison: the model and settings are the same, and only search is added. The search source is a **smaller set**: 13 questions in both languages, 1 repeat (26 answers, against 120). Search uses far more of the free daily allowance: six trial answers used from about 4,400 to 94,000 tokens each, about 27,000 on average, against a few hundred without search. The 13 are the first question of each category, then the second of each, and so on (S001–S004, S006–S008, S011–S013, S016–S018). Comparisons with search use only these questions.
 
 Cloudflare's Mistral model was in the first trial and was then dropped, because its own answers said its knowledge stops in October 2023. Its code and trial answers are kept.
 
 ## How we ask
 
-- Every API request is new: the question only, no system prompt and no history.
+- Every API request is new, with no history. It holds the question and one system message with the date in India when it was sent, for example `Today's date is 25 December 2026.` Nothing else is added. The apps normally know the date, so without it the comparison would be unfair. The exact message is saved with each answer.
+- One question is collected from every API source before the next one, so answers that are compared are minutes apart. If a daily limit stops a source, the others finish that question and collection waits for the next day.
 - Temperature 1.0 and an output limit of 4,096 tokens. Both gpt-oss sources use low reasoning effort. Search is required, not optional, for `gptoss_search`.
 - We do not use Gemini's "Grounding with Google Search", because its terms restrict storing and analysing those results.
-- For `gptoss_search` we save the links and titles of the search results, not the page text. The search is run by Exa for Groq.
-- App answers: 10 of the 20 questions, in both languages, on both apps (40 answers), chosen with a fixed random seed with at least 2 per category. A new chat each time, pasted by a person, with no automation of the apps. We record whether the app appeared to search.
+- For `gptoss_search` each public answer holds the search queries, the type of each step, and the links and titles. The text the search returned is saved in `search_evidence.jsonl` on the collecting computer only, because it is other websites' text. It lets us check whether a source really said what the answer claims. The `【1†L34-L38】` marks in answers are kept as they are. The search is run by Exa for Groq.
+- App answers: 10 of the 20 questions, in both languages, on both apps (40 answers), chosen with a fixed random seed with at least 2 per category. A temporary chat in the app each time, so past chats do not change the answer, pasted by a person, with no automation of the apps. We record whether the app appeared to search.
 
 ## What we save
 
@@ -60,7 +61,7 @@ We read the pages below to check that publishing the answers is allowed. This is
 | Groq | The customer keeps all rights in inputs and outputs. No clause against publishing them. | [Services agreement](https://console.groq.com/docs/legal/services-agreement), [AI policy](https://console.groq.com/docs/legal/ai-policy), [model licence: Apache 2.0](https://huggingface.co/openai/gpt-oss-120b) |
 | Cloudflare | The customer keeps its rights in outputs, and they are not used for training. Each model's licence applies. Outputs must not be used to build a competing model. | [Developer platform terms](https://www.cloudflare.com/service-specific-terms-developer-platform/), [AI acceptable use](https://www.cloudflare.com/service-specific-terms-other-terms/), [data usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/), [model licence: Apache 2.0](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503) |
 | Groq browser search | We found no extra clause about saving or publishing search results. Groq lists a price for search on paid use; we use a free account with no payment method. | [Browser search docs](https://console.groq.com/docs/browser-search) |
-| ChatGPT and Gemini apps | Not yet checked. | |
+| ChatGPT and Gemini apps | OpenAI says the user owns the output; it bars automatic extraction and presenting output as written by a human. Google says it won't claim ownership of generated content. We copy by hand and label answers as AI output. | [OpenAI terms, effective 1 January 2026](https://openai.com/en-GB/policies/row-terms-of-use/), [Google terms, effective 30 July 2026](https://policies.google.com/terms) |
 
 The questions contain no personal information. Do not add any.
 

@@ -1,6 +1,7 @@
 """Sifarish tests. No internet and no real keys: every reply here is made up."""
 
 import json
+import subprocess
 from datetime import datetime, timezone
 
 import pytest
@@ -62,6 +63,12 @@ def saved(tmp_path):
     return storage.load_answers(tmp_path / RUN / "answers.jsonl")[0]
 
 
+@pytest.fixture(autouse=True)
+def roomy_limits(monkeypatch):
+    monkeypatch.setattr(settings, "GROQ_TOKENS_PER_DAY", 10**9)
+    monkeypatch.setattr(settings, "GROQ_REQUESTS_PER_DAY", 10**9)
+
+
 def only_groq(monkeypatch):
     monkeypatch.setattr(settings, "PROVIDERS", [p for p in settings.PROVIDERS if p["name"] == "gptoss"])
 
@@ -72,12 +79,13 @@ def test_saves_every_answer_with_all_fields(tmp_path):
     assert run(tmp_path, FakeSend(), "--limit", "2") == 0
     records = saved(tmp_path)
     assert len(records) == 2 * 2 * (3 + 3 + 1)
-    assert all(set(storage.ANSWER_FIELDS + storage.NEW_ANSWER_FIELDS) == set(r) for r in records)
+    assert all(set(storage.ANSWER_FIELDS + storage.NEW_ANSWER_FIELDS + storage.FORMAT_3_FIELDS) == set(r) for r in records)
     assert {r["answer_text"] for r in records} == {"Test answer"}
     assert {r["model"] for r in records} == {"test-gemini", "test-model"}
 
 
 def test_full_run_counts_and_passes_validation(tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, "SEARCH_QUESTION_IDS", None)
     monkeypatch.setattr(settings, "PROVIDERS", [{**p, "daily_cap": None} for p in settings.PROVIDERS])
     send = FakeSend()
     run(tmp_path, send)
@@ -90,10 +98,12 @@ def test_full_run_counts_and_passes_validation(tmp_path, monkeypatch):
 
 def test_request_is_the_question_alone():
     for provider in settings.PROVIDERS + settings.RETIRED_PROVIDERS:
-        body = providers.build_request(provider, "Which tea?", ENV)[2]
-        messages = body.get("messages") or body["contents"]
-        assert len(messages) == 1 and messages[0]["role"] == "user"
-        assert "systemInstruction" not in body
+        body = providers.build_request(provider, "Which tea?", ENV, "Date line")[2]
+        if "messages" in body:
+            assert [(m["role"], m["content"]) for m in body["messages"]] == [("system", "Date line"), ("user", "Which tea?")]
+        else:
+            assert body["systemInstruction"] == {"parts": [{"text": "Date line"}]}
+            assert len(body["contents"]) == 1
         assert ("tools" in body) == provider.get("web_search", False)
 
 
@@ -350,3 +360,88 @@ def test_question_left_on_the_clipboard_is_not_saved(tmp_path):
     text = next(q["question_text"] for q in question if q["question_id"] == chosen[0])
     add_answers(tmp_path, ["1", "y", ""], pasted=text)
     assert not (tmp_path / RUN / "app_answers.jsonl").exists()
+
+
+# Order, dates and evidence
+
+SEARCH_TOOLS = [{"type": "browser_search", "arguments": '{"query": "tea price"}', "output": "Tea costs 100",
+                 "search_results": {"results": [{"url": "https://a.example", "title": "A", "content": "Tea costs 100"}]}}]
+
+
+def search_reply(url):
+    status, headers, text = good_reply(url)
+    body = json.loads(text)
+    if "choices" in body:
+        body["choices"][0]["message"]["executed_tools"] = SEARCH_TOOLS
+    return status, headers, json.dumps(body)
+
+
+def test_every_source_finishes_a_question_before_the_next(tmp_path):
+    run(tmp_path, FakeSend(), "--limit", "2")
+    records = saved(tmp_path)
+    assert [r["question_id"] for r in records] == ["S001"] * 14 + ["S002"] * 14
+    assert {r["provider"] for r in records[:14]} == {"gemini", "gptoss", "gptoss_search"}
+
+
+def test_a_limit_lets_other_sources_finish_the_question_then_stops(tmp_path):
+    def reply(url, number):
+        return (429, {}, "tokens per day (TPD)") if "groq" in url else good_reply(url)
+
+    run(tmp_path, FakeSend(reply), "--limit", "2")
+    assert {(r["question_id"], r["provider"]) for r in saved(tmp_path)} == {("S001", "gemini")}
+    run(tmp_path, FakeSend(), "--limit", "2")  # next day: S001 is finished first
+    assert [r["question_id"] for r in saved(tmp_path)][6:14] == ["S001"] * 8
+
+
+def test_no_new_question_when_the_day_allowance_is_too_small(monkeypatch, tmp_path):
+    monkeypatch.setattr(settings, "GROQ_TOKENS_PER_DAY", 30_000)
+    send = FakeSend(lambda url, n: (200, {}, json.dumps({
+        "choices": [{"message": {"content": "x"}}], "usage": {"total_tokens": 5000}}))
+        if "groq" in url else good_reply(url))
+    run(tmp_path, send, "--limit", "2")
+    assert {r["question_id"] for r in saved(tmp_path)} == {"S001"}
+
+
+def test_resumes_on_a_later_day_with_a_new_date(monkeypatch, tmp_path):
+    monkeypatch.setattr(collect, "system_message", lambda moment: "Today's date is 25 December 2026.")
+    run(tmp_path, FakeSend(), "--only", "gptoss", "--limit", "1")
+    monkeypatch.setattr(collect, "system_message", lambda moment: "Today's date is 26 December 2026.")
+    assert run(tmp_path, FakeSend(), "--only", "gptoss", "--limit", "2") == 0
+    dates = {r["question_id"]: r["system_message"] for r in saved(tmp_path)}
+    assert dates == {"S001": "Today's date is 25 December 2026.", "S002": "Today's date is 26 December 2026."}
+
+
+def test_date_is_the_date_in_india():
+    assert collect.system_message(datetime(2026, 12, 25, 20, 0, tzinfo=timezone.utc)) == "Today's date is 26 December 2026."
+
+
+def test_evidence_is_saved_with_its_answer_and_stays_out_of_the_answer(monkeypatch, tmp_path):
+    run(tmp_path, FakeSend(lambda url, n: search_reply(url)), "--only", "gptoss_search", "--limit", "1")
+    evidence = storage.load_answers(tmp_path / RUN / storage.EVIDENCE_FILE)[0]
+    records = saved(tmp_path)
+    assert [(e["language"], e["time_utc"]) for e in evidence] == [(r["language"], r["time_utc"]) for r in records]
+    assert evidence[0]["executed_tools"] == SEARCH_TOOLS
+    assert records[0]["search_queries"] == ["tea price"] and records[0]["search_steps"] == ["browser_search"]
+    assert "Tea costs 100" not in (tmp_path / RUN / "answers.jsonl").read_text(encoding="utf-8")
+    assert validate.check_run(tmp_path / RUN)[0] == []
+
+
+def test_answer_is_not_saved_if_its_evidence_cannot_be(monkeypatch, tmp_path):
+    (tmp_path / RUN / storage.EVIDENCE_FILE).mkdir(parents=True)
+    with pytest.raises(OSError):
+        run(tmp_path, FakeSend(lambda url, n: search_reply(url)), "--only", "gptoss_search", "--limit", "1")
+    assert saved(tmp_path) == []
+
+
+def test_evidence_file_is_ignored_by_git():
+    path = "data/runs/2026-W52-main/search_evidence.jsonl"
+    assert subprocess.run(["git", "check-ignore", "-q", path], cwd=settings.ROOT).returncode == 0
+
+
+def test_search_set_starts_with_the_first_question_of_each_category():
+    questions = storage.load_questions(settings.QUESTIONS_PATH)
+    first = {}
+    for q in questions:
+        first.setdefault(q["category"], q["question_id"])
+    assert settings.SEARCH_QUESTION_IDS[:4] == list(first.values())
+    assert len(set(settings.SEARCH_QUESTION_IDS)) == 13

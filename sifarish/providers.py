@@ -37,8 +37,8 @@ class SetupError(Exception):
     """Wrong key, wrong model name or no access. Nothing will work until fixed."""
 
 
-def build_request(provider, question, env):
-    """One fresh request: the question only, with no system prompt and no history."""
+def build_request(provider, question, env, system_message):
+    """One fresh request: the date message and the question, with no history."""
     key = env[provider["key_env"]]
     account = env.get(provider.get("account_env", ""), "")
     url = provider["url"].format(model=provider["model"], account_id=account)
@@ -46,6 +46,7 @@ def build_request(provider, question, env):
     if provider["style"] == "gemini":
         headers["x-goog-api-key"] = key
         body = {
+            "systemInstruction": {"parts": [{"text": system_message}]},
             "contents": [{"role": "user", "parts": [{"text": question}]}],
             "generationConfig": {
                 "temperature": settings.TEMPERATURE,
@@ -56,7 +57,8 @@ def build_request(provider, question, env):
         headers["Authorization"] = f"Bearer {key}"
         body = {
             "model": provider["model"],
-            "messages": [{"role": "user", "content": question}],
+            "messages": [{"role": "system", "content": system_message},
+                         {"role": "user", "content": question}],
             "temperature": settings.TEMPERATURE,
             provider["max_tokens_field"]: settings.MAX_OUTPUT_TOKENS,
             **provider.get("extra", {}),
@@ -126,6 +128,9 @@ def _parse_gemini(provider, data):
         "cut_off": None if reason is None else reason == "MAX_TOKENS",
         "searched": False,
         "sources": [],
+        "search_queries": [],
+        "search_steps": [],
+        "executed_tools": [],
         "tokens": {
             "input": usage.get("promptTokenCount"),
             "output": usage.get("candidatesTokenCount"),
@@ -144,8 +149,7 @@ def _parse_openai(provider, data):
         "model": data.get("model") or provider["model"],
         "finish_reason": reason,
         "cut_off": None if reason is None else reason == "length",
-        "searched": bool(choice["message"].get("executed_tools")),
-        "sources": _sources(choice["message"]),
+        **_search(choice["message"]),
         "tokens": {
             "input": usage.get("prompt_tokens"),
             "output": usage.get("completion_tokens"),
@@ -155,11 +159,25 @@ def _parse_openai(provider, data):
     }
 
 
-def _sources(message):
-    """Links and titles the web search returned. Page text is not kept."""
-    found = {}
-    for tool in message.get("executed_tools") or []:
+def _search(message):
+    """What the web search did. The public parts are queries, step types, links and titles.
+    `executed_tools` also holds other websites' text, so it is saved only on this computer."""
+    tools = message.get("executed_tools") or []
+    queries, links = [], {}
+    for tool in tools:
+        try:
+            query = json.loads(tool.get("arguments") or "{}").get("query")
+        except (ValueError, AttributeError):
+            query = None
+        if query:
+            queries.append(query)
         for result in (tool.get("search_results") or {}).get("results") or []:
             if result.get("url"):
-                found.setdefault(result["url"], result.get("title") or "")
-    return [{"url": url, "title": title} for url, title in found.items()]
+                links.setdefault(result["url"], result.get("title") or "")
+    return {
+        "searched": bool(tools),
+        "sources": [{"url": url, "title": title} for url, title in links.items()],
+        "search_queries": queries,
+        "search_steps": [tool.get("type") or tool.get("name") for tool in tools],
+        "executed_tools": tools,
+    }

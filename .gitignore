@@ -36,3 +36,5 @@ case-studies/typewise/outputs/*
 
 # Local count of requests, for daily caps
 data/runs/request_log.jsonl
+# Web page text returned by search. Kept on this computer, never published.
+data/runs/*/search_evidence.jsonl

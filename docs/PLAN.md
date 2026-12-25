@@ -20,6 +20,8 @@ The Typewise study stays unchanged as case study 1.
 - Results for each claim: **matches**, **differs** (and by how much), **product not found**, or **could not check**.
 - **What counts as a match, fixed before any checking:** the AI's price is within 5% of a price shown on the checked page that day.
 
+- **A fourth check, for search answers:** is the product, and is the price, in the text the search returned? Results: **supported** (both are there), **product only**, **not in the source**, or **could not check**. This was decided before looking at any results.
+
 ## Stage 3: Compare
 
 - Web search on against off (the same model).

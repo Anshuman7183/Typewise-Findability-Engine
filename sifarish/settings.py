@@ -15,8 +15,24 @@ MAX_RETRIES = 3
 TIMEOUT_SECONDS = 180
 FAILURES_BEFORE_STOP = 3   # failed answers in a row before a provider is skipped
 
-# Questions asked with web search in a full run. None means all of them.
-SEARCH_QUESTION_IDS = None
+# The only instruction any API model gets. The date is India's date when the request is sent.
+SYSTEM_MESSAGE = "Today's date is {date}."
+
+# Free limits in any 24 hours, per key. The two gptoss sources share Groq's.
+GROQ_TOKENS_PER_DAY = 200_000
+GROQ_REQUESTS_PER_DAY = 100
+# Average tokens per answer measured in the trials; used to decide whether to start a question.
+AVERAGE_TOKENS = {"gptoss": 450, "gptoss_search": 27_000}
+
+# Questions asked with web search in a full run (each in both languages). All 20 would
+# take about 6 days of the free allowance, so this is the first of each category, then the
+# second of each, and so on, until about 4 days are filled.
+SEARCH_QUESTION_IDS = [
+    "S001", "S006", "S011", "S016",
+    "S002", "S007", "S012", "S017",
+    "S003", "S008", "S013", "S018",
+    "S004",
+]
 
 # Hand-copied answers from the apps.
 APPS = ["chatgpt", "gemini"]

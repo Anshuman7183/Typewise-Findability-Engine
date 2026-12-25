@@ -32,8 +32,10 @@ def check_questions(rows):
 
 def check_record(record, plan, texts):
     """Problems with one saved API answer. `texts` maps (question, language) to its text."""
-    new = plan.get("format", 1) == 2
+    new = plan.get("format", 1) >= 2
     fields = storage.ANSWER_FIELDS + (storage.NEW_ANSWER_FIELDS if new else [])
+    if plan.get("format", 1) >= 3:
+        fields = fields + storage.FORMAT_3_FIELDS
     absent = [field for field in fields if field not in record]
     if absent:
         return [f"missing fields: {', '.join(absent)}"]
@@ -116,6 +118,12 @@ def check_run(run_dir):
         ok = Counter(storage.answer_key(r) for r in records if r.get("status") == "ok")
         errors += [f"duplicate answer: {key}" for key, n in ok.items() if n > 1]
         failed = {storage.answer_key(r) for r in records if r.get("status") == "failed"} - set(ok)
+        evidence_path = run_dir / storage.EVIDENCE_FILE
+        if plan.get("format", 1) >= 3 and evidence_path.exists():  # only on the collecting computer
+            link = ("provider", "question_id", "language", "repeat", "time_utc")
+            have = {tuple(e.get(k) for k in link) for e in storage.load_answers(evidence_path)[0]}
+            errors += [f"search answer without evidence: {storage.answer_key(r)}" for r in records
+                       if r.get("searched") and tuple(r.get(k) for k in link) not in have]
         for name in names:
             source = plan["providers"][name]
             ids = source.get("question_ids")
