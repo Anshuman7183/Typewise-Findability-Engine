@@ -17,6 +17,9 @@ APP_FIELDS = [
     "run_id", "question_id", "language", "question_text", "app", "searched",
     "time_utc", "answer_text",
 ]
+# Added with the date message and search evidence (run format 3).
+FORMAT_3_FIELDS = ["system_message", "search_queries", "search_steps"]
+EVIDENCE_FILE = "search_evidence.jsonl"  # other websites' text; ignored by git
 TRIAL_MARKER = "TRIAL"
 RUN_ID = re.compile(r"\d{4}-W\d{2}(-[a-z0-9]+)?")
 

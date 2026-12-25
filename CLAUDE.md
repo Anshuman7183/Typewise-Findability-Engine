@@ -16,7 +16,7 @@ Question: when an Indian shopper asks AI what to buy, is the product real and th
 2. Do not reformat or "improve" any Typewise file. Its 120 answers and results are frozen.
 3. If the local copy has uncommitted changes, stop and say so before doing anything.
 4. Work on a branch, never push to `main`, and do not merge until the owner says "merge".
-5. Do not rename the GitHub repo before Stage 3.
+5. Do not rename the GitHub repo before Stage 4.
 6. Everything must be free. Free API tiers only, never turn on billing, stop cleanly at a limit.
 7. API keys live only in `.env`. Never print, log or commit a key. The owner pastes them in.
 8. Never invent data. Fake answers belong only in tests. Record failures and unknowns as such.
@@ -24,7 +24,7 @@ Question: when an Indian shopper asks AI what to buy, is the product real and th
 10. Keep the code simple enough to explain in an interview. Plain Python; add a package only when really needed.
 11. The owner is on Windows: give PowerShell commands.
 
-Never edit or delete a saved line in `data/runs/`. Gemini: at most 90 requests a day (key shared with another project); never use Gemini grounding. Apps are never automated. Use few tokens.
+Never edit or delete a saved line in `data/runs/`. Gemini: at most 90 requests a day (key shared with another project); never use Gemini grounding. Apps are never automated. `search_evidence.jsonl` is never committed. Use few tokens.
 
 ## Commands
 

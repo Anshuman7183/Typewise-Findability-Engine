@@ -64,6 +64,7 @@ def read_answer(ask, read, question):
         print("No answer found (the clipboard still holds the question?). Nothing saved.")
         return None
     print(f"\n{len(text)} characters. It starts:\n{text[:200]}\n\nIt ends:\n{text[-200:]}\n")
+    print("Check it has no personal details (your name, city, account or past chats).")
     return text if ask("Save this? (y/n): ").strip().lower() == "y" else None
 
 
@@ -94,7 +95,7 @@ def main(argv=None, ask=input, copy=copy_to_clipboard, read=read_clipboard,
                 break
             copy(question["question_text"])
             print(f"\n[{len(saved)} of {total} saved] {question['question_id']} {question['language']}"
-                  f"\n{question['question_text']}\n(Copied. Open a NEW chat and paste it.)")
+                  f"\n{question['question_text']}\n(Copied. Open a TEMPORARY chat and paste it.)")
             menu = {str(n): app for n, app in enumerate(settings.APPS, 1) if app in left}
             names = ", ".join(f"{n} = {app}" for n, app in menu.items())
             app = choose(ask, f"Which app? {names}, q = stop: ", menu)
