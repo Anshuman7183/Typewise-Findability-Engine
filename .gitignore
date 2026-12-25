@@ -33,3 +33,6 @@ outputs/*
 case-studies/typewise/outputs/*
 !case-studies/typewise/outputs/.gitkeep
 !case-studies/typewise/outputs/final_*
+
+# Local count of requests, for daily caps
+data/runs/request_log.jsonl

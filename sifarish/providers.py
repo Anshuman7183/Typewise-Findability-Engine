@@ -59,6 +59,7 @@ def build_request(provider, question, env):
             "messages": [{"role": "user", "content": question}],
             "temperature": settings.TEMPERATURE,
             provider["max_tokens_field"]: settings.MAX_OUTPUT_TOKENS,
+            **provider.get("extra", {}),
         }
     return url, headers, body
 
@@ -123,6 +124,8 @@ def _parse_gemini(provider, data):
         "model": data.get("modelVersion") or provider["model"],
         "finish_reason": reason,
         "cut_off": None if reason is None else reason == "MAX_TOKENS",
+        "searched": False,
+        "sources": [],
         "tokens": {
             "input": usage.get("promptTokenCount"),
             "output": usage.get("candidatesTokenCount"),
@@ -141,6 +144,8 @@ def _parse_openai(provider, data):
         "model": data.get("model") or provider["model"],
         "finish_reason": reason,
         "cut_off": None if reason is None else reason == "length",
+        "searched": bool(choice["message"].get("executed_tools")),
+        "sources": _sources(choice["message"]),
         "tokens": {
             "input": usage.get("prompt_tokens"),
             "output": usage.get("completion_tokens"),
@@ -148,3 +153,13 @@ def _parse_openai(provider, data):
             "total": usage.get("total_tokens"),
         },
     }
+
+
+def _sources(message):
+    """Links and titles the web search returned. Page text is not kept."""
+    found = {}
+    for tool in message.get("executed_tools") or []:
+        for result in (tool.get("search_results") or {}).get("results") or []:
+            if result.get("url"):
+                found.setdefault(result["url"], result.get("title") or "")
+    return [{"url": url, "title": title} for url, title in found.items()]

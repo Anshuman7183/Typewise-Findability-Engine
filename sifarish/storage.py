@@ -5,12 +5,19 @@ import json
 import os
 import re
 
-QUESTION_COLUMNS = ["question_id", "category", "question_text", "list_version"]
+QUESTION_COLUMNS = ["question_id", "category", "language", "question_text", "list_version"]
 ANSWER_FIELDS = [
     "run_id", "question_id", "repeat", "provider", "requested_model", "model",
     "settings", "time_utc", "answer_text", "finish_reason", "cut_off", "tokens",
     "status", "error",
 ]
+# Added for question list v2 (run format 2).
+NEW_ANSWER_FIELDS = ["language", "question_text", "searched", "sources"]
+APP_FIELDS = [
+    "run_id", "question_id", "language", "question_text", "app", "searched",
+    "time_utc", "answer_text",
+]
+TRIAL_MARKER = "TRIAL"
 RUN_ID = re.compile(r"\d{4}-W\d{2}(-[a-z0-9]+)?")
 
 
@@ -20,8 +27,9 @@ def week_id(moment):
 
 
 def load_questions(path):
+    """The first list (v1) had no language column; all of it was English."""
     with open(path, encoding="utf-8-sig", newline="") as handle:
-        return list(csv.DictReader(handle))
+        return [{"language": "en", **row} for row in csv.DictReader(handle)]
 
 
 def load_answers(path):
@@ -42,7 +50,8 @@ def load_answers(path):
 
 
 def answer_key(record):
-    return record.get("provider"), record.get("question_id"), record.get("repeat")
+    return (record.get("provider"), record.get("question_id"),
+            record.get("language", "en"), record.get("repeat"))
 
 
 def done_keys(records):

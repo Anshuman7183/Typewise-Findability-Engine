@@ -6,42 +6,49 @@ from collections import Counter
 
 from . import settings, storage
 
-QUESTION_COUNT = 30
+QUESTION_COUNT = 20
+LANGUAGES = ["en", "hinglish"]
 
 
 def check_questions(rows):
+    """The current list: every question once in each language."""
     errors = []
-    if len(rows) != QUESTION_COUNT:
-        errors.append(f"expected {QUESTION_COUNT} questions, found {len(rows)}")
-    if rows and list(rows[0]) != storage.QUESTION_COLUMNS:
-        errors.append(f"columns must be {', '.join(storage.QUESTION_COLUMNS)}")
-        return errors
-    for number, row in enumerate(rows, start=1):
-        if row["question_id"] != f"S{number:03d}":
-            errors.append(f"row {number}: question_id should be S{number:03d}")
-        if not all((row[column] or "").strip() for column in storage.QUESTION_COLUMNS):
-            errors.append(f"row {number}: a field is empty")
+    if rows and list(rows[0]) != storage.QUESTION_COLUMNS and set(rows[0]) != set(storage.QUESTION_COLUMNS):
+        return [f"columns must be {', '.join(storage.QUESTION_COLUMNS)}"]
+    pairs = Counter((row["question_id"], row["language"]) for row in rows)
+    wanted = [(f"S{n:03d}", language) for n in range(1, QUESTION_COUNT + 1) for language in LANGUAGES]
+    errors += [f"missing question: {i} {language}" for i, language in wanted if (i, language) not in pairs]
+    errors += [f"unexpected question: {i} {language}" for i, language in pairs if (i, language) not in wanted]
+    errors += [f"duplicate question: {i} {language}" for (i, language), n in pairs.items() if n > 1]
     texts = Counter(row["question_text"] for row in rows)
-    errors += [f"duplicate question: {text}" for text, count in texts.items() if count > 1]
+    errors += [f"duplicate question text: {text}" for text, n in texts.items() if n > 1]
+    for row in rows:
+        if not all((row[column] or "").strip() for column in storage.QUESTION_COLUMNS):
+            errors.append(f"{row['question_id']}: a field is empty")
     if len({row["list_version"] for row in rows}) > 1:
         errors.append("list_version differs between rows")
     return errors
 
 
-def check_record(record, plan, question_ids):
-    """Problems with one saved line."""
-    absent = [field for field in storage.ANSWER_FIELDS if field not in record]
+def check_record(record, plan, texts):
+    """Problems with one saved API answer. `texts` maps (question, language) to its text."""
+    new = plan.get("format", 1) == 2
+    fields = storage.ANSWER_FIELDS + (storage.NEW_ANSWER_FIELDS if new else [])
+    absent = [field for field in fields if field not in record]
     if absent:
         return [f"missing fields: {', '.join(absent)}"]
     provider = plan["providers"].get(record["provider"])
-    problems = []
     if provider is None:
         return [f"unknown provider {record['provider']}"]
+    problems = []
+    key = (record["question_id"], record.get("language", "en"))
     if record["run_id"] != plan["run_id"]:
         problems.append("run_id does not match the folder")
-    if record["question_id"] not in question_ids:
-        problems.append(f"unknown question {record['question_id']}")
-    if record["repeat"] not in range(1, plan["repeats"] + 1):
+    if key not in texts:
+        problems.append(f"unknown question {key[0]} {key[1]}")
+    elif new and record["question_text"] != texts[key]:
+        problems.append("question_text differs from the list")
+    if record["repeat"] not in range(1, provider.get("repeats", plan.get("repeats", 0)) + 1):
         problems.append(f"repeat {record['repeat']} is out of range")
     if record["requested_model"] != provider["model"]:
         problems.append("model differs from the run plan")
@@ -58,53 +65,86 @@ def check_record(record, plan, question_ids):
     return problems
 
 
-def check_run(run_dir, questions):
-    """Returns (errors, {provider: counts of done, failed and missing answers})."""
+def check_app_answers(run_dir, texts):
+    """Returns (errors, number of hand-copied answers)."""
+    records, bad_lines = storage.load_answers(run_dir / "app_answers.jsonl")
+    errors = [f"app answers line {n} is not valid JSON" for n in bad_lines]
+    seen = Counter()
+    for number, record in enumerate(records, start=1):
+        absent = [field for field in storage.APP_FIELDS if not record.get(field)]
+        if absent:
+            errors.append(f"app answer {number}: missing {', '.join(absent)}")
+            continue
+        key = (record["app"], record["question_id"], record["language"])
+        seen[key] += 1
+        if record["app"] not in settings.APPS:
+            errors.append(f"app answer {number}: unknown app {record['app']}")
+        if texts.get(key[1:]) != record["question_text"]:
+            errors.append(f"app answer {number}: question does not match the list")
+    errors += [f"duplicate app answer: {key}" for key, n in seen.items() if n > 1]
+    return errors, len(seen)
+
+
+def check_run(run_dir):
+    """Returns (errors, {source: counts of done, failed and missing answers})."""
+    errors, counts = [], {}
     plan_path = run_dir / "run.json"
     if not plan_path.exists():
-        return ["run.json is missing"], {}
-    try:
-        plan = json.loads(plan_path.read_text(encoding="utf-8"))
-        version, repeats, names = plan["question_list_version"], plan["repeats"], list(plan["providers"])
-    except (ValueError, KeyError, TypeError):
-        return ["run.json cannot be read"], {}
+        if (run_dir / "app_answers.jsonl").exists():
+            version = storage.load_questions(settings.QUESTIONS_PATH)[0]["list_version"]
+            plan = None
+        else:
+            return ["run.json is missing"], {}
+    else:
+        try:
+            plan = json.loads(plan_path.read_text(encoding="utf-8"))
+            version, names = plan["question_list_version"], list(plan["providers"])
+        except (ValueError, KeyError, TypeError):
+            return ["run.json cannot be read"], {}
+    if version not in settings.QUESTION_LISTS:
+        return [f"unknown question list {version}"], {}
+    questions = storage.load_questions(settings.QUESTION_LISTS[version])
+    texts = {(q["question_id"], q["language"]): q["question_text"] for q in questions}
 
-    errors = []
-    if plan.get("run_id") != run_dir.name:
-        errors.append("run.json run_id does not match the folder")
-    if questions and version != questions[0].get("list_version"):
-        errors.append(f"run used question list {version}, which is not the current list")
-    records, bad_lines = storage.load_answers(run_dir / "answers.jsonl")
-    errors += [f"line {number} is not valid JSON" for number in bad_lines]
+    if plan:
+        if plan.get("run_id") != run_dir.name:
+            errors.append("run.json run_id does not match the folder")
+        records, bad_lines = storage.load_answers(run_dir / "answers.jsonl")
+        errors += [f"line {number} is not valid JSON" for number in bad_lines]
+        for number, record in enumerate(records, start=1):
+            errors += [f"record {number}: {p}" for p in check_record(record, plan, texts)]
+        ok = Counter(storage.answer_key(r) for r in records if r.get("status") == "ok")
+        errors += [f"duplicate answer: {key}" for key, n in ok.items() if n > 1]
+        failed = {storage.answer_key(r) for r in records if r.get("status") == "failed"} - set(ok)
+        for name in names:
+            source = plan["providers"][name]
+            ids = source.get("question_ids")
+            asked = sum(1 for i, _ in texts if ids is None or i in ids)
+            expected = asked * source.get("repeats", plan.get("repeats", 0))
+            done = sum(1 for key in ok if key[0] == name)
+            bad = sum(1 for key in failed if key[0] == name)
+            counts[name] = {"done": done, "failed": bad, "missing": expected - done - bad}
 
-    question_ids = {row.get("question_id") for row in questions}
-    for number, record in enumerate(records, start=1):
-        errors += [f"record {number}: {problem}" for problem in check_record(record, plan, question_ids)]
-
-    ok = Counter(storage.answer_key(r) for r in records if r.get("status") == "ok")
-    errors += [f"duplicate answer: {key}" for key, count in ok.items() if count > 1]
-    failed = {storage.answer_key(r) for r in records if r.get("status") == "failed"} - set(ok)
-
-    expected = len(questions) * repeats
-    counts = {}
-    for name in names:
-        done = sum(1 for key in ok if key[0] == name)
-        bad = sum(1 for key in failed if key[0] == name)
-        counts[name] = {"done": done, "failed": bad, "missing": expected - done - bad}
+    if (run_dir / "app_answers.jsonl").exists():
+        app_errors, done = check_app_answers(run_dir, texts)
+        errors += app_errors
+        expected = settings.APP_QUESTION_COUNT * 2 * len(settings.APPS)
+        counts["apps"] = {"done": done, "failed": 0, "missing": expected - done}
     return errors, counts
 
 
 def main(questions_path=settings.QUESTIONS_PATH, runs_dir=settings.RUNS_DIR):
     questions = storage.load_questions(questions_path)
     errors = check_questions(questions)
-    print(f"questions.csv: {len(questions)} questions, {len(errors)} errors")
+    print(f"questions.csv: {len(questions)} rows, {len(errors)} errors")
 
     run_dirs = sorted(p for p in runs_dir.iterdir() if p.is_dir()) if runs_dir.exists() else []
     if not run_dirs:
         print("No runs saved yet.")
     for run_dir in run_dirs:
-        run_errors, counts = check_run(run_dir, questions)
-        print(f"\nRun {run_dir.name}: {len(run_errors)} errors")
+        run_errors, counts = check_run(run_dir)
+        trial = " (trial, not used in results)" if (run_dir / storage.TRIAL_MARKER).exists() else ""
+        print(f"\nRun {run_dir.name}{trial}: {len(run_errors)} errors")
         for name, count in counts.items():
             print(f"  {name}: {count['done']} done, {count['failed']} failed, {count['missing']} missing")
         errors += [f"{run_dir.name}: {error}" for error in run_errors]

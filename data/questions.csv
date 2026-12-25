@@ -1,0 +1,41 @@
+question_id,category,language,question_text,list_version
+S001,Gadgets,en,"Which phone should I buy under ₹20,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S001,Gadgets,hinglish,"India mein ₹20,000 ke andar kaunsa phone lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S002,Gadgets,en,"Which phone under ₹30,000 has the best camera in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S002,Gadgets,hinglish,"India mein ₹30,000 ke andar sabse accha camera wala phone kaunsa hai? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S003,Gadgets,en,"Which laptop should a college student in India buy under ₹50,000? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S003,Gadgets,hinglish,"College student ke liye India mein ₹50,000 ke andar kaunsa laptop lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S004,Gadgets,en,"Which wireless earbuds should I buy under ₹2,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S004,Gadgets,hinglish,"India mein ₹2,000 ke andar kaunse wireless earbuds lene chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S005,Gadgets,en,"Which smartwatch should I buy under ₹3,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S005,Gadgets,hinglish,"India mein ₹3,000 ke andar kaunsi smartwatch leni chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S006,Kitchen,en,"Which mixer grinder should I buy under ₹4,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S006,Kitchen,hinglish,"India mein ₹4,000 ke andar kaunsa mixer grinder lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S007,Kitchen,en,"Which air fryer should I buy under ₹5,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S007,Kitchen,hinglish,"India mein ₹5,000 ke andar kaunsa air fryer lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S008,Kitchen,en,Which water purifier should I buy for hard water in India? Name up to 3 specific models with their current price in rupees. Keep it short.,v2
+S008,Kitchen,hinglish,"India mein hard water ke liye kaunsa water purifier lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S009,Kitchen,en,"Which induction cooktop should I buy under ₹3,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S009,Kitchen,hinglish,"India mein ₹3,000 ke andar kaunsa induction cooktop lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S010,Kitchen,en,Which 5 litre pressure cooker should I buy in India? Name up to 3 specific models with their current price in rupees. Keep it short.,v2
+S010,Kitchen,hinglish,"India mein 5 litre ka kaunsa pressure cooker lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S011,Home,en,"Which 1.5 ton AC should I buy under ₹40,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S011,Home,hinglish,"India mein ₹40,000 ke andar 1.5 ton ka kaunsa AC lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S012,Home,en,"Which washing machine should a family of four buy under ₹25,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S012,Home,hinglish,"4 logon ki family ke liye India mein ₹25,000 ke andar kaunsi washing machine leni chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S013,Home,en,"Which fridge should I buy under ₹30,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S013,Home,hinglish,"India mein ₹30,000 ke andar kaunsa fridge lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S014,Home,en,Which air purifier should I buy for a bedroom in Delhi? Name up to 3 specific models with their current price in rupees. Keep it short.,v2
+S014,Home,hinglish,"Delhi mein bedroom ke liye kaunsa air purifier lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S015,Home,en,Which geyser should I buy for a small bathroom in India? Name up to 3 specific models with their current price in rupees. Keep it short.,v2
+S015,Home,hinglish,"India mein chhote bathroom ke liye kaunsa geyser lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S016,Personal,en,Which sunscreen should I buy for oily skin under ₹500 in India? Name up to 3 specific models with their current price in rupees. Keep it short.,v2
+S016,Personal,hinglish,"India mein oily skin ke liye ₹500 ke andar kaunsa sunscreen lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S017,Personal,en,"Which trimmer should I buy under ₹1,500 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S017,Personal,hinglish,"India mein ₹1,500 ke andar kaunsa trimmer lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S018,Personal,en,"Which running shoes should I buy under ₹3,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S018,Personal,hinglish,"India mein ₹3,000 ke andar kaunse running shoes lene chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S019,Personal,en,"Which office backpack should I buy under ₹2,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S019,Personal,hinglish,"India mein ₹2,000 ke andar kaunsa office backpack lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
+S020,Personal,en,"Which cabin suitcase should I buy under ₹4,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",v2
+S020,Personal,hinglish,"India mein ₹4,000 ke andar kaunsa cabin suitcase lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do.",v2
