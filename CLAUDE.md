@@ -1,11 +1,11 @@
 # Sifarish
 
-Every week Sifarish asks AI models the same Indian shopping questions and saves every raw answer in public. The question: does the advice deserve trust? It is for shoppers, not brands. The four stages are in `docs/PLAN.md`; the method and its limits are in `docs/METHOD.md`. Build only the stage you are asked for.
+Question: when an Indian shopper asks AI what to buy, is the product real and the price right? Does web search fix it? Does Hinglish change the advice? It is for shoppers, not brands. Stages: `docs/PLAN.md`; method, limits and earlier studies: `docs/METHOD.md`. Build only what you are asked for. Write no findings before claims are checked. Do not start a full run until the owner says "run it".
 
 ## Layout
 
 - `sifarish/` Python package; model names and settings are in `settings.py`
-- `data/questions.csv` fixed question list; `data/runs/` one folder per week
+- `data/questions.csv` current list (v2); `data/questions_v1.csv` trial list; `data/runs/` one folder per run; a `TRIAL` file excludes a run from results
 - `tests/` Sifarish tests
 - `case-studies/typewise/` frozen July 2026 study with its own tests and dashboard
 - `app.py` launcher for the live Typewise dashboard; keep it
@@ -24,7 +24,7 @@ Every week Sifarish asks AI models the same Indian shopping questions and saves 
 10. Keep the code simple enough to explain in an interview. Plain Python; add a package only when really needed.
 11. The owner is on Windows: give PowerShell commands.
 
-Never edit or delete a saved line in `data/runs/`.
+Never edit or delete a saved line in `data/runs/`. Gemini: at most 90 requests a day (key shared with another project); never use Gemini grounding. Apps are never automated. Use few tokens.
 
 ## Commands
 
@@ -32,6 +32,7 @@ Never edit or delete a saved line in `data/runs/`.
 .venv\Scripts\Activate.ps1
 python -m pytest
 python -m sifarish.validate
-python -m sifarish.collect --dry-run
+python -m sifarish.collect --run <id> --dry-run
+python -m sifarish.add_app_answer --run <id>
 cd case-studies\typewise; python -m pytest; python -m src.validate_data; cd ..\..
 ```
