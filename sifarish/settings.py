@@ -4,34 +4,56 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS_PATH = ROOT / "data" / "questions.csv"
+# Every list ever used, so that old runs can still be checked.
+QUESTION_LISTS = {"v1": ROOT / "data" / "questions_v1.csv", "v2": QUESTIONS_PATH}
 RUNS_DIR = ROOT / "data" / "runs"
 ENV_PATH = ROOT / ".env"
 
-REPEATS = 3
 TEMPERATURE = 1.0          # the same for every model, so repeats are comparable
 MAX_OUTPUT_TOKENS = 4096   # reasoning models spend part of this on thinking
 MAX_RETRIES = 3
-TIMEOUT_SECONDS = 120
+TIMEOUT_SECONDS = 180
 FAILURES_BEFORE_STOP = 3   # failed answers in a row before a provider is skipped
+
+# Questions asked with web search in a full run. None means all of them.
+SEARCH_QUESTION_IDS = None
+
+# Hand-copied answers from the apps.
+APPS = ["chatgpt", "gemini"]
+APP_QUESTION_COUNT = 10
+APP_MIN_PER_CATEGORY = 2
+APP_SEED = 2026
+
+GROQ = {
+    "style": "openai",
+    "model": "openai/gpt-oss-120b",
+    "url": "https://api.groq.com/openai/v1/chat/completions",
+    "key_env": "GROQ_API_KEY",
+    "max_tokens_field": "max_completion_tokens",
+}
 
 PROVIDERS = [
     {
         "name": "gemini",
-        "model": "gemini-3.8-flash",
+        "model": "gemini-3.5-flash-lite",
         "style": "gemini",
         "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         "key_env": "GEMINI_API_KEY",
+        "repeats": 3,
         "wait_seconds": 12,
+        "daily_cap": 90,  # requests in any 24 hours; the key is shared with another project
     },
-    {
-        "name": "groq",
-        "model": "openai/gpt-oss-120b",
-        "style": "openai",
-        "url": "https://api.groq.com/openai/v1/chat/completions",
-        "key_env": "GROQ_API_KEY",
-        "max_tokens_field": "max_completion_tokens",
-        "wait_seconds": 20,  # the free plan allows few tokens per minute
-    },
+    # The two gptoss sources differ in one thing only: web search.
+    {**GROQ, "name": "gptoss", "repeats": 3, "wait_seconds": 20,
+     "extra": {"reasoning_effort": "low"}},
+    {**GROQ, "name": "gptoss_search", "repeats": 1, "wait_seconds": 60, "web_search": True,
+     "extra": {"reasoning_effort": "low", "tools": [{"type": "browser_search"}],
+               "tool_choice": "required"}},
+]
+
+# Not asked any more (its knowledge stops in October 2023). Kept so that the
+# trial answers and the code that collected them stay explainable.
+RETIRED_PROVIDERS = [
     {
         "name": "cloudflare",
         "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
@@ -40,6 +62,7 @@ PROVIDERS = [
         "key_env": "CLOUDFLARE_API_TOKEN",
         "account_env": "CLOUDFLARE_ACCOUNT_ID",
         "max_tokens_field": "max_tokens",
+        "repeats": 3,
         "wait_seconds": 3,
     },
 ]
