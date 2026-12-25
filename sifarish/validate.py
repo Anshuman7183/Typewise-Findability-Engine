@@ -4,7 +4,7 @@ import json
 import sys
 from collections import Counter
 
-from . import settings, storage
+from . import check, extract, settings, sources, storage
 
 QUESTION_COUNT = 20
 LANGUAGES = ["en", "hinglish"]
@@ -87,6 +87,50 @@ def check_app_answers(run_dir, texts):
     return errors, len(seen)
 
 
+def check_checks(run_dir):
+    """Problems in the Stage 2 files of one run (data/checks/<run>/)."""
+    folder = extract.checks_dir(run_dir.name, run_dir.parent)
+    if not folder.is_dir():
+        return []
+    errors, lines = [], {}
+    for name in ("claims", "extraction_review", "checks", "source_checks"):
+        lines[name], bad = storage.load_answers(folder / f"{name}.jsonl")
+        errors += [f"{name}.jsonl line {n} is not valid JSON" for n in bad]
+    answer_ids = {a["answer_id"] for a in extract.load_run_answers(run_dir)}
+    ids = Counter(r["claim_id"] for r in lines["claims"] if "claim_id" in r)
+    errors += [f"claim listed twice: {i}" for i, n in ids.items() if n > 1]
+    for name in ("claims", "extraction_review"):
+        errors += [f"{name}: no such answer {r.get('answer_id')}" for r in lines[name]
+                   if r.get("answer_id") not in answer_ids]
+    errors += [f"extraction review without a verdict: {r.get('answer_id')}"
+               for r in lines["extraction_review"]
+               if r.get("verdict") not in ("right", "corrected") or "correct" not in r]
+    for r in lines["checks"]:
+        where = f"check of {r.get('claim_id')}"
+        try:
+            expected = check.compare(r["price_low"], r["price_high"], r["storage"],
+                                     r["status"], r["prices_seen"])
+            if r["status"] not in check.STATUSES.values():
+                errors.append(f"{where}: unknown status")
+            if (r["result"], r["difference_percent"]) != expected:
+                errors.append(f"{where}: the result does not follow from the prices")
+            if r["status"] == check.NO_SUCH and (len(set(r["links"])) < 2 or not r["note"]):
+                errors.append(f"{where}: needs two different links and a note")
+            if r["status"] in (check.SOLD, check.NOT_ON_SALE, check.NEVER_SOLD) and not (
+                    r["links"] and r["seller"]):
+                errors.append(f"{where}: needs a link and a shop or brand name")
+            if not r["checked_at"]:
+                errors.append(f"{where}: no date")
+        except (KeyError, TypeError):
+            errors.append(f"{where}: a field is missing or wrong")
+    for r in lines["source_checks"]:
+        # Only these fields: this file must never hold the text of a page.
+        if (set(r) != set(sources.FIELDS) or r["result"] not in sources.RESULTS
+                or r["method"] not in ("auto", "hand")):
+            errors.append(f"source check of {r.get('claim_id')}: unexpected field or value")
+    return errors
+
+
 def check_run(run_dir):
     """Returns (errors, {source: counts of done, failed and missing answers})."""
     errors, counts = [], {}
@@ -151,6 +195,7 @@ def main(questions_path=settings.QUESTIONS_PATH, runs_dir=settings.RUNS_DIR):
         print("No runs saved yet.")
     for run_dir in run_dirs:
         run_errors, counts = check_run(run_dir)
+        run_errors += check_checks(run_dir)
         trial = " (trial, not used in results)" if (run_dir / storage.TRIAL_MARKER).exists() else ""
         print(f"\nRun {run_dir.name}{trial}: {len(run_errors)} errors")
         for name, count in counts.items():

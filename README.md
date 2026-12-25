@@ -35,6 +35,9 @@ python -m sifarish.collect --run 2026-W52-main --dry-run   # show the plan, call
 python -m sifarish.collect --run 2026-W52-main             # ask everything that is missing
 python -m sifarish.add_app_answer --run 2026-W52-main      # save answers copied from the apps
 python -m sifarish.validate                                # check the saved answers
+python -m sifarish.extract --run 2026-W52-main             # read the products and prices
+python -m sifarish.check --run 2026-W52-main               # check picked claims by hand
+python -m sifarish.sources --run 2026-W52-main             # did the search text say it?
 python -m pytest                                           # tests; no internet or keys needed
 ```
 
