@@ -1,0 +1,62 @@
+{
+  "run_id": "2026-W52-main",
+  "format": 3,
+  "question_list_version": "v2",
+  "providers": {
+    "gemini": {
+      "model": "gemini-3.5-flash-lite",
+      "repeats": 3,
+      "question_ids": null,
+      "settings": {
+        "temperature": 1.0,
+        "max_output_tokens": 4096,
+        "system_prompt": "Today's date is {date}.",
+        "web_search": false
+      }
+    },
+    "gptoss": {
+      "model": "openai/gpt-oss-120b",
+      "repeats": 3,
+      "question_ids": null,
+      "settings": {
+        "temperature": 1.0,
+        "max_output_tokens": 4096,
+        "system_prompt": "Today's date is {date}.",
+        "web_search": false,
+        "reasoning_effort": "low"
+      }
+    },
+    "gptoss_search": {
+      "model": "openai/gpt-oss-120b",
+      "repeats": 1,
+      "question_ids": [
+        "S001",
+        "S006",
+        "S011",
+        "S016",
+        "S002",
+        "S007",
+        "S012",
+        "S017",
+        "S003",
+        "S008",
+        "S013",
+        "S018",
+        "S004"
+      ],
+      "settings": {
+        "temperature": 1.0,
+        "max_output_tokens": 4096,
+        "system_prompt": "Today's date is {date}.",
+        "web_search": true,
+        "reasoning_effort": "low",
+        "tools": [
+          {
+            "type": "browser_search"
+          }
+        ],
+        "tool_choice": "required"
+      }
+    }
+  }
+}
