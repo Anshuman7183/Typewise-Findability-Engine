@@ -75,3 +75,43 @@ Free limits change and some are shown only inside each account, so the collector
 - [Gemini rate limits](https://ai.google.dev/gemini-api/docs/rate-limits)
 - [Groq rate limits](https://console.groq.com/docs/rate-limits)
 - [Cloudflare Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+## Checking the claims (Stage 2)
+
+These rules were written and tested on trial answers only, before any main-run claim was looked at. **One person does all the checks.**
+
+### Reading the claims
+- A claim is one recommended product with the price the AI gave. Code reads tables, lists and sentences.
+- A budget ("under ₹20,000"), a discount, or a camera or battery figure is not a price.
+- An answer the code cannot read with confidence is marked `needs_hand`. A person types its claims, and its question is not checked until then.
+- Accuracy: a person reads 60 answers, picked with a fixed seed across sources and languages, and records the right products and prices. We report the share the code got right, and how many products it listed that are not there.
+
+### Picking what to check
+- Only questions whose API answers are all saved are used, so checking can go on during the run.
+- Each claim gets a fixed random number. Per question and source (the apps too, where copied), the 2 lowest are checked. Nobody chooses, and claims that look correct are picked like any other.
+- An earlier check is reused for the same product, storage size and question if it is no more than 3 days old. A "could not check" is never reused.
+
+### Checking by hand
+- The tool shows the product and search links. **It hides the AI's price and which AI said it until the answer is saved.** Nothing is scraped or opened automatically.
+- Status: sold in India now / real but not on sale now / never sold in India / no such product found / could not check.
+- "No such product found" needs two different links or searches and a note. A price-tracker page listing a product does not show it was ever sold.
+- The brand's page is preferred; a named shop is used if the brand shows no price. The link, shop, price, storage size, date and time are saved.
+- A correction adds a new line. The old line stays.
+
+### The price result
+- **matches**: the AI's price is within 5% of a price seen that day. **differs**: it is not, and the percentage is given (AI price minus price seen, divided by price seen). **no current price**: not on sale, not found, not checkable, or no price shown.
+- If the AI gave no storage size, a price within 5% of any current version of the model matches. This is the kinder rule, fixed in advance. If it gave one, only that version counts.
+- For a price range, the nearest end of the range is compared, and a price inside the range matches.
+
+### Did the search text say it?
+- For search answers only, code looks in the locally saved search text for the product and the price.
+- **supported**: the price is within 3 lines before or 10 lines after the product's name, or is in the passage the answer's 【…】 mark points to on that product's page. **product only**: the product is there without that price nearby. **not in the source**: the product was not found. **could not check**: no saved text.
+- Every "not in the source" is confirmed by hand before it counts, because a wrong accusation is worse than a missed one. "Product only" is decided by code and can miss a price written in an unusual way.
+- We publish the result, the link and the title, never the page text. Others therefore cannot repeat this step from the repository.
+- This is separate from the price result: a claim can be **supported by its source and still be wrong for a shopper**, for example when the page lists an old phone.
+
+### Limits
+- After saving, the tool shows the AI's price, so a later correction is not blind. Both lines are kept.
+- Reading `needs_hand` answers, and the 60 accuracy answers, shows AI prices. The 60 are best read after the price checks.
+- The reading rules were written on trial answers about phones. Other products in the main run may be read less well, which the 60-answer measure will show.
+

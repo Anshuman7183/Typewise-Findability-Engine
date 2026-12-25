@@ -11,16 +11,15 @@ The Typewise study stays unchanged as case study 1.
 - A collector that keeps every raw answer, a copy tool for app answers, and a checker.
 - Trial runs are marked and never used in results.
 
-## Stage 2: Check the claims
+## Stage 2: Check the claims (current)
 
-- Pull out each product and price with code.
-- Measure how accurate that code is on 60 answers checked by a person.
-- Check at least 60 randomly chosen claims, spread evenly across the sources, against the brand's own page, or a named shop if the brand shows no price.
-- Check within a few days of collection. Save the link, the date and the price seen.
-- Results for each claim: **matches**, **differs** (and by how much), **product not found**, or **could not check**.
-- **What counts as a match, fixed before any checking:** the AI's price is within 5% of a price shown on the checked page that day.
+Rules in full: `docs/METHOD.md`. They were written on trial answers, before any main-run claim was checked.
 
-- **A fourth check, for search answers:** is the product, and is the price, in the text the search returned? Results: **supported** (both are there), **product only**, **not in the source**, or **could not check**. This was decided before looking at any results.
+- Code pulls out each product and price; what it cannot read is marked for a person.
+- Its accuracy is measured on 60 answers read by a person.
+- Code picks 2 claims per source per question. One person checks each against the brand's page, Amazon.in or Flipkart, without seeing the AI's price or source.
+- Price result: **matches** (within 5%), **differs** (and by how much) or **no current price**. Product status is recorded separately.
+- Source check for search answers: **supported**, **product only**, **not in the source** (confirmed by hand) or **could not check**.
 
 ## Stage 3: Compare
 
