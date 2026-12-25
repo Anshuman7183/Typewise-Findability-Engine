@@ -395,6 +395,7 @@ def test_a_limit_lets_other_sources_finish_the_question_then_stops(tmp_path):
 
 def test_no_new_question_when_the_day_allowance_is_too_small(monkeypatch, tmp_path):
     monkeypatch.setattr(settings, "GROQ_TOKENS_PER_DAY", 30_000)
+    monkeypatch.setattr(settings, "AVERAGE_TOKENS", {"gptoss": 450, "gptoss_search": 11_000})
     send = FakeSend(lambda url, n: (200, {}, json.dumps({
         "choices": [{"message": {"content": "x"}}], "usage": {"total_tokens": 5000}}))
         if "groq" in url else good_reply(url))
