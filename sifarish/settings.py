@@ -89,3 +89,16 @@ CLAIMS_PER_LANGUAGE = 1  # per question and source: one English, one Hinglish
 MATCH_PERCENT = 5       # AI price within this share of a price seen is a match
 REUSE_DAYS = 3
 REVIEW_SAMPLE = 60      # answers a person reads to measure the extraction
+
+# The website
+SITE_DIR = ROOT / "site"
+REPO_URL = "https://github.com/Anshuman7183/Typewise-Findability-Engine"
+GAME_ROUNDS = 5
+MIN_FOR_PERCENT = 20    # no percentage for a smaller group
+SOURCES = {             # name on the page, and the model behind it
+    "gemini": ("Gemini, no search", "gemini-3.5-flash-lite"),
+    "gptoss": ("GPT-OSS, no search", "gpt-oss-120b"),
+    "gptoss_search": ("GPT-OSS with search", "gpt-oss-120b"),
+    "app_chatgpt": ("ChatGPT app", "copied by hand"),
+    "app_gemini": ("Gemini app", "copied by hand"),
+}

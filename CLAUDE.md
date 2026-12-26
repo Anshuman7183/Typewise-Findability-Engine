@@ -6,6 +6,7 @@ Question: when an Indian shopper asks AI what to buy, is the product real and th
 
 - `sifarish/` Python package; model names and settings are in `settings.py`
 - `data/checks/<run>/` claims and hand checks (never edit a saved check line; `claims.jsonl` is made by code); `data/questions.csv` current list (v2); `data/questions_v1.csv` trial list; `data/runs/` one folder per run; a `TRIAL` file excludes a run from results
+- `site/` the website: plain HTML, CSS and JavaScript, one file per screen. All numbers come from `site/data.json` (made by code). `site/sample.json` is invented data, made by `tests/make_sample_site.py`; never mix the two. Not published yet.
 - `tests/` Sifarish tests
 - `case-studies/typewise/` frozen July 2026 study with its own tests and dashboard
 - `app.py` launcher for the live Typewise dashboard; keep it
@@ -38,5 +39,7 @@ python -m sifarish.extract --run <id>
 python -m sifarish.review_extraction --run <id> [--needs-hand]
 python -m sifarish.check --run <id> [--redo <claim id>]
 python -m sifarish.sources --run <id>
+python -m sifarish.build_site --run <id>
+python -m sifarish.show_site
 cd case-studies\typewise; python -m pytest; python -m src.validate_data; cd ..\..
 ```

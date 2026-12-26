@@ -31,6 +31,8 @@ Rules in full: `docs/METHOD.md`. They were written on trial answers, before any 
 
 ## Stage 4: Launch
 
+The website is built early, with invented sample data, in `site/`. It is not published yet.
+
 - A bold, interactive website that opens with the main finding.
 - A visitor picks a question and sees what the AI said next to the price we found.
 - An "Ask it live" box sends the visitor's question to two models and shows where they disagree, with strict limits.

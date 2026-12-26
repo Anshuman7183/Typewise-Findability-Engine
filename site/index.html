@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sifarish: is the AI's shopping advice right?</title>
+<meta name="description" content="Sifarish asks AI what to buy, the way Indian shoppers ask, then checks the product and the price against a real shop page.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="sample-band" id="sample-band" hidden><strong>SAMPLE DATA</strong> Invented products and prices.</p>
+
+<header class="top">
+  <a class="wordmark" href="#opening"><span lang="hi">सिफ़ारिश</span> <span>Sifarish</span></a>
+  <nav aria-label="Sections">
+    <a href="#game">Play</a>
+    <a href="#wall">Results</a>
+    <a href="#trace">Follow a price</a>
+    <a href="#answers">Answers</a>
+    <a href="#method">Method</a>
+  </nav>
+</header>
+
+<main id="main">
+  <p id="problem" class="problem" hidden></p>
+
+  <section id="opening" class="opening" aria-labelledby="opening-title">
+    <div class="opening-words">
+      <h1 id="opening-title"></h1>
+      <p class="opening-about" id="opening-about"></p>
+      <p class="lead">Sifarish asks AI what to buy, the way Indian shoppers ask, then checks the product and the price against a real shop page.</p>
+      <a class="button" href="#game">Can you spot the wrong one?</a>
+      <p class="small"><span data-fill="totals.questions_checked"></span> of <span data-fill="totals.questions"></span> questions checked. This example was picked by a fixed random number, not by a person.</p>
+    </div>
+    <div class="opening-tag" id="opening-tag"></div>
+  </section>
+
+  <section id="game" class="game" aria-labelledby="game-title">
+    <div class="game-head">
+      <h2 id="game-title">Would you trust this price?</h2>
+      <p id="game-count" class="game-count"></p>
+    </div>
+    <div id="game-area"></div>
+    <p class="small game-note">Rounds always mix recommendations that held up with ones that did not. Your score says nothing about how often the AI is right; the results below do.</p>
+  </section>
+
+  <section id="wall" class="wall" aria-labelledby="wall-title">
+    <h2 id="wall-title">Every checked price, on one wall</h2>
+    <p class="lead">Each tag is one product an AI recommended. We call it <strong>usable</strong> when it is sold in India now and the AI's price is within <span data-fill="rules.match_percent"></span>% of the shop's.</p>
+    <div class="switch" role="group" aria-label="Group the tags" id="wall-buttons"></div>
+    <p id="wall-summary" class="wall-summary" aria-live="polite"></p>
+    <div id="wall-groups" class="wall-groups"></div>
+  </section>
+
+  <section id="trace" class="trace" aria-labelledby="trace-title">
+    <h2 id="trace-title">Follow one price from page to shop</h2>
+    <p class="lead">With web search on, the AI reads a page before it answers. It can repeat that page correctly and still be wrong for a shopper, because the page itself may be old.</p>
+    <div id="trace-area"></div>
+  </section>
+
+  <section id="answers" class="answers" aria-labelledby="answers-title">
+    <h2 id="answers-title">Read what the AI wrote</h2>
+    <p class="lead">The full answers to the same question, asked in English and in Hinglish.</p>
+    <div id="answers-area"></div>
+  </section>
+
+  <section id="method" class="method" aria-labelledby="method-title">
+    <h2 id="method-title">How we checked</h2>
+    <div class="method-grid">
+      <div class="bill" id="method-bill"></div>
+      <div class="method-words">
+        <h3>The steps</h3>
+        <ol>
+          <li>We ask each AI the same shopping questions in English and in Hinglish, and save every answer unchanged.</li>
+          <li>Code reads each product and price. An answer it cannot read clearly goes to a person.</li>
+          <li>Code picks one English and one Hinglish recommendation per AI and question, using fixed random numbers. Nobody chooses.</li>
+          <li>A person looks up the product on the brand's site or a named shop. The AI's price and name stay hidden until the check is saved.</li>
+          <li>For answers with web search, code also looks for the product and price in the text the search returned.</li>
+        </ol>
+        <h3>The limits</h3>
+        <ul>
+          <li>One person checked the prices. <span data-fill="totals.blind"></span> of <span data-fill="totals.claims"></span> checks were blind: the person had not seen the AI's price.</li>
+          <li>Shop prices change daily. Each result is true for the date on its bill.</li>
+          <li>If the AI gave no storage size, a price close to any current version counts as a match.</li>
+          <li>These are samples of a few answers per question. They do not describe every answer an AI gives.</li>
+          <li>We test the AI's answer, not the product or the company that makes it.</li>
+        </ul>
+        <h3>Earlier studies</h3>
+        <p>SparkToro and Gumshoe found that AI tools rarely give the same list of brands twice (<a href="https://searchengineland.com/ai-recommendation-lists-rarely-repeat-study-468076">Search Engine Land's report</a>). FTA Global found that recommended brands change with the buyer's city and language (<a href="https://www.medianews4u.com/nearly-3-of-top-5-ai-recommended-brands-change-across-markets-fta-global/">MediaNews4u's report</a>). We check whether the product and its price hold up.</p>
+        <p class="method-links"><a data-link="code">The code</a> <a data-link="data">Every raw answer</a> <a data-link="method">The full method</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="details" aria-labelledby="details-title"></dialog>
+</body>
+</html>

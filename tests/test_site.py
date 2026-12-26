@@ -1,0 +1,104 @@
+"""The website's data file. No network."""
+
+import json
+import re
+
+import pytest
+
+from sifarish import build_site, check, extract, settings, storage
+from tests.make_sample_site import make
+from tests.test_checking import SOLD_AT, make_run, typing
+
+
+def finish_checks(run_dir):
+    ask, _ = typing(*SOLD_AT * 4)
+    check.check_claims(run_dir, ask=ask, out=lambda line: None)
+
+
+def test_part_finished_run(tmp_path):
+    run_dir = make_run(tmp_path)
+    before = build_site.build(run_dir, tmp_path / "site")
+    assert before["totals"]["questions_checked"] == 0 and before["totals"]["questions"] == 20
+    assert before["opening"] is None and before["claims"] == []
+
+    ask, _ = typing(*SOLD_AT, "q")
+    check.check_claims(run_dir, ask=ask, out=lambda line: None)
+    half = build_site.build(run_dir, tmp_path / "site")
+    # Answers stay out until the question is finished, so the checker cannot see a price.
+    if half["totals"]["questions_checked"] == 0:
+        assert "18,999" not in json.dumps([q["answers"] for q in half["questions"]])
+
+    finish_checks(run_dir)
+    build_site.build(run_dir, tmp_path / "site")
+    data = json.loads((tmp_path / "site" / "data.json").read_text(encoding="utf-8"))
+    assert data["totals"]["questions_checked"] == 1 and data["totals"]["claims"] == 4
+    assert data["sample"] is False and data["opening"] in {c["id"] for c in data["claims"]}
+    assert len(next(q for q in data["questions"] if q["id"] == "S001")["answers"]) == 4
+
+
+def test_answers_wait_until_every_check_of_the_question_is_done(tmp_path):
+    run_dir = make_run(tmp_path)
+    picked = check.picks(run_dir)["picked"]
+    path = extract.checks_dir(run_dir.name, run_dir.parent) / "checks.jsonl"
+    seen = {"status": check.SOLD, "links": ["https://shop.test"], "seller": "Shop", "note": "",
+            "prices_seen": [{"storage": None, "price": 18999}], "checked_at": "2026-01-01T00:00:00+00:00",
+            "blind": True}
+    for row in picked[:-1]:
+        storage.append_answer(path, check.make_record(row, seen))
+    data = build_site.build(run_dir, tmp_path / "site")
+    assert len(data["claims"]) == 3 and all(q["answers"] == [] for q in data["questions"])
+
+
+def test_totals_and_price_used(tmp_path):
+    run_dir = make_run(tmp_path)
+    finish_checks(run_dir)
+    data = build_site.build(run_dir, tmp_path / "site")
+    measured = check.measure(check.load_checks(
+        extract.checks_dir(run_dir.name, run_dir.parent) / "checks.jsonl").values())
+    assert data["totals"]["usable"] == sum(m["usable"] for m in measured.values())
+    assert data["totals"]["checked"] == sum(m["checked"] for m in measured.values())
+    record = {"status": check.SOLD, "storage": None, "price_low": 100, "price_high": 100,
+              "prices_seen": [{"storage": "128GB", "price": 90}, {"storage": "256GB", "price": 102}]}
+    assert build_site.price_used(record)["price"] == 102
+    assert build_site.price_used({**record, "status": check.NEVER_SOLD}) is None
+
+
+@pytest.mark.parametrize("change", [
+    {"sample": True}, {"extra": "Sample Phone A"}, {"extra": "https://example.com/x"}])
+def test_real_build_stops_on_sample_data(change):
+    clean = {"sample": False, "claims": []}
+    build_site.stop_if_sample(clean, settings.SITE_DIR / "sample.json")
+    with pytest.raises(SystemExit, match="sample data"):
+        build_site.stop_if_sample({**clean, **change}, settings.SITE_DIR / "sample.json")
+
+
+def test_sample_answer_in_a_run_writes_nothing(tmp_path):
+    run_dir = make_run(tmp_path)
+    storage.append_answer(run_dir / "app_answers.jsonl", {
+        "question_id": "S001", "app": "gemini", "language": "en", "searched": "no",
+        "answer_text": "**Sample Phone A** – ₹9,999", "time_utc": "2026-01-01"})
+    finish_checks(run_dir)
+    with pytest.raises(SystemExit, match="sample data"):
+        build_site.build(run_dir, tmp_path / "site")
+    assert not (tmp_path / "site" / "data.json").exists()
+
+
+def test_trial_run_is_refused(tmp_path):
+    run_dir = make_run(tmp_path)
+    (run_dir / storage.TRIAL_MARKER).write_text("")
+    with pytest.raises(SystemExit, match="trial"):
+        build_site.build(run_dir, tmp_path / "site")
+
+
+def test_sample_file_is_marked_and_invented():
+    saved = json.loads((settings.SITE_DIR / "sample.json").read_text(encoding="utf-8"))
+    fresh = make()
+    assert saved["sample"] is True and saved["claims"] == fresh["claims"]
+    for c in saved["claims"]:
+        assert c["product"].startswith("Sample ") and "example.com" in "".join(c["links"])
+
+
+def test_no_number_is_typed_into_the_page():
+    html = (settings.SITE_DIR / "index.html").read_text(encoding="utf-8")
+    words = re.sub(r"<[^>]+>", " ", html.split("<body>")[1])
+    assert not re.search(r"(?<![A-Za-z])\d", words)  # "MediaNews4u" is a name
