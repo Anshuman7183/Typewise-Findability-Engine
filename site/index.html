@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sifarish: is the AI's shopping advice right?</title>
 <meta name="description" content="Sifarish asks AI what to buy, the way Indian shoppers ask, then checks the product and the price against a real shop page.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sifarish: is the AI's shopping advice right?">
+<meta property="og:description" content="We ask AI what to buy, the way Indian shoppers ask, then check the product and the price against a real shop page.">
+<!-- These two need the full address of the published site. -->
+<meta property="og:url" content="https://anshuman7183.github.io/sifarish/">
+<meta property="og:image" content="https://anshuman7183.github.io/sifarish/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A shop price tag with the words: Is the AI's shopping advice right?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
@@ -30,13 +40,13 @@
 
   <section id="opening" class="opening" aria-labelledby="opening-title">
     <div class="opening-words">
-      <h1 id="opening-title"></h1>
-      <p class="opening-about" id="opening-about"></p>
-      <p class="lead">Sifarish asks AI what to buy, the way Indian shoppers ask, then checks the product and the price against a real shop page.</p>
-      <a class="button" href="#game">Can you spot the wrong one?</a>
-      <p class="small"><span data-fill="totals.questions_checked"></span> of <span data-fill="totals.questions"></span> questions checked. This example was picked by a fixed random number, not by a person.</p>
+      <h1 id="opening-title">Is the AI's shopping advice right?</h1>
+      <p class="opening-usable" data-needs="checks" hidden><strong>Usable</strong> means sold in India now, at a price within <span data-fill="rules.match_percent"></span>% of what the AI said.</p>
+      <p class="opening-about">Sifarish asks AI what to buy, the way Indian shoppers ask, then checks the product and the price against a real shop page.</p>
+      <a class="button" href="#game" data-game>Can you spot the wrong one?</a>
+      <p class="small" id="opening-count"></p>
     </div>
-    <div class="opening-tag" id="opening-tag"></div>
+    <div class="opening-tag" id="opening-tag" hidden></div>
   </section>
 
   <section id="game" class="game" aria-labelledby="game-title">
@@ -45,7 +55,7 @@
       <p id="game-count" class="game-count"></p>
     </div>
     <div id="game-area"></div>
-    <p class="small game-note">Rounds always mix recommendations that held up with ones that did not. Your score says nothing about how often the AI is right; the results below do.</p>
+    <p class="small game-note" data-game>Rounds always mix recommendations that held up with ones that did not. Your score says nothing about how often the AI is right; the results below do.</p>
   </section>
 
   <section id="wall" class="wall" aria-labelledby="wall-title">
@@ -78,7 +88,7 @@
           <li>We ask each AI the same shopping questions in English and in Hinglish, and save every answer unchanged.</li>
           <li>Code reads each product and price. An answer it cannot read clearly goes to a person.</li>
           <li>Code picks one English and one Hinglish recommendation per AI and question, using fixed random numbers. Nobody chooses.</li>
-          <li>A person looks up the product on the brand's site or a named shop. The AI's price and name stay hidden until the check is saved.</li>
+          <li>A person looks up the product on the brand's site or a named shop. The AI's price and name stay hidden until the check is saved. This does not apply to the ChatGPT and Gemini app answers: the same person copied those by hand, so they had already seen the prices.</li>
           <li>For answers with web search, code also looks for the product and price in the text the search returned.</li>
         </ol>
         <h3>The limits</h3>
@@ -96,6 +106,12 @@
     </div>
   </section>
 </main>
+
+<footer class="foot">
+  <p>Built by <a href="https://anshuman7183.github.io">Anshuman Nayak</a></p>
+  <p data-needs="data" hidden><a data-link="code">Code on GitHub</a></p>
+  <p data-needs="data" hidden>Last updated <span id="updated"></span></p>
+</footer>
 
 <dialog id="details" aria-labelledby="details-title"></dialog>
 </body>

@@ -67,9 +67,9 @@ def test_totals_and_price_used(tmp_path):
     {"sample": True}, {"extra": "Sample Phone A"}, {"extra": "https://example.com/x"}])
 def test_real_build_stops_on_sample_data(change):
     clean = {"sample": False, "claims": []}
-    build_site.stop_if_sample(clean, settings.SITE_DIR / "sample.json")
+    build_site.stop_if_sample(clean, settings.SAMPLE_PATH)
     with pytest.raises(SystemExit, match="sample data"):
-        build_site.stop_if_sample({**clean, **change}, settings.SITE_DIR / "sample.json")
+        build_site.stop_if_sample({**clean, **change}, settings.SAMPLE_PATH)
 
 
 def test_sample_answer_in_a_run_writes_nothing(tmp_path):
@@ -91,7 +91,7 @@ def test_trial_run_is_refused(tmp_path):
 
 
 def test_sample_file_is_marked_and_invented():
-    saved = json.loads((settings.SITE_DIR / "sample.json").read_text(encoding="utf-8"))
+    saved = json.loads((settings.SAMPLE_PATH).read_text(encoding="utf-8"))
     fresh = make()
     assert saved["sample"] is True and saved["claims"] == fresh["claims"]
     for c in saved["claims"]:
@@ -102,3 +102,46 @@ def test_no_number_is_typed_into_the_page():
     html = (settings.SITE_DIR / "index.html").read_text(encoding="utf-8")
     words = re.sub(r"<[^>]+>", " ", html.split("<body>")[1])
     assert not re.search(r"(?<![A-Za-z])\d", words)  # "MediaNews4u" is a name
+
+
+def test_ready_to_publish(tmp_path):
+    run_dir, site = make_run(tmp_path), tmp_path / "site"
+    ready = lambda: build_site.stop_unless_ready(run_dir.parent, site)
+    with pytest.raises(SystemExit, match="missing"):
+        ready()
+    build_site.build(run_dir, site)
+    assert ready()["run_id"] == run_dir.name
+    finish_checks(run_dir)
+    with pytest.raises(SystemExit, match="Build it again"):  # checks were added later
+        ready()
+    data = build_site.build(run_dir, site)
+    assert ready()
+    data["totals"]["usable"] += 1
+    (site / "data.json").write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(SystemExit, match="Build it again"):
+        ready()
+    (site / "data.json").write_text(settings.SAMPLE_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    with pytest.raises(SystemExit, match="sample data"):
+        ready()
+    (site / "data.json").write_text("{", encoding="utf-8")
+    with pytest.raises(SystemExit, match="cannot be read"):
+        ready()
+
+
+def test_the_site_folder_has_no_sample_and_no_absolute_paths():
+    for path in settings.SITE_DIR.rglob("*"):
+        assert "sample" not in path.name.lower()
+        if path.suffix in (".html", ".js", ".css"):
+            text = path.read_text(encoding="utf-8")
+            assert "?sample" not in text and "sample.json" not in text
+            # The site lives in a folder of its address, so a path must not start with "/".
+            assert not re.search(r"""(?:href|src)=["']/|url\(["']?/|(?:from|fetch\()\s*["']/""", text), path
+
+
+def test_publishing_starts_only_by_hand_and_checks_first():
+    text = (settings.ROOT / ".github/workflows/publish-site.yml").read_text(encoding="utf-8")
+    triggers = text.split("\non:")[1].split("\npermissions:")[0]
+    assert triggers.split() == ["workflow_dispatch:"]
+    order = [text.index(x) for x in
+             ("sifarish.validate", "build_site --check", "upload-pages-artifact", "deploy-pages")]
+    assert order == sorted(order) and "continue-on-error" not in text

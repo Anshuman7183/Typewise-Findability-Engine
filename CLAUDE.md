@@ -6,7 +6,7 @@ Question: when an Indian shopper asks AI what to buy, is the product real and th
 
 - `sifarish/` Python package; model names and settings are in `settings.py`
 - `data/checks/<run>/` claims and hand checks (never edit a saved check line; `claims.jsonl` is made by code); `data/questions.csv` current list (v2); `data/questions_v1.csv` trial list; `data/runs/` one folder per run; a `TRIAL` file excludes a run from results
-- `site/` the website: plain HTML, CSS and JavaScript, one file per screen. All numbers come from `site/data.json` (made by code). `site/sample.json` is invented data, made by `tests/make_sample_site.py`; never mix the two. Not published yet.
+- `site/` the website: plain HTML, CSS and JavaScript, one file per screen. All numbers come from `site/data.json` (made by code). `tests/sample_site.json` is invented data, made by `tests/make_sample_site.py`; never mix the two or put sample data in `site/`. Not published yet: `docs/LAUNCH.md` has the steps, and `.github/workflows/publish-site.yml` runs only by hand.
 - `tests/` Sifarish tests
 - `case-studies/typewise/` frozen July 2026 study with its own tests and dashboard
 - `app.py` launcher for the live Typewise dashboard; keep it
@@ -25,7 +25,7 @@ Question: when an Indian shopper asks AI what to buy, is the product real and th
 10. Keep the code simple enough to explain in an interview. Plain Python; add a package only when really needed.
 11. The owner is on Windows: give PowerShell commands.
 
-Never edit or delete a saved line in `data/runs/`. Gemini: at most 90 requests a day (key shared with another project); never use Gemini grounding. Apps are never automated. `search_evidence.jsonl` is never committed. Use few tokens.
+Never edit or delete a saved line in `data/runs/`. Gemini: at most 90 requests a day (key shared with another project); never use Gemini grounding. Apps are never automated. `search_evidence.jsonl` is never committed. Daily order: collect, check the API claims, copy the app answers, check again. Use few tokens.
 
 ## Commands
 
@@ -40,6 +40,7 @@ python -m sifarish.review_extraction --run <id> [--needs-hand]
 python -m sifarish.check --run <id> [--redo <claim id>]
 python -m sifarish.sources --run <id>
 python -m sifarish.build_site --run <id>
-python -m sifarish.show_site
+python -m sifarish.build_site --check    # may site/data.json be published?
+python -m sifarish.show_site [--sample]
 cd case-studies\typewise; python -m pytest; python -m src.validate_data; cd ..\..
 ```

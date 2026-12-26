@@ -80,6 +80,16 @@ Free limits change and some are shown only inside each account, so the collector
 
 These rules were written and tested on trial answers only, before any main-run claim was looked at. **One person does all the checks.** They were changed once, on 26 December 2026, after a review. No main-run answer or claim existed at that time.
 
+One more change was made later on 26 December: checks of app answers are no longer recorded as blind. Collection had started by then, but no main-run claim had been checked. It changes only the blind record, not the picking, the results or the main measure.
+
+### The daily order
+1. Collect the API answers.
+2. Read the claims, and check the API claims by hand.
+3. Copy the app answers.
+4. Run the check again for the app claims.
+
+This order matters. The person who copies the app answers sees their prices, so the API claims are checked first.
+
 ### Reading the claims
 - A claim is one recommended product with the price the AI gave. Code reads tables, lists and sentences.
 - A budget ("under ₹20,000"), a discount, a monthly instalment, or a camera or battery figure is not a price.
@@ -99,6 +109,7 @@ These rules were written and tested on trial answers only, before any main-run c
 - Status: sold in India now / real but not on sale now / never sold in India / no such product found / too vague to identify / could not check.
 - "Too vague to identify" is for a name that covers clearly different products, not only different storage sizes. It needs a note and gives no price result, because the 5% rule could match almost anything.
 - Each check records whether it was **blind**. It is not blind if the person had already read that answer's prices, or is correcting a saved check.
+- **App answers are copied by hand, so their prices have been seen.** A check of an app claim is blind only if it was made before that app answer was saved, which happens when an earlier check is reused.
 - "No such product found" needs two different links or searches and a note. A price-tracker page listing a product does not show it was ever sold.
 - The brand's page is preferred; a named shop is used if the brand shows no price. The link, shop, price, storage size, date and time are saved.
 - A correction adds a new line. The old line stays.
@@ -115,9 +126,10 @@ These rules were written and tested on trial answers only, before any main-run c
 ### What the website shows
 - Every number comes from one file that code makes from the checks. The build stops if it finds sample data or a trial run.
 - Answers appear only for questions whose checks are finished, so the page cannot show the checker a price too early.
+- Each group shows at most 12 tags at first (8 on a phone), spread evenly over its results so the mix stays the same. The counts always cover every tag.
 - Counts are shown as "12 of 26". A percentage appears only for groups of 20 claims or more.
 - Search on is compared with search off only on questions checked for both.
-- The opening example is the claim with the lowest fixed random number among those with a shop price. The game always mixes claims that held up with ones that did not, and says so.
+- The page opens with the usable count and the number checked. The example next to it is the claim with the lowest fixed random number among those with a shop price. The game always mixes claims that held up with ones that did not, and says so.
 
 ### Did the search text say it?
 - For search answers only, code looks in the locally saved search text for the product and the price.
@@ -127,6 +139,7 @@ These rules were written and tested on trial answers only, before any main-run c
 - This is separate from the price result: a claim can be **supported by its source and still be wrong for a shopper**, for example when the page lists an old phone.
 
 ### Limits
+- Copying an app answer also shows prices for products that an API answer may name. Checks of API claims made after that still count as blind, which is why they come first in the daily order.
 - After saving, the tool shows the AI's price, so a later correction is not blind. Both lines are kept.
 - Reading `needs_hand` answers, and the 60 accuracy answers, shows AI prices. The 60 are best read after the price checks.
 - The reading rules were written on trial answers about phones. Other products in the main run may be read less well, which the 60-answer measure will show.

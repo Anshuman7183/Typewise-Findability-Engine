@@ -3,6 +3,9 @@
 Writes site/data.json from the answers, claims and hand checks. Every number on the page
 comes from this file. It works while a run is only part finished. It stops if it finds
 sample data or a trial run.
+
+python -m sifarish.build_site --check
+Changes nothing. Says whether the saved site/data.json may be published.
 """
 
 import argparse
@@ -92,7 +95,8 @@ def stop_if_sample(data, sample_path):
                  "Nothing was written.")
 
 
-def build(run_dir, site_dir=settings.SITE_DIR):
+def make_data(run_dir):
+    """Everything the page shows, worked out again from the saved answers and checks."""
     if (run_dir / storage.TRIAL_MARKER).exists():
         sys.exit("Stopped: this is a trial run. Trial answers are not used in results.")
     found = check.picks(run_dir)
@@ -117,17 +121,45 @@ def build(run_dir, site_dir=settings.SITE_DIR):
         item["text"][q["language"]] = q["question_text"]
 
     data = assemble(run_dir.name, list(questions.values()), claims, found["gaps"], answers, checked_ids)
-    stop_if_sample(data, settings.SITE_DIR / "sample.json")
+    stop_if_sample(data, settings.SAMPLE_PATH)
+    return data
+
+
+def build(run_dir, site_dir=settings.SITE_DIR):
+    data = make_data(run_dir)
     site_dir.mkdir(parents=True, exist_ok=True)
     (site_dir / "data.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return data
 
 
+def stop_unless_ready(runs_dir=settings.RUNS_DIR, site_dir=settings.SITE_DIR):
+    """The last check before publishing. The file must be what the saved checks give today."""
+    path = site_dir / "data.json"
+    if not path.exists():
+        sys.exit("Stopped: site/data.json is missing. Build it first.")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        run_dir = extract.run_folder(data["run_id"], runs_dir) if not data["sample"] else None
+    except (ValueError, KeyError, TypeError):
+        sys.exit("Stopped: site/data.json cannot be read.")
+    stop_if_sample(data, settings.SAMPLE_PATH)
+    fresh = make_data(run_dir)
+    if {**data, "built_at": ""} != {**fresh, "built_at": ""}:
+        sys.exit("Stopped: site/data.json does not match the saved answers and checks. Build it again.")
+    return data
+
+
 def main(argv=None, runs_dir=settings.RUNS_DIR, site_dir=settings.SITE_DIR):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", required=True)
+    what = parser.add_mutually_exclusive_group(required=True)
+    what.add_argument("--run")
+    what.add_argument("--check", action="store_true", help="may the saved file be published?")
     args = parser.parse_args(argv)
+    if args.check:
+        stop_unless_ready(runs_dir, site_dir)
+        print("site/data.json is real, complete and up to date.")
+        return 0
     totals = build(extract.run_folder(args.run, runs_dir), site_dir)["totals"]
     print(f"site/data.json written: {totals['questions_checked']} of {totals['questions']} "
           f"questions checked, {totals['claims']} claims.")

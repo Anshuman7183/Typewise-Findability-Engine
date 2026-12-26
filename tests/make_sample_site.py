@@ -1,4 +1,4 @@
-"""Makes site/sample.json, invented data for trying the page: python -m tests.make_sample_site
+"""Makes tests/sample_site.json, invented data for trying the page: python -m tests.make_sample_site
 
 Every product and shop is called "Sample ..." and every link goes to example.com.
 """
@@ -96,8 +96,6 @@ def one_answer(pick, claim, kind, base, repeat):
 
 if __name__ == "__main__":
     data = make()
-    path = settings.SITE_DIR / "sample.json"
-    path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
+    settings.SAMPLE_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
                     encoding="utf-8", newline="\n")
     print(data["totals"])

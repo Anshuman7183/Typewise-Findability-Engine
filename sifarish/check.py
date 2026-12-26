@@ -325,7 +325,8 @@ def check_claims(run_dir, redo=None, ask=input, out=print):
             else:
                 one(last)
             return one(row)
-        # Not blind if this answer's prices were read first, or were shown after a check.
+        # Not blind if this answer's prices were read first (always so for an app answer),
+        # or were shown after a check.
         observation["blind"] = row["answer_id"] not in read_at and row["claim_id"] not in saved
         record = make_record(row, observation)
         storage.append_answer(path, record)
@@ -347,7 +348,7 @@ def check_claims(run_dir, redo=None, ask=input, out=print):
             earlier = reusable(row, saved, datetime.now(timezone.utc))
             if earlier:
                 read = read_at.get(row["answer_id"])
-                blind = earlier["blind"] and not (read and read < earlier["checked_at"])
+                blind = earlier["blind"] and not (read and read <= earlier["checked_at"])
                 record = make_record(row, {**earlier, "blind": blind}, earlier["claim_id"])
                 storage.append_answer(path, record)
                 saved[row["claim_id"]] = record

@@ -31,7 +31,7 @@ Rules in full: `docs/METHOD.md`. They were written on trial answers, before any 
 
 ## Stage 4: Launch
 
-The website is built early, with invented sample data, in `site/`. It is not published yet.
+The website is built early, with invented sample data, in `site/`. It is not published yet. The launch steps are in `docs/LAUNCH.md`.
 
 - A bold, interactive website that opens with the main finding.
 - A visitor picks a question and sees what the AI said next to the price we found.
