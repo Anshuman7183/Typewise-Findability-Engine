@@ -21,9 +21,10 @@ STATUSES = {
     "3": "never sold in India",
     "4": "no such product found",
     "5": "could not check",
+    "6": "too vague to identify",
 }
-SOLD, NOT_ON_SALE, NEVER_SOLD, NO_SUCH, COULD_NOT = STATUSES.values()
-OBSERVATION = ("status", "links", "seller", "prices_seen", "note", "checked_at")
+SOLD, NOT_ON_SALE, NEVER_SOLD, NO_SUCH, COULD_NOT, TOO_VAGUE = STATUSES.values()
+OBSERVATION = ("status", "links", "seller", "prices_seen", "note", "checked_at", "blind")
 BRAND_SITES = {
     "samsung": "samsung.com/in", "galaxy": "samsung.com/in", "pixel": "store.google.com",
     "google": "store.google.com", "redmi": "mi.com/in", "xiaomi": "mi.com/in",
@@ -72,16 +73,66 @@ def complete_questions(run_dir):
 
 
 def pick(rows, question_ids):
-    """Each claim has a fixed random number. Per question and source, the lowest ones are
-    picked, so nobody chooses and the pick does not change from one day to the next."""
+    """Each claim has a fixed random number. Per question, source and language, the lowest
+    one is picked, so nobody chooses and the pick does not change from day to day."""
     groups = {}
     for row in rows:
         if row["question_id"] in question_ids:
-            groups.setdefault((row["question_id"], row["source"]), []).append(row)
+            key = (row["question_id"], row["source"], row["language"])
+            groups.setdefault(key, []).append(row)
     picked = [row for group in groups.values()
               for row in sorted(group, key=lambda r: rank(r["claim_id"]))
-              [:settings.CLAIMS_PER_SOURCE]]
+              [:settings.CLAIMS_PER_LANGUAGE]]
     return sorted(picked, key=lambda r: rank(r["claim_id"]))  # sources come out mixed
+
+
+def picks(run_dir):
+    """What can be checked now. A gap is a language in which a source gave no claim;
+    it is recorded, and not filled from the other language."""
+    answers, rows, needs_hand = extract.current_claims(run_dir)
+    complete = complete_questions(run_dir)
+    waiting = sorted({a["question_id"] for a in answers if a["answer_id"] in needs_hand}
+                     & set(complete))
+    ready = [q for q in complete if q not in waiting]
+    languages = {}
+    for a in answers:
+        languages.setdefault((a["question_id"], a["source"]), set()).add(a["language"])
+    # An app counts only when both its answers are saved, so its pick cannot change later.
+    whole = {key for key, saved in languages.items() if saved == {"en", "hinglish"}}
+    picked = pick([r for r in rows if (r["question_id"], r["source"]) in whole], ready)
+    have = {(r["question_id"], r["source"], r["language"]) for r in picked}
+    gaps = [{"question_id": q, "source": source, "language": language}
+            for q, source in sorted(whole) if q in ready
+            for language in ("en", "hinglish") if (q, source, language) not in have]
+    return {"rows": rows, "picked": picked, "gaps": gaps, "complete": complete,
+            "waiting": waiting}
+
+
+def save_picks(run_dir, found):
+    """Made by code each time, like claims.jsonl."""
+    path = extract.checks_dir(run_dir.name, run_dir.parent) / "picks.json"
+    path.write_text(json.dumps({"picked": [r["claim_id"] for r in found["picked"]],
+                                "no_claim": found["gaps"]}, indent=1) + "\n",
+                    encoding="utf-8", newline="\n")
+
+
+def is_usable(record):
+    """Our main measure: sold in India now, and the AI's price is within 5%."""
+    return record["status"] == SOLD and record["result"] == "matches"
+
+
+def measure(records):
+    """{source: usable claims, claims checked, and those left out as "could not check"}"""
+    totals = {}
+    for record in records:
+        total = totals.setdefault(record["claim_id"].split("/")[1],
+                                  {"usable": 0, "checked": 0, "left_out": 0})
+        if record["status"] == COULD_NOT:
+            total["left_out"] += 1
+        else:
+            total["checked"] += 1
+            total["usable"] += is_usable(record)
+    return totals
 
 
 def compare(low, high, size, status, prices_seen):
@@ -133,6 +184,7 @@ def bring_up_to_date(path, saved, rows):
         if not row:
             continue
         observation = saved.get(old["reused_from"], old) if old["reused_from"] else old
+        observation = {**observation, "blind": old["blind"] and observation["blind"]}
         new = make_record(row, observation, old["reused_from"])
         if new != {key: old.get(key) for key in new}:
             storage.append_answer(path, new)
@@ -169,7 +221,7 @@ def parse_prices(text):
         size = claims.storage_of(part)
         rest = claims.STORAGE.sub("", part)
         numbers = re.findall(claims.NUMBER, rest)
-        if len(numbers) != 1 or claims.number(numbers[0]) < 100:
+        if len(numbers) != 1:
             return None
         prices.append({"storage": size, "price": claims.number(numbers[0])})
     return prices
@@ -194,7 +246,7 @@ def ask_observation(row, ask, out):
         if choice == "r":
             return "r"
         if choice not in STATUSES:
-            out("Type a number from 1 to 5.")
+            out("Type a number from 1 to 6.")
             continue
         status = STATUSES[choice]
         links, seller, prices, note = [], "", [], ""
@@ -206,6 +258,10 @@ def ask_observation(row, ask, out):
                 second = ask_link(ask, out, "Second, different link: ")
                 links += [second] if second != links[0] else []
             note = ask_text(ask, out, "Short note on what you searched and saw: ")
+        elif status == TOO_VAGUE:
+            out("Use this when the name covers clearly different products, not only "
+                "different storage sizes.")
+            note = ask_text(ask, out, "Short note on what the name could mean: ")
         elif status == COULD_NOT:
             note = asked(ask, "Why not? (Enter to skip): ")
         else:
@@ -238,21 +294,23 @@ def show_product(row, out):
 
 def check_claims(run_dir, redo=None, ask=input, out=print):
     extract.write_claims(run_dir)
-    _, rows, needs_hand = extract.current_claims(run_dir)
+    found = picks(run_dir)
+    save_picks(run_dir, found)
+    rows, picked, waiting = found["rows"], found["picked"], found["waiting"]
+    read_at = extract.first_read(run_dir)
     path = extract.checks_dir(run_dir.name, run_dir.parent) / "checks.jsonl"
     saved = load_checks(path)
     bring_up_to_date(path, saved, rows)
 
-    complete = complete_questions(run_dir)
-    waiting = sorted({a.split("/")[2] for a in needs_hand} & set(complete))
-    ready = [q for q in complete if q not in waiting]
-    picked = pick(rows, ready)
     if waiting:
         out(f"Held back until needs_hand answers are read: {', '.join(waiting)}\n"
             f"  python -m sifarish.review_extraction --run {run_dir.name} --needs-hand")
     if (run_dir / storage.TRIAL_MARKER).exists():
         out("This is a trial run: not used in results.")
-    out(f"{len(complete)} questions complete, {len(picked)} claims picked, "
+    if found["gaps"]:
+        out(f"{len(found['gaps'])} times a source gave no claim in one language "
+            "(recorded in picks.json, not replaced).")
+    out(f"{len(found['complete'])} questions complete, {len(picked)} claims picked, "
         f"{sum(r['claim_id'] not in saved for r in picked)} still to check.")
 
     last = None
@@ -267,6 +325,8 @@ def check_claims(run_dir, redo=None, ask=input, out=print):
             else:
                 one(last)
             return one(row)
+        # Not blind if this answer's prices were read first, or were shown after a check.
+        observation["blind"] = row["answer_id"] not in read_at and row["claim_id"] not in saved
         record = make_record(row, observation)
         storage.append_answer(path, record)
         saved[row["claim_id"]] = record
@@ -286,7 +346,9 @@ def check_claims(run_dir, redo=None, ask=input, out=print):
                 continue
             earlier = reusable(row, saved, datetime.now(timezone.utc))
             if earlier:
-                record = make_record(row, earlier, earlier["claim_id"])
+                read = read_at.get(row["answer_id"])
+                blind = earlier["blind"] and not (read and read < earlier["checked_at"])
+                record = make_record(row, {**earlier, "blind": blind}, earlier["claim_id"])
                 storage.append_answer(path, record)
                 saved[row["claim_id"]] = record
                 out("\nOne claim filled from your earlier check of the same product.")
@@ -295,6 +357,10 @@ def check_claims(run_dir, redo=None, ask=input, out=print):
         out("\nNothing left to check for the complete questions.")
     except (Stop, EOFError):
         out("\nStopped. Run the same command to continue.")
+    finally:
+        done = [saved[r["claim_id"]] for r in picked if r["claim_id"] in saved]
+        out(f"Checked without having seen the AI's price: "
+            f"{sum(r['blind'] for r in done)} of {len(done)}.")
 
 
 def main(argv=None, runs_dir=settings.RUNS_DIR):

@@ -17,8 +17,9 @@ Rules in full: `docs/METHOD.md`. They were written on trial answers, before any 
 
 - Code pulls out each product and price; what it cannot read is marked for a person.
 - Its accuracy is measured on 60 answers read by a person.
-- Code picks 2 claims per source per question. One person checks each against the brand's page, Amazon.in or Flipkart, without seeing the AI's price or source.
+- Code picks one English and one Hinglish claim per source per question. One person checks each against the brand's page, Amazon.in or Flipkart, without seeing the AI's price or source.
 - Price result: **matches** (within 5%), **differs** (and by how much) or **no current price**. Product status is recorded separately.
+- Main result: **usable** claims (sold in India now, price within 5%) out of claims checked, per source.
 - Source check for search answers: **supported**, **product only**, **not in the source** (confirmed by hand) or **could not check**.
 
 ## Stage 3: Compare

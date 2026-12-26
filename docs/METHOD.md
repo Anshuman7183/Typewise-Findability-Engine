@@ -78,22 +78,27 @@ Free limits change and some are shown only inside each account, so the collector
 
 ## Checking the claims (Stage 2)
 
-These rules were written and tested on trial answers only, before any main-run claim was looked at. **One person does all the checks.**
+These rules were written and tested on trial answers only, before any main-run claim was looked at. **One person does all the checks.** They were changed once, on 26 December 2026, after a review. No main-run answer or claim existed at that time.
 
 ### Reading the claims
 - A claim is one recommended product with the price the AI gave. Code reads tables, lists and sentences.
-- A budget ("under ₹20,000"), a discount, or a camera or battery figure is not a price.
+- A budget ("under ₹20,000"), a discount, a monthly instalment, or a camera or battery figure is not a price.
+- Two different prices for one product, a product named only with a limit, or an unclear storage size is marked for a person, never dropped without notice.
 - An answer the code cannot read with confidence is marked `needs_hand`. A person types its claims, and its question is not checked until then.
 - Accuracy: a person reads 60 answers, picked with a fixed seed across sources and languages, and records the right products and prices. We report the share the code got right, and how many products it listed that are not there.
 
 ### Picking what to check
 - Only questions whose API answers are all saved are used, so checking can go on during the run.
-- Each claim gets a fixed random number. Per question and source (the apps too, where copied), the 2 lowest are checked. Nobody chooses, and claims that look correct are picked like any other.
+- Each claim gets a fixed random number. Per question and source, the lowest one in English and the lowest one in Hinglish are checked. Nobody chooses, and claims that look correct are picked like any other.
+- If a source gave no claim in one language, that is recorded. The gap is not filled from the other language.
+- An app is included for a question only when both its answers are saved, so its pick cannot change later.
 - An earlier check is reused for the same product, storage size and question if it is no more than 3 days old. A "could not check" is never reused.
 
 ### Checking by hand
 - The tool shows the product and search links. **It hides the AI's price and which AI said it until the answer is saved.** Nothing is scraped or opened automatically.
-- Status: sold in India now / real but not on sale now / never sold in India / no such product found / could not check.
+- Status: sold in India now / real but not on sale now / never sold in India / no such product found / too vague to identify / could not check.
+- "Too vague to identify" is for a name that covers clearly different products, not only different storage sizes. It needs a note and gives no price result, because the 5% rule could match almost anything.
+- Each check records whether it was **blind**. It is not blind if the person had already read that answer's prices, or is correcting a saved check.
 - "No such product found" needs two different links or searches and a note. A price-tracker page listing a product does not show it was ever sold.
 - The brand's page is preferred; a named shop is used if the brand shows no price. The link, shop, price, storage size, date and time are saved.
 - A correction adds a new line. The old line stays.
@@ -102,6 +107,10 @@ These rules were written and tested on trial answers only, before any main-run c
 - **matches**: the AI's price is within 5% of a price seen that day. **differs**: it is not, and the percentage is given (AI price minus price seen, divided by price seen). **no current price**: not on sale, not found, not checkable, or no price shown.
 - If the AI gave no storage size, a price within 5% of any current version of the model matches. This is the kinder rule, fixed in advance. If it gave one, only that version counts.
 - For a price range, the nearest end of the range is compared, and a price inside the range matches.
+
+### The main measure
+- A claim is **usable** when the product is sold in India now and the AI's price is within 5%.
+- The main result is usable claims out of claims checked, for each source. "Could not check" is left out, and the number left out is always shown. Every other status counts as checked and not usable.
 
 ### Did the search text say it?
 - For search answers only, code looks in the locally saved search text for the product and the price.

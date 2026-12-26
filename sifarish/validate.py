@@ -119,6 +119,10 @@ def check_checks(run_dir):
             if r["status"] in (check.SOLD, check.NOT_ON_SALE, check.NEVER_SOLD) and not (
                     r["links"] and r["seller"]):
                 errors.append(f"{where}: needs a link and a shop or brand name")
+            if r["status"] == check.TOO_VAGUE and not r["note"]:
+                errors.append(f"{where}: needs a note")
+            if not isinstance(r["blind"], bool):
+                errors.append(f"{where}: blind must be true or false")
             if not r["checked_at"]:
                 errors.append(f"{where}: no date")
         except (KeyError, TypeError):

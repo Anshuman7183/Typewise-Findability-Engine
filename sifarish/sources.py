@@ -96,7 +96,7 @@ def evidence_by_answer(run_dir, answers):
              for e in storage.load_answers(run_dir / storage.EVIDENCE_FILE)[0]}
     return {a["answer_id"]: pages(saved.get(
         (a["source"], a["question_id"], a["language"], a["repeat"], a["time_utc"]), []))
-        for a in answers if a["searched"] and not a["source"].startswith("app_")}
+        for a in answers if a["searched"] == "yes" and not a["source"].startswith("app_")}
 
 
 def make_line(claim_id, result, page, method):
@@ -134,7 +134,7 @@ def check_sources(run_dir, ask=input, out=print):
 
     # Confirming shows the AI's price, so it waits until that question's prices are checked.
     checked = check.load_checks(folder / "checks.jsonl")
-    picked = check.pick(extract.current_claims(run_dir)[1], check.complete_questions(run_dir))
+    picked = check.picks(run_dir)["picked"]
     open_questions = {r["question_id"] for r in picked if r["claim_id"] not in checked}
     ready = {r["question_id"] for r in picked} - open_questions
     queue = [r for r in rows if saved[r["claim_id"]]["result"] == ABSENT

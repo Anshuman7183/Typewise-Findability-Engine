@@ -85,7 +85,7 @@ RETIRED_PROVIDERS = [
 
 # Stage 2: checking. Fixed before any main-run claim was looked at.
 CHECK_SEED = 2026
-CLAIMS_PER_SOURCE = 2   # per question
+CLAIMS_PER_LANGUAGE = 1  # per question and source: one English, one Hinglish
 MATCH_PERCENT = 5       # AI price within this share of a price seen is a match
 REUSE_DAYS = 3
 REVIEW_SAMPLE = 60      # answers a person reads to measure the extraction
