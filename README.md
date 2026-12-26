@@ -4,7 +4,7 @@ Sifarish asks AI what to buy, the way an Indian shopper would, and saves every r
 
 "Sifarish" is Hindi for recommendation. People also use it for getting picked through influence instead of merit.
 
-**Status: collecting data.** There are no findings yet.
+**Status: collecting and checking.** There are no findings yet.
 
 ## How it works
 
@@ -38,6 +38,8 @@ python -m sifarish.validate                                # check the saved ans
 python -m sifarish.extract --run 2026-W52-main             # read the products and prices
 python -m sifarish.check --run 2026-W52-main               # check picked claims by hand
 python -m sifarish.sources --run 2026-W52-main             # did the search text say it?
+python -m sifarish.build_site --run 2026-W52-main          # make site/data.json from the checks
+python -m sifarish.show_site                               # open the website on this computer
 python -m pytest                                           # tests; no internet or keys needed
 ```
 

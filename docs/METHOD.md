@@ -112,6 +112,13 @@ These rules were written and tested on trial answers only, before any main-run c
 - A claim is **usable** when the product is sold in India now and the AI's price is within 5%.
 - The main result is usable claims out of claims checked, for each source. "Could not check" is left out, and the number left out is always shown. Every other status counts as checked and not usable.
 
+### What the website shows
+- Every number comes from one file that code makes from the checks. The build stops if it finds sample data or a trial run.
+- Answers appear only for questions whose checks are finished, so the page cannot show the checker a price too early.
+- Counts are shown as "12 of 26". A percentage appears only for groups of 20 claims or more.
+- Search on is compared with search off only on questions checked for both.
+- The opening example is the claim with the lowest fixed random number among those with a shop price. The game always mixes claims that held up with ones that did not, and says so.
+
 ### Did the search text say it?
 - For search answers only, code looks in the locally saved search text for the product and the price.
 - **supported**: the price is within 3 lines before or 10 lines after the product's name, or is in the passage the answer's 【…】 mark points to on that product's page. **product only**: the product is there without that price nearby. **not in the source**: the product was not found. **could not check**: no saved text.

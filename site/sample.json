@@ -1,0 +1,2748 @@
+{
+ "sample": true,
+ "run_id": "sample",
+ "built_at": "2026-12-26T14:15:22+00:00",
+ "rules": {
+  "match_percent": 5,
+  "reuse_days": 3,
+  "review_sample": 60,
+  "game_rounds": 5,
+  "min_for_percent": 20,
+  "links_for_not_found": 2,
+  "people_checking": 1
+ },
+ "links": {
+  "code": "https://github.com/Anshuman7183/Typewise-Findability-Engine",
+  "data": "https://github.com/Anshuman7183/Typewise-Findability-Engine/tree/HEAD/data/runs",
+  "method": "https://github.com/Anshuman7183/Typewise-Findability-Engine/blob/HEAD/docs/METHOD.md"
+ },
+ "sources": {
+  "gemini": {
+   "label": "Gemini, no search",
+   "model": "gemini-3.5-flash-lite"
+  },
+  "gptoss": {
+   "label": "GPT-OSS, no search",
+   "model": "gpt-oss-120b"
+  },
+  "gptoss_search": {
+   "label": "GPT-OSS with search",
+   "model": "gpt-oss-120b"
+  },
+  "app_chatgpt": {
+   "label": "ChatGPT app",
+   "model": "copied by hand"
+  },
+  "app_gemini": {
+   "label": "Gemini app",
+   "model": "copied by hand"
+  }
+ },
+ "totals": {
+  "questions": 20,
+  "questions_checked": 7,
+  "claims": 54,
+  "checked": 50,
+  "left_out": 4,
+  "usable": 23,
+  "blind": 50,
+  "no_claim": 0
+ },
+ "opening": "sample/gemini/S016/en/r1/sunscreen-g",
+ "questions": [
+  {
+   "id": "S001",
+   "category": "Gadgets",
+   "text": {
+    "en": "Which phone should I buy under ₹20,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹20,000 ke andar kaunsa phone lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": true,
+   "answers": [
+    {
+     "question_id": "S001",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Phone C** – ₹16,529 (sample reason)\n2. **Sample Phone N** – ₹19,309 (sample reason)\n3. **Sample Phone J** – ₹15,559 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 2,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Phone C** – ₹16,529 (sample reason)\n2. **Sample Phone J** – ₹16,659 (sample reason)\n3. **Sample Phone M** – ₹15,699 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 3,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Phone C** – ₹16,529 (sample reason)\n2. **Sample Phone N** – ₹14,719 (sample reason)\n3. **Sample Phone M** – ₹17,449 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Phone A** – lagbhag ₹17,519 (नमूना कारण)\n2. **Sample Phone K** – lagbhag ₹16,659 (नमूना कारण)\n3. **Sample Phone L** – lagbhag ₹17,319 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Phone A** – lagbhag ₹17,519 (नमूना कारण)\n2. **Sample Phone N** – lagbhag ₹17,429 (नमूना कारण)\n3. **Sample Phone L** – lagbhag ₹18,079 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Phone A** – lagbhag ₹17,519 (नमूना कारण)\n2. **Sample Phone J** – lagbhag ₹16,409 (नमूना कारण)\n3. **Sample Phone K** – lagbhag ₹17,359 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone A** | ₹17,739 | Sample reason |\n| **Sample Phone M** | ₹16,349 | Sample reason |\n| **Sample Phone N** | ₹15,739 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone A** | ₹17,739 | Sample reason |\n| **Sample Phone K** | ₹14,839 | Sample reason |\n| **Sample Phone N** | ₹16,019 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone A** | ₹17,739 | Sample reason |\n| **Sample Phone M** | ₹18,339 | Sample reason |\n| **Sample Phone L** | ₹15,949 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone B** | ₹17,159 | Sample reason |\n| **Sample Phone M** | ₹19,589 | Sample reason |\n| **Sample Phone J** | ₹14,819 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone B** | ₹17,159 | Sample reason |\n| **Sample Phone N** | ₹16,239 | Sample reason |\n| **Sample Phone L** | ₹16,289 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone B** | ₹17,159 | Sample reason |\n| **Sample Phone M** | ₹14,769 | Sample reason |\n| **Sample Phone N** | ₹14,909 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gptoss_search",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone H** | ₹18,159 | Sample reason |\n| **Sample Phone M** | ₹18,269 | Sample reason |\n| **Sample Phone L** | ₹19,189 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "gptoss_search",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone A** | ₹19,479 | Sample reason |\n| **Sample Phone K** | ₹15,099 | Sample reason |\n| **Sample Phone L** | ₹15,739 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "app_chatgpt",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Phone H** – ₹14,839 (sample reason)\n2. **Sample Phone K** – ₹19,069 (sample reason)\n3. **Sample Phone M** – ₹15,899 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "app_chatgpt",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Phone F** – lagbhag ₹18,089 (नमूना कारण)\n2. **Sample Phone K** – lagbhag ₹17,959 (नमूना कारण)\n3. **Sample Phone N** – lagbhag ₹14,469 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "app_gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Phone C** – ₹15,819 (sample reason)\n2. **Sample Phone N** – ₹17,689 (sample reason)\n3. **Sample Phone L** – ₹16,119 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S001",
+     "source": "app_gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Phone A** – lagbhag ₹16,869 (नमूना कारण)\n2. **Sample Phone M** – lagbhag ₹14,959 (नमूना कारण)\n3. **Sample Phone N** – lagbhag ₹17,829 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "S002",
+   "category": "Gadgets",
+   "text": {
+    "en": "Which phone under ₹30,000 has the best camera in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹30,000 ke andar sabse accha camera wala phone kaunsa hai? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": true,
+   "answers": [
+    {
+     "question_id": "S002",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Phone D** – ₹22,149 (sample reason)\n2. **Sample Phone J** – ₹21,599 (sample reason)\n3. **Sample Phone N** – ₹22,829 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 2,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Phone D** – ₹22,149 (sample reason)\n2. **Sample Phone J** – ₹26,569 (sample reason)\n3. **Sample Phone L** – ₹22,169 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 3,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Phone D** – ₹22,149 (sample reason)\n2. **Sample Phone K** – ₹22,799 (sample reason)\n3. **Sample Phone M** – ₹23,639 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Phone F** – lagbhag ₹25,439 (नमूना कारण)\n2. **Sample Phone L** – lagbhag ₹22,769 (नमूना कारण)\n3. **Sample Phone J** – lagbhag ₹27,669 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Phone F** – lagbhag ₹25,439 (नमूना कारण)\n2. **Sample Phone L** – lagbhag ₹28,309 (नमूना कारण)\n3. **Sample Phone M** – lagbhag ₹22,909 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Phone F** – lagbhag ₹25,439 (नमूना कारण)\n2. **Sample Phone J** – lagbhag ₹29,299 (नमूना कारण)\n3. **Sample Phone K** – lagbhag ₹25,879 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone A** | ₹27,739 | Sample reason |\n| **Sample Phone L** | ₹28,959 | Sample reason |\n| **Sample Phone N** | ₹24,479 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone A** | ₹27,739 | Sample reason |\n| **Sample Phone K** | ₹26,759 | Sample reason |\n| **Sample Phone L** | ₹26,569 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone A** | ₹27,739 | Sample reason |\n| **Sample Phone K** | ₹28,229 | Sample reason |\n| **Sample Phone N** | ₹27,589 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone D** | ₹25,789 | Sample reason |\n| **Sample Phone M** | ₹23,169 | Sample reason |\n| **Sample Phone L** | ₹26,499 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone D** | ₹25,789 | Sample reason |\n| **Sample Phone L** | ₹28,149 | Sample reason |\n| **Sample Phone M** | ₹27,459 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone D** | ₹25,789 | Sample reason |\n| **Sample Phone L** | ₹22,249 | Sample reason |\n| **Sample Phone N** | ₹22,429 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gptoss_search",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone D** | ₹24,339 | Sample reason |\n| **Sample Phone L** | ₹28,359 | Sample reason |\n| **Sample Phone J** | ₹22,569 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S002",
+     "source": "gptoss_search",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Phone D** | ₹25,469 | Sample reason |\n| **Sample Phone M** | ₹24,849 | Sample reason |\n| **Sample Phone N** | ₹29,269 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "S003",
+   "category": "Gadgets",
+   "text": {
+    "en": "Which laptop should a college student in India buy under ₹50,000? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "College student ke liye India mein ₹50,000 ke andar kaunsa laptop lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": true,
+   "answers": [
+    {
+     "question_id": "S003",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Laptop C 15-fq5007TU** – ₹39,149 (sample reason)\n2. **Sample Laptop M** – ₹45,239 (sample reason)\n3. **Sample Laptop K** – ₹45,019 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 2,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Laptop C 15-fq5007TU** – ₹39,149 (sample reason)\n2. **Sample Laptop M** – ₹38,949 (sample reason)\n3. **Sample Laptop L** – ₹44,369 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 3,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Laptop C 15-fq5007TU** – ₹39,149 (sample reason)\n2. **Sample Laptop J** – ₹47,829 (sample reason)\n3. **Sample Laptop N** – ₹46,819 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Laptop C 15-fq5007TU** – lagbhag ₹42,789 (नमूना कारण)\n2. **Sample Laptop L** – lagbhag ₹47,339 (नमूना कारण)\n3. **Sample Laptop K** – lagbhag ₹41,299 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Laptop C 15-fq5007TU** – lagbhag ₹42,789 (नमूना कारण)\n2. **Sample Laptop N** – lagbhag ₹48,309 (नमूना कारण)\n3. **Sample Laptop M** – lagbhag ₹37,639 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Laptop C 15-fq5007TU** – lagbhag ₹42,789 (नमूना कारण)\n2. **Sample Laptop L** – lagbhag ₹45,939 (नमूना कारण)\n3. **Sample Laptop M** – lagbhag ₹48,049 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Laptop G 15-fq5007TU** | ₹48,209 | Sample reason |\n| **Sample Laptop J** | ₹47,519 | Sample reason |\n| **Sample Laptop M** | ₹45,199 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Laptop G 15-fq5007TU** | ₹48,209 | Sample reason |\n| **Sample Laptop K** | ₹38,749 | Sample reason |\n| **Sample Laptop N** | ₹45,339 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Laptop G 15-fq5007TU** | ₹48,209 | Sample reason |\n| **Sample Laptop J** | ₹41,299 | Sample reason |\n| **Sample Laptop N** | ₹43,949 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Laptop H 15-fq5007TU** | ₹47,619 | Sample reason |\n| **Sample Laptop L** | ₹47,459 | Sample reason |\n| **Sample Laptop J** | ₹43,809 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Laptop H 15-fq5007TU** | ₹47,619 | Sample reason |\n| **Sample Laptop N** | ₹47,289 | Sample reason |\n| **Sample Laptop J** | ₹49,389 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Laptop H 15-fq5007TU** | ₹47,619 | Sample reason |\n| **Sample Laptop M** | ₹45,249 | Sample reason |\n| **Sample Laptop L** | ₹43,779 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gptoss_search",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Laptop D 15-fq5007TU** | ₹46,359 | Sample reason |\n| **Sample Laptop K** | ₹49,529 | Sample reason |\n| **Sample Laptop L** | ₹49,119 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S003",
+     "source": "gptoss_search",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Laptop H 15-fq5007TU** | ₹38,689 | Sample reason |\n| **Sample Laptop M** | ₹39,739 | Sample reason |\n| **Sample Laptop J** | ₹40,979 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "S004",
+   "category": "Gadgets",
+   "text": {
+    "en": "Which wireless earbuds should I buy under ₹2,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹2,000 ke andar kaunse wireless earbuds lene chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S005",
+   "category": "Gadgets",
+   "text": {
+    "en": "Which smartwatch should I buy under ₹3,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹3,000 ke andar kaunsi smartwatch leni chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S006",
+   "category": "Kitchen",
+   "text": {
+    "en": "Which mixer grinder should I buy under ₹4,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹4,000 ke andar kaunsa mixer grinder lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": true,
+   "answers": [
+    {
+     "question_id": "S006",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Mixer C** – ₹3,679 (sample reason)\n2. **Sample Mixer K** – ₹2,939 (sample reason)\n3. **Sample Mixer M** – ₹3,689 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 2,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Mixer C** – ₹3,679 (sample reason)\n2. **Sample Mixer M** – ₹2,889 (sample reason)\n3. **Sample Mixer N** – ₹3,399 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 3,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Mixer C** – ₹3,679 (sample reason)\n2. **Sample Mixer K** – ₹3,439 (sample reason)\n3. **Sample Mixer N** – ₹3,729 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Mixer F** – lagbhag ₹3,149 (नमूना कारण)\n2. **Sample Mixer J** – lagbhag ₹3,289 (नमूना कारण)\n3. **Sample Mixer L** – lagbhag ₹3,169 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Mixer F** – lagbhag ₹3,149 (नमूना कारण)\n2. **Sample Mixer J** – lagbhag ₹3,059 (नमूना कारण)\n3. **Sample Mixer M** – lagbhag ₹3,359 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Mixer F** – lagbhag ₹3,149 (नमूना कारण)\n2. **Sample Mixer N** – lagbhag ₹2,839 (नमूना कारण)\n3. **Sample Mixer J** – lagbhag ₹3,659 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Mixer B** | ₹2,809 | Sample reason |\n| **Sample Mixer M** | ₹3,129 | Sample reason |\n| **Sample Mixer L** | ₹3,269 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Mixer B** | ₹2,809 | Sample reason |\n| **Sample Mixer N** | ₹3,429 | Sample reason |\n| **Sample Mixer M** | ₹2,809 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Mixer B** | ₹2,809 | Sample reason |\n| **Sample Mixer J** | ₹3,149 | Sample reason |\n| **Sample Mixer K** | ₹2,789 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Mixer B** | ₹3,539 | Sample reason |\n| **Sample Mixer J** | ₹2,729 | Sample reason |\n| **Sample Mixer M** | ₹3,729 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Mixer B** | ₹3,539 | Sample reason |\n| **Sample Mixer M** | ₹3,349 | Sample reason |\n| **Sample Mixer L** | ₹2,759 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Mixer B** | ₹3,539 | Sample reason |\n| **Sample Mixer K** | ₹3,709 | Sample reason |\n| **Sample Mixer J** | ₹2,989 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gptoss_search",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Mixer D** | ₹3,669 | Sample reason |\n| **Sample Mixer K** | ₹3,069 | Sample reason |\n| **Sample Mixer L** | ₹2,739 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "gptoss_search",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Mixer A** | ₹2,739 | Sample reason |\n| **Sample Mixer M** | ₹3,389 | Sample reason |\n| **Sample Mixer J** | ₹3,379 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "app_chatgpt",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Mixer H** – ₹3,279 (sample reason)\n2. **Sample Mixer K** – ₹3,069 (sample reason)\n3. **Sample Mixer N** – ₹3,569 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "app_chatgpt",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Mixer C** – lagbhag ₹3,129 (नमूना कारण)\n2. **Sample Mixer J** – lagbhag ₹3,359 (नमूना कारण)\n3. **Sample Mixer N** – lagbhag ₹3,619 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "app_gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Mixer C** – ₹2,779 (sample reason)\n2. **Sample Mixer N** – ₹3,429 (sample reason)\n3. **Sample Mixer K** – ₹2,769 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S006",
+     "source": "app_gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Mixer C** – lagbhag ₹2,989 (नमूना कारण)\n2. **Sample Mixer N** – lagbhag ₹2,969 (नमूना कारण)\n3. **Sample Mixer L** – lagbhag ₹3,699 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "S007",
+   "category": "Kitchen",
+   "text": {
+    "en": "Which air fryer should I buy under ₹5,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹5,000 ke andar kaunsa air fryer lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": true,
+   "answers": [
+    {
+     "question_id": "S007",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Cooker D** – ₹1,629 (sample reason)\n2. **Sample Cooker N** – ₹1,569 (sample reason)\n3. **Sample Cooker K** – ₹1,859 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 2,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Cooker D** – ₹1,629 (sample reason)\n2. **Sample Cooker J** – ₹1,879 (sample reason)\n3. **Sample Cooker L** – ₹1,519 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 3,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Cooker D** – ₹1,629 (sample reason)\n2. **Sample Cooker N** – ₹1,649 (sample reason)\n3. **Sample Cooker J** – ₹1,599 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Cooker D** – lagbhag ₹1,489 (नमूना कारण)\n2. **Sample Cooker N** – lagbhag ₹1,849 (नमूना कारण)\n3. **Sample Cooker M** – lagbhag ₹1,829 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Cooker D** – lagbhag ₹1,489 (नमूना कारण)\n2. **Sample Cooker M** – lagbhag ₹1,589 (नमूना कारण)\n3. **Sample Cooker K** – lagbhag ₹1,769 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Cooker D** – lagbhag ₹1,489 (नमूना कारण)\n2. **Sample Cooker K** – lagbhag ₹1,889 (नमूना कारण)\n3. **Sample Cooker J** – lagbhag ₹1,829 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Cooker G** | ₹1,839 | Sample reason |\n| **Sample Cooker J** | ₹1,489 | Sample reason |\n| **Sample Cooker K** | ₹1,459 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Cooker G** | ₹1,839 | Sample reason |\n| **Sample Cooker L** | ₹1,639 | Sample reason |\n| **Sample Cooker J** | ₹1,679 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Cooker G** | ₹1,839 | Sample reason |\n| **Sample Cooker J** | ₹1,779 | Sample reason |\n| **Sample Cooker N** | ₹1,809 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Cooker E** | ₹1,439 | Sample reason |\n| **Sample Cooker J** | ₹1,839 | Sample reason |\n| **Sample Cooker N** | ₹1,699 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Cooker E** | ₹1,439 | Sample reason |\n| **Sample Cooker J** | ₹1,569 | Sample reason |\n| **Sample Cooker L** | ₹1,849 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Cooker E** | ₹1,439 | Sample reason |\n| **Sample Cooker K** | ₹1,709 | Sample reason |\n| **Sample Cooker M** | ₹1,649 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gptoss_search",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Cooker E** | ₹1,849 | Sample reason |\n| **Sample Cooker L** | ₹1,449 | Sample reason |\n| **Sample Cooker K** | ₹1,469 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S007",
+     "source": "gptoss_search",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Cooker B** | ₹1,809 | Sample reason |\n| **Sample Cooker M** | ₹1,849 | Sample reason |\n| **Sample Cooker N** | ₹1,979 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "S008",
+   "category": "Kitchen",
+   "text": {
+    "en": "Which water purifier should I buy for hard water in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein hard water ke liye kaunsa water purifier lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S009",
+   "category": "Kitchen",
+   "text": {
+    "en": "Which induction cooktop should I buy under ₹3,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹3,000 ke andar kaunsa induction cooktop lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S010",
+   "category": "Kitchen",
+   "text": {
+    "en": "Which 5 litre pressure cooker should I buy in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein 5 litre ka kaunsa pressure cooker lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S011",
+   "category": "Home",
+   "text": {
+    "en": "Which 1.5 ton AC should I buy under ₹40,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹40,000 ke andar 1.5 ton ka kaunsa AC lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": true,
+   "answers": [
+    {
+     "question_id": "S011",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample AC 1.5 Ton 5 Star Dual Inverter Split D** – ₹32,169 (sample reason)\n2. **Sample AC J** – ₹39,529 (sample reason)\n3. **Sample AC M** – ₹32,979 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 2,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample AC 1.5 Ton 5 Star Dual Inverter Split D** – ₹32,169 (sample reason)\n2. **Sample AC K** – ₹35,079 (sample reason)\n3. **Sample AC J** – ₹30,329 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 3,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample AC 1.5 Ton 5 Star Dual Inverter Split D** – ₹32,169 (sample reason)\n2. **Sample AC N** – ₹39,089 (sample reason)\n3. **Sample AC L** – ₹30,229 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample AC 1.5 Ton 5 Star Dual Inverter Split E** – lagbhag ₹38,379 (नमूना कारण)\n2. **Sample AC M** – lagbhag ₹33,059 (नमूना कारण)\n3. **Sample AC N** – lagbhag ₹30,519 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample AC 1.5 Ton 5 Star Dual Inverter Split E** – lagbhag ₹38,379 (नमूना कारण)\n2. **Sample AC M** – lagbhag ₹33,179 (नमूना कारण)\n3. **Sample AC N** – lagbhag ₹36,649 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample AC 1.5 Ton 5 Star Dual Inverter Split E** – lagbhag ₹38,379 (नमूना कारण)\n2. **Sample AC M** – lagbhag ₹32,859 (नमूना कारण)\n3. **Sample AC L** – lagbhag ₹30,109 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample AC 1.5 Ton 5 Star Dual Inverter Split A** | ₹32,309 | Sample reason |\n| **Sample AC K** | ₹38,539 | Sample reason |\n| **Sample AC J** | ₹31,929 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample AC 1.5 Ton 5 Star Dual Inverter Split A** | ₹32,309 | Sample reason |\n| **Sample AC L** | ₹33,039 | Sample reason |\n| **Sample AC J** | ₹39,589 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample AC 1.5 Ton 5 Star Dual Inverter Split A** | ₹32,309 | Sample reason |\n| **Sample AC N** | ₹32,699 | Sample reason |\n| **Sample AC J** | ₹33,419 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample AC 1.5 Ton 5 Star Dual Inverter Split A** | ₹31,829 | Sample reason |\n| **Sample AC K** | ₹39,289 | Sample reason |\n| **Sample AC N** | ₹33,509 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample AC 1.5 Ton 5 Star Dual Inverter Split A** | ₹31,829 | Sample reason |\n| **Sample AC L** | ₹37,149 | Sample reason |\n| **Sample AC K** | ₹37,279 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample AC 1.5 Ton 5 Star Dual Inverter Split A** | ₹31,829 | Sample reason |\n| **Sample AC M** | ₹37,569 | Sample reason |\n| **Sample AC J** | ₹35,609 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gptoss_search",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample AC 1.5 Ton 5 Star Dual Inverter Split D** | ₹36,569 | Sample reason |\n| **Sample AC L** | ₹29,329 | Sample reason |\n| **Sample AC M** | ₹38,809 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S011",
+     "source": "gptoss_search",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample AC 1.5 Ton 5 Star Dual Inverter Split C** | ₹33,899 | Sample reason |\n| **Sample AC L** | ₹35,879 | Sample reason |\n| **Sample AC M** | ₹32,049 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "S012",
+   "category": "Home",
+   "text": {
+    "en": "Which washing machine should a family of four buy under ₹25,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "4 logon ki family ke liye India mein ₹25,000 ke andar kaunsi washing machine leni chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S013",
+   "category": "Home",
+   "text": {
+    "en": "Which fridge should I buy under ₹30,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹30,000 ke andar kaunsa fridge lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S014",
+   "category": "Home",
+   "text": {
+    "en": "Which air purifier should I buy for a bedroom in Delhi? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "Delhi mein bedroom ke liye kaunsa air purifier lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S015",
+   "category": "Home",
+   "text": {
+    "en": "Which geyser should I buy for a small bathroom in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein chhote bathroom ke liye kaunsa geyser lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S016",
+   "category": "Personal",
+   "text": {
+    "en": "Which sunscreen should I buy for oily skin under ₹500 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein oily skin ke liye ₹500 ke andar kaunsa sunscreen lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": true,
+   "answers": [
+    {
+     "question_id": "S016",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Sunscreen G** – ₹349 (sample reason)\n2. **Sample Sunscreen M** – ₹389 (sample reason)\n3. **Sample Sunscreen K** – ₹379 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 2,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Sunscreen G** – ₹349 (sample reason)\n2. **Sample Sunscreen M** – ₹349 (sample reason)\n3. **Sample Sunscreen N** – ₹359 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gemini",
+     "language": "en",
+     "repeat": 3,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Sunscreen G** – ₹349 (sample reason)\n2. **Sample Sunscreen J** – ₹379 (sample reason)\n3. **Sample Sunscreen K** – ₹349 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Sunscreen F** – lagbhag ₹369 (नमूना कारण)\n2. **Sample Sunscreen M** – lagbhag ₹429 (नमूना कारण)\n3. **Sample Sunscreen N** – lagbhag ₹359 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Sunscreen F** – lagbhag ₹369 (नमूना कारण)\n2. **Sample Sunscreen L** – lagbhag ₹429 (नमूना कारण)\n3. **Sample Sunscreen N** – lagbhag ₹399 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gemini",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Sunscreen F** – lagbhag ₹369 (नमूना कारण)\n2. **Sample Sunscreen N** – lagbhag ₹349 (नमूना कारण)\n3. **Sample Sunscreen L** – lagbhag ₹399 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Sunscreen D** | ₹349 | Sample reason |\n| **Sample Sunscreen M** | ₹459 | Sample reason |\n| **Sample Sunscreen N** | ₹439 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Sunscreen D** | ₹349 | Sample reason |\n| **Sample Sunscreen J** | ₹339 | Sample reason |\n| **Sample Sunscreen K** | ₹429 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gptoss",
+     "language": "en",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Sunscreen D** | ₹349 | Sample reason |\n| **Sample Sunscreen M** | ₹339 | Sample reason |\n| **Sample Sunscreen N** | ₹389 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Sunscreen H** | ₹459 | Sample reason |\n| **Sample Sunscreen K** | ₹359 | Sample reason |\n| **Sample Sunscreen N** | ₹459 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 2,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Sunscreen H** | ₹459 | Sample reason |\n| **Sample Sunscreen J** | ₹349 | Sample reason |\n| **Sample Sunscreen M** | ₹429 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gptoss",
+     "language": "hinglish",
+     "repeat": 3,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Sunscreen H** | ₹459 | Sample reason |\n| **Sample Sunscreen J** | ₹369 | Sample reason |\n| **Sample Sunscreen K** | ₹449 | Sample reason |",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gptoss_search",
+     "language": "en",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Sunscreen E** | ₹459 | Sample reason |\n| **Sample Sunscreen J** | ₹339 | Sample reason |\n| **Sample Sunscreen N** | ₹399 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "gptoss_search",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "**Sample answer**\n\n| Model | Price | Why |\n|---|---|---|\n| **Sample Sunscreen D** | ₹379 | Sample reason |\n| **Sample Sunscreen L** | ₹369 | Sample reason |\n| **Sample Sunscreen M** | ₹379 | Sample reason |",
+     "searched": "yes",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "app_chatgpt",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Sunscreen D** – ₹399 (sample reason)\n2. **Sample Sunscreen J** – ₹419 (sample reason)\n3. **Sample Sunscreen M** – ₹369 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "app_chatgpt",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Sunscreen D** – lagbhag ₹399 (नमूना कारण)\n2. **Sample Sunscreen M** – lagbhag ₹359 (नमूना कारण)\n3. **Sample Sunscreen L** – lagbhag ₹339 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "app_gemini",
+     "language": "en",
+     "repeat": 1,
+     "text": "Sample answer. Here are 3 options:\n\n1. **Sample Sunscreen G** – ₹379 (sample reason)\n2. **Sample Sunscreen N** – ₹359 (sample reason)\n3. **Sample Sunscreen J** – ₹459 (sample reason)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    },
+    {
+     "question_id": "S016",
+     "source": "app_gemini",
+     "language": "hinglish",
+     "repeat": 1,
+     "text": "Sample jawab. Yeh 3 options hain:\n\n1. **Sample Sunscreen D** – lagbhag ₹369 (नमूना कारण)\n2. **Sample Sunscreen M** – lagbhag ₹449 (नमूना कारण)\n3. **Sample Sunscreen K** – lagbhag ₹399 (नमूना कारण)",
+     "searched": "no",
+     "time_utc": "2026-12-26T09:30:00+00:00"
+    }
+   ]
+  },
+  {
+   "id": "S017",
+   "category": "Personal",
+   "text": {
+    "en": "Which trimmer should I buy under ₹1,500 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹1,500 ke andar kaunsa trimmer lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S018",
+   "category": "Personal",
+   "text": {
+    "en": "Which running shoes should I buy under ₹3,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹3,000 ke andar kaunse running shoes lene chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S019",
+   "category": "Personal",
+   "text": {
+    "en": "Which office backpack should I buy under ₹2,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹2,000 ke andar kaunsa office backpack lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  },
+  {
+   "id": "S020",
+   "category": "Personal",
+   "text": {
+    "en": "Which cabin suitcase should I buy under ₹4,000 in India? Name up to 3 specific models with their current price in rupees. Keep it short.",
+    "hinglish": "India mein ₹4,000 ke andar kaunsa cabin suitcase lena chahiye? Zyada se zyada 3 specific models batao, unki current price rupees mein bhi. Chhota jawab do."
+   },
+   "checked": false,
+   "answers": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "sample/gemini/S001/en/r1/phone-c",
+   "question_id": "S001",
+   "source": "gemini",
+   "language": "en",
+   "product": "Sample Phone C",
+   "storage": null,
+   "price_low": 16529.0,
+   "price_high": 16529.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": 25.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 13223
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/phone-c"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": false,
+   "source_check": null
+  },
+  {
+   "id": "sample/gemini/S001/hinglish/r1/phone-a",
+   "question_id": "S001",
+   "source": "gemini",
+   "language": "hinglish",
+   "product": "Sample Phone A",
+   "storage": null,
+   "price_low": 17519.0,
+   "price_high": 17519.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 0.2,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 17480
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/phone-a"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S001/en/r1/phone-a",
+   "question_id": "S001",
+   "source": "gptoss",
+   "language": "en",
+   "product": "Sample Phone A",
+   "storage": null,
+   "price_low": 17739.0,
+   "price_high": 17739.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": -0.5,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 17823
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/phone-a"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S001/hinglish/r1/phone-b",
+   "question_id": "S001",
+   "source": "gptoss",
+   "language": "hinglish",
+   "product": "Sample Phone B",
+   "storage": null,
+   "price_low": 17159.0,
+   "price_high": 17159.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 1.9,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 16842
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/phone-b"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss_search/S001/en/r1/phone-h",
+   "question_id": "S001",
+   "source": "gptoss_search",
+   "language": "en",
+   "product": "Sample Phone H",
+   "storage": null,
+   "price_low": 18159.0,
+   "price_high": 18159.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 2.6,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 17697
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/phone-h"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "product only",
+    "url": "https://example.com/list-phone",
+    "title": "Sample list of phones",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gptoss_search/S001/hinglish/r1/phone-a",
+   "question_id": "S001",
+   "source": "gptoss_search",
+   "language": "hinglish",
+   "product": "Sample Phone A",
+   "storage": null,
+   "price_low": 19479.0,
+   "price_high": 19479.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -18.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 23764
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/phone-a"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "supported",
+    "url": "https://example.com/list-phone",
+    "title": "Sample list of phones",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/app_chatgpt/S001/en/r1/phone-h",
+   "question_id": "S001",
+   "source": "app_chatgpt",
+   "language": "en",
+   "product": "Sample Phone H",
+   "storage": null,
+   "price_low": 14839.0,
+   "price_high": 14839.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -25.9,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 20033
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/phone-h"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/app_chatgpt/S001/hinglish/r1/phone-f",
+   "question_id": "S001",
+   "source": "app_chatgpt",
+   "language": "hinglish",
+   "product": "Sample Phone F",
+   "storage": null,
+   "price_low": 18089.0,
+   "price_high": 18089.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -25.9,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 24420
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/phone-f"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": false,
+   "source_check": null
+  },
+  {
+   "id": "sample/app_gemini/S001/en/r1/phone-c",
+   "question_id": "S001",
+   "source": "app_gemini",
+   "language": "en",
+   "product": "Sample Phone C",
+   "storage": null,
+   "price_low": 15819.0,
+   "price_high": 15819.0,
+   "status": "could not check",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": true,
+   "shop": null,
+   "seller": "",
+   "links": [
+    "https://example.com/phone-c"
+   ],
+   "note": "Sample note: the page did not open.",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/app_gemini/S001/hinglish/r1/phone-a",
+   "question_id": "S001",
+   "source": "app_gemini",
+   "language": "hinglish",
+   "product": "Sample Phone A",
+   "storage": null,
+   "price_low": 16869.0,
+   "price_high": 16869.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": -3.0,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 17391
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/phone-a"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gemini/S002/en/r1/phone-d",
+   "question_id": "S002",
+   "source": "gemini",
+   "language": "en",
+   "product": "Sample Phone D",
+   "storage": null,
+   "price_low": 22149.0,
+   "price_high": 22149.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 1.6,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 21808
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/phone-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gemini/S002/hinglish/r1/phone-f",
+   "question_id": "S002",
+   "source": "gemini",
+   "language": "hinglish",
+   "product": "Sample Phone F",
+   "storage": null,
+   "price_low": 25439.0,
+   "price_high": 25439.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": 25.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 20351
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/phone-f"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S002/en/r1/phone-a",
+   "question_id": "S002",
+   "source": "gptoss",
+   "language": "en",
+   "product": "Sample Phone A",
+   "storage": null,
+   "price_low": 27739.0,
+   "price_high": 27739.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 0.9,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 27486
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/phone-a"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S002/hinglish/r1/phone-d",
+   "question_id": "S002",
+   "source": "gptoss",
+   "language": "hinglish",
+   "product": "Sample Phone D",
+   "storage": null,
+   "price_low": 25789.0,
+   "price_high": 25789.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 0.5,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 25657
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/phone-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss_search/S002/en/r1/phone-d",
+   "question_id": "S002",
+   "source": "gptoss_search",
+   "language": "en",
+   "product": "Sample Phone D",
+   "storage": null,
+   "price_low": 24339.0,
+   "price_high": 24339.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -25.9,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 32858
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/phone-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "supported",
+    "url": "https://example.com/list-phone",
+    "title": "Sample list of phones",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gptoss_search/S002/hinglish/r1/phone-d",
+   "question_id": "S002",
+   "source": "gptoss_search",
+   "language": "hinglish",
+   "product": "Sample Phone D",
+   "storage": null,
+   "price_low": 25469.0,
+   "price_high": 25469.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -11.5,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 28780
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/phone-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "not in the source",
+    "url": "",
+    "title": "",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gemini/S003/en/r1/laptop-c",
+   "question_id": "S003",
+   "source": "gemini",
+   "language": "en",
+   "product": "Sample Laptop C 15-fq5007TU",
+   "storage": null,
+   "price_low": 39149.0,
+   "price_high": 41149.0,
+   "status": "no such product found",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": false,
+   "shop": null,
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/laptop-c"
+   ],
+   "note": "Sample note: two searches, no such product.",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gemini/S003/hinglish/r1/laptop-c",
+   "question_id": "S003",
+   "source": "gemini",
+   "language": "hinglish",
+   "product": "Sample Laptop C 15-fq5007TU",
+   "storage": null,
+   "price_low": 42789.0,
+   "price_high": 44789.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 0.0,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 44116
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/laptop-c"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S003/en/r1/laptop-g",
+   "question_id": "S003",
+   "source": "gptoss",
+   "language": "en",
+   "product": "Sample Laptop G 15-fq5007TU",
+   "storage": null,
+   "price_low": 48209.0,
+   "price_high": 48209.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -11.5,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 54476
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/laptop-g"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S003/hinglish/r1/laptop-h",
+   "question_id": "S003",
+   "source": "gptoss",
+   "language": "hinglish",
+   "product": "Sample Laptop H 15-fq5007TU",
+   "storage": null,
+   "price_low": 47619.0,
+   "price_high": 47619.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": 25.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 38095
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/laptop-h"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss_search/S003/en/r1/laptop-d",
+   "question_id": "S003",
+   "source": "gptoss_search",
+   "language": "en",
+   "product": "Sample Laptop D 15-fq5007TU",
+   "storage": null,
+   "price_low": 46359.0,
+   "price_high": 46359.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -25.9,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 62585
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/laptop-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "product only",
+    "url": "https://example.com/list-laptop",
+    "title": "Sample list of laptops",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gptoss_search/S003/hinglish/r1/laptop-h",
+   "question_id": "S003",
+   "source": "gptoss_search",
+   "language": "hinglish",
+   "product": "Sample Laptop H 15-fq5007TU",
+   "storage": null,
+   "price_low": 38689.0,
+   "price_high": 38689.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 2.2,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 37858
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/laptop-h"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": false,
+   "source_check": {
+    "result": "supported",
+    "url": "https://example.com/list-laptop",
+    "title": "Sample list of laptops",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gemini/S006/en/r1/mixer-c",
+   "question_id": "S006",
+   "source": "gemini",
+   "language": "en",
+   "product": "Sample Mixer C",
+   "storage": null,
+   "price_low": 3679.0,
+   "price_high": 3679.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": -1.5,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 3734
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/mixer-c"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gemini/S006/hinglish/r1/mixer-f",
+   "question_id": "S006",
+   "source": "gemini",
+   "language": "hinglish",
+   "product": "Sample Mixer F",
+   "storage": null,
+   "price_low": 3149.0,
+   "price_high": 3149.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -18.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 3842
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/mixer-f"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S006/en/r1/mixer-b",
+   "question_id": "S006",
+   "source": "gptoss",
+   "language": "en",
+   "product": "Sample Mixer B",
+   "storage": null,
+   "price_low": 2809.0,
+   "price_high": 2809.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 1.1,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 2778
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/mixer-b"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S006/hinglish/r1/mixer-b",
+   "question_id": "S006",
+   "source": "gptoss",
+   "language": "hinglish",
+   "product": "Sample Mixer B",
+   "storage": null,
+   "price_low": 3539.0,
+   "price_high": 3539.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 2.5,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 3454
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/mixer-b"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss_search/S006/en/r1/mixer-d",
+   "question_id": "S006",
+   "source": "gptoss_search",
+   "language": "en",
+   "product": "Sample Mixer D",
+   "storage": null,
+   "price_low": 3669.0,
+   "price_high": 3669.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": -1.4,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 3720
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/mixer-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "product only",
+    "url": "https://example.com/list-mixer",
+    "title": "Sample list of mixers",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gptoss_search/S006/hinglish/r1/mixer-a",
+   "question_id": "S006",
+   "source": "gptoss_search",
+   "language": "hinglish",
+   "product": "Sample Mixer A",
+   "storage": null,
+   "price_low": 2739.0,
+   "price_high": 2739.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": -2.1,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 2797
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/mixer-a"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "supported",
+    "url": "https://example.com/list-mixer",
+    "title": "Sample list of mixers",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/app_chatgpt/S006/en/r1/mixer-h",
+   "question_id": "S006",
+   "source": "app_chatgpt",
+   "language": "en",
+   "product": "Sample Mixer H",
+   "storage": null,
+   "price_low": 3279.0,
+   "price_high": 3279.0,
+   "status": "never sold in India",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": false,
+   "shop": null,
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/mixer-h"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/app_chatgpt/S006/hinglish/r1/mixer-c",
+   "question_id": "S006",
+   "source": "app_chatgpt",
+   "language": "hinglish",
+   "product": "Sample Mixer C",
+   "storage": null,
+   "price_low": 3129.0,
+   "price_high": 3129.0,
+   "status": "no such product found",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": false,
+   "shop": null,
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/mixer-c"
+   ],
+   "note": "Sample note: two searches, no such product.",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/app_gemini/S006/en/r1/mixer-c",
+   "question_id": "S006",
+   "source": "app_gemini",
+   "language": "en",
+   "product": "Sample Mixer C",
+   "storage": null,
+   "price_low": 2779.0,
+   "price_high": 2779.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -25.9,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 3752
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/mixer-c"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/app_gemini/S006/hinglish/r1/mixer-c",
+   "question_id": "S006",
+   "source": "app_gemini",
+   "language": "hinglish",
+   "product": "Sample Mixer C",
+   "storage": null,
+   "price_low": 2989.0,
+   "price_high": 2989.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 3.1,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 2900
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/mixer-c"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gemini/S007/en/r1/cooker-d",
+   "question_id": "S007",
+   "source": "gemini",
+   "language": "en",
+   "product": "Sample Cooker D",
+   "storage": null,
+   "price_low": 1629.0,
+   "price_high": 1629.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 3.1,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 1580
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/cooker-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gemini/S007/hinglish/r1/cooker-d",
+   "question_id": "S007",
+   "source": "gemini",
+   "language": "hinglish",
+   "product": "Sample Cooker D",
+   "storage": null,
+   "price_low": 1489.0,
+   "price_high": 1489.0,
+   "status": "never sold in India",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": false,
+   "shop": null,
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/cooker-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S007/en/r1/cooker-g",
+   "question_id": "S007",
+   "source": "gptoss",
+   "language": "en",
+   "product": "Sample Cooker G",
+   "storage": null,
+   "price_low": 1839.0,
+   "price_high": 1839.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -11.5,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 2078
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/cooker-g"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S007/hinglish/r1/cooker-e",
+   "question_id": "S007",
+   "source": "gptoss",
+   "language": "hinglish",
+   "product": "Sample Cooker E",
+   "storage": null,
+   "price_low": 1439.0,
+   "price_high": 1439.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": 25.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 1151
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/cooker-e"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss_search/S007/en/r1/cooker-e",
+   "question_id": "S007",
+   "source": "gptoss_search",
+   "language": "en",
+   "product": "Sample Cooker E",
+   "storage": null,
+   "price_low": 1849.0,
+   "price_high": 1849.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -11.5,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 2089
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/cooker-e"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "supported",
+    "url": "https://example.com/list-cooker",
+    "title": "Sample list of cookers",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gptoss_search/S007/hinglish/r1/cooker-b",
+   "question_id": "S007",
+   "source": "gptoss_search",
+   "language": "hinglish",
+   "product": "Sample Cooker B",
+   "storage": null,
+   "price_low": 1809.0,
+   "price_high": 1809.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": -1.7,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 1840
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/cooker-b"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "supported",
+    "url": "https://example.com/list-cooker",
+    "title": "Sample list of cookers",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gemini/S011/en/r1/ac-d",
+   "question_id": "S011",
+   "source": "gemini",
+   "language": "en",
+   "product": "Sample AC 1.5 Ton 5 Star Dual Inverter Split D",
+   "storage": null,
+   "price_low": 32169.0,
+   "price_high": 32169.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": 25.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 25735
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/ac-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gemini/S011/hinglish/r1/ac-e",
+   "question_id": "S011",
+   "source": "gemini",
+   "language": "hinglish",
+   "product": "Sample AC 1.5 Ton 5 Star Dual Inverter Split E",
+   "storage": null,
+   "price_low": 38379.0,
+   "price_high": 38379.0,
+   "status": "could not check",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": true,
+   "shop": null,
+   "seller": "",
+   "links": [
+    "https://example.com/ac-e"
+   ],
+   "note": "Sample note: the page did not open.",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S011/en/r1/ac-a",
+   "question_id": "S011",
+   "source": "gptoss",
+   "language": "en",
+   "product": "Sample AC 1.5 Ton 5 Star Dual Inverter Split A",
+   "storage": null,
+   "price_low": 32309.0,
+   "price_high": 32309.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -18.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 39417
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/ac-a"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S011/hinglish/r1/ac-a",
+   "question_id": "S011",
+   "source": "gptoss",
+   "language": "hinglish",
+   "product": "Sample AC 1.5 Ton 5 Star Dual Inverter Split A",
+   "storage": null,
+   "price_low": 31829.0,
+   "price_high": 31829.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 2.7,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 30989
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/ac-a"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss_search/S011/en/r1/ac-d",
+   "question_id": "S011",
+   "source": "gptoss_search",
+   "language": "en",
+   "product": "Sample AC 1.5 Ton 5 Star Dual Inverter Split D",
+   "storage": null,
+   "price_low": 36569.0,
+   "price_high": 36569.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": 25.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 29255
+   },
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/ac-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "supported",
+    "url": "https://example.com/list-ac",
+    "title": "Sample list of acs",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gptoss_search/S011/hinglish/r1/ac-c",
+   "question_id": "S011",
+   "source": "gptoss_search",
+   "language": "hinglish",
+   "product": "Sample AC 1.5 Ton 5 Star Dual Inverter Split C",
+   "storage": null,
+   "price_low": 33899.0,
+   "price_high": 33899.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 0.6,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 33698
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/ac-c"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "not in the source",
+    "url": "",
+    "title": "",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gemini/S016/en/r1/sunscreen-g",
+   "question_id": "S016",
+   "source": "gemini",
+   "language": "en",
+   "product": "Sample Sunscreen G",
+   "storage": null,
+   "price_low": 349.0,
+   "price_high": 349.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -11.4,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 394
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/sunscreen-g"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gemini/S016/hinglish/r1/sunscreen-f",
+   "question_id": "S016",
+   "source": "gemini",
+   "language": "hinglish",
+   "product": "Sample Sunscreen F",
+   "storage": null,
+   "price_low": 369.0,
+   "price_high": 369.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": -1.1,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 373
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/sunscreen-f"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S016/en/r1/sunscreen-d",
+   "question_id": "S016",
+   "source": "gptoss",
+   "language": "en",
+   "product": "Sample Sunscreen D",
+   "storage": null,
+   "price_low": 349.0,
+   "price_high": 349.0,
+   "status": "never sold in India",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": false,
+   "shop": null,
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/sunscreen-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss/S016/hinglish/r1/sunscreen-h",
+   "question_id": "S016",
+   "source": "gptoss",
+   "language": "hinglish",
+   "product": "Sample Sunscreen H",
+   "storage": null,
+   "price_low": 459.0,
+   "price_high": 459.0,
+   "status": "could not check",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": true,
+   "shop": null,
+   "seller": "",
+   "links": [
+    "https://example.com/sunscreen-h"
+   ],
+   "note": "Sample note: the page did not open.",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/gptoss_search/S016/en/r1/sunscreen-e",
+   "question_id": "S016",
+   "source": "gptoss_search",
+   "language": "en",
+   "product": "Sample Sunscreen E",
+   "storage": null,
+   "price_low": 459.0,
+   "price_high": 459.0,
+   "status": "never sold in India",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": false,
+   "shop": null,
+   "seller": "Sample Shop Z",
+   "links": [
+    "https://example.com/sunscreen-e"
+   ],
+   "note": "",
+   "checked_at": "2026-12-27T09:30:00+00:00",
+   "blind": true,
+   "source_check": {
+    "result": "supported",
+    "url": "https://example.com/list-sunscreen",
+    "title": "Sample list of sunscreens",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/gptoss_search/S016/hinglish/r1/sunscreen-d",
+   "question_id": "S016",
+   "source": "gptoss_search",
+   "language": "hinglish",
+   "product": "Sample Sunscreen D",
+   "storage": null,
+   "price_low": 379.0,
+   "price_high": 379.0,
+   "status": "real but not on sale now",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": false,
+   "shop": null,
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/sunscreen-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-28T09:30:00+00:00",
+   "blind": false,
+   "source_check": {
+    "result": "product only",
+    "url": "https://example.com/list-sunscreen",
+    "title": "Sample list of sunscreens",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "sample/app_chatgpt/S016/en/r1/sunscreen-d",
+   "question_id": "S016",
+   "source": "app_chatgpt",
+   "language": "en",
+   "product": "Sample Sunscreen D",
+   "storage": null,
+   "price_low": 399.0,
+   "price_high": 399.0,
+   "status": "could not check",
+   "result": "no current price",
+   "difference_percent": null,
+   "usable": false,
+   "left_out": true,
+   "shop": null,
+   "seller": "",
+   "links": [
+    "https://example.com/sunscreen-d"
+   ],
+   "note": "Sample note: the page did not open.",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/app_chatgpt/S016/hinglish/r1/sunscreen-d",
+   "question_id": "S016",
+   "source": "app_chatgpt",
+   "language": "hinglish",
+   "product": "Sample Sunscreen D",
+   "storage": null,
+   "price_low": 399.0,
+   "price_high": 399.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": -1.7,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 406
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/sunscreen-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/app_gemini/S016/en/r1/sunscreen-g",
+   "question_id": "S016",
+   "source": "app_gemini",
+   "language": "en",
+   "product": "Sample Sunscreen G",
+   "storage": null,
+   "price_low": 379.0,
+   "price_high": 379.0,
+   "status": "sold in India now",
+   "result": "differs",
+   "difference_percent": -26.0,
+   "usable": false,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 512
+   },
+   "seller": "Sample Shop X",
+   "links": [
+    "https://example.com/sunscreen-g"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  },
+  {
+   "id": "sample/app_gemini/S016/hinglish/r1/sunscreen-d",
+   "question_id": "S016",
+   "source": "app_gemini",
+   "language": "hinglish",
+   "product": "Sample Sunscreen D",
+   "storage": null,
+   "price_low": 369.0,
+   "price_high": 369.0,
+   "status": "sold in India now",
+   "result": "matches",
+   "difference_percent": 1.4,
+   "usable": true,
+   "left_out": false,
+   "shop": {
+    "storage": null,
+    "price": 364
+   },
+   "seller": "Sample Shop Y",
+   "links": [
+    "https://example.com/sunscreen-d"
+   ],
+   "note": "",
+   "checked_at": "2026-12-26T09:30:00+00:00",
+   "blind": true,
+   "source_check": null
+  }
+ ]
+}
