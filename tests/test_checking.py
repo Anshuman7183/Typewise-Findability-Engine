@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from sifarish import (check, claims, extract, review_extraction, settings, sources, storage,
+from sifarish import (add_app_answer, check, claims, extract, review_extraction, settings, sources, storage,
                       validate)
 
 
@@ -82,7 +82,8 @@ def test_every_trial_answer():
         total += len(answers)
         flagged.update(needs_hand)
         assert all(r["price_low"] >= 13000 and r["product"] for r in rows)
-    assert (total, len(flagged)) == (47, 7)
+    # Six lists with no prices, one shared price, one product with two different prices.
+    assert (total, len(flagged)) == (47, 8)
     assert sum("cloudflare" in a for a in flagged) == 6
 
 
@@ -101,7 +102,7 @@ def make_run(tmp_path, evidence_text=None):
         for language in ("en", "hinglish"):
             record = {"provider": provider, "question_id": "S001", "language": language,
                       "repeat": 1, "status": "ok", "answer_text": ANSWER, "time_utc": "t",
-                      "searched": provider == "gptoss_search"}
+                      "searched": provider == "gptoss_search", "run_id": "2026-W01"}
             storage.append_answer(run_dir / "answers.jsonl", record)
             if evidence_text is not None and record["searched"]:
                 tool = {"type": "browser.open", "output": evidence_text,
@@ -132,11 +133,13 @@ def saved_checks(run_dir):
     return storage.load_answers(path)[0]
 
 
-def test_pick_is_fixed_and_two_per_source(tmp_path):
+def test_pick_is_fixed_and_one_per_language(tmp_path):
     rows = extract.current_claims(make_run(tmp_path))[1]
     first = check.pick(rows, ["S001"])
     assert first == check.pick(list(reversed(rows)), ["S001"])
-    assert [sum(r["source"] == s for r in first) for s in ("gemini", "gptoss_search")] == [2, 2]
+    assert sorted((r["source"], r["language"]) for r in first) == [
+        ("gemini", "en"), ("gemini", "hinglish"),
+        ("gptoss_search", "en"), ("gptoss_search", "hinglish")]
     assert check.pick(rows, []) == []
 
 
@@ -181,7 +184,7 @@ def test_reuse_is_at_most_three_days_old():
     now = datetime.now(timezone.utc)
     row = {"claim_id": "new", "question_id": "S001", "name": "x", "storage": None}
     old = {**row, "claim_id": "old", "reused_from": None, "status": check.SOLD,
-           "checked_at": (now - timedelta(days=2)).isoformat()}
+           "checked_at": (now - timedelta(days=2)).isoformat(), "blind": True}
     assert check.reusable(row, {"old": old}, now) == old
     assert check.reusable(row, {"old": old}, now + timedelta(days=2)) is None
     assert check.reusable(row, {"old": {**old, "status": check.COULD_NOT}}, now) is None
@@ -283,3 +286,106 @@ def test_validate_finds_a_changed_result_and_page_text(tmp_path):
                           {**sources.make_line("a", "supported", None, "auto"), "text": "page"})
     errors = " ".join(validate.check_checks(run_dir))
     assert "does not follow" in errors and "unexpected field" in errors
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("1. **HP 15s-fq5007TU** (16GB RAM, 512GB SSD) – ₹48,990", ("HP 15s-fq5007TU", 48990, "512GB")),
+    ("1. **HP 15s** – ₹48,990\n   - Core i5\n   - Storage: 512 GB SSD", ("HP 15s", 48990, "512GB")),
+    ("2. Aqualogica Glow+ Dewy Sunscreen - 50g - ₹85", ("Aqualogica Glow+ Dewy Sunscreen 50g", 85, None)),
+    ("| AC | Price |\n|---|---|\n| Voltas 1.5 Ton 3 Star Inverter Split AC | 34,990 |",
+     ("Voltas 1.5 Ton 3 Star Inverter Split AC", 34990, None)),
+    ("- **1.5 Ton Daikin MTKL50U** – ₹38.5k", ("1.5 Ton Daikin MTKL50U", 38500, None)),
+    ("### 1. Preethi Zodiac MG-218\n- Motor: 750 W\n- Price: ₹3,799", ("Preethi Zodiac MG-218", 3799, None)),
+    ("### 1. Unknownbrand Trooper\n- Price: ₹3,799", ("Unknownbrand Trooper", 3799, None)),
+    ("1. Hawkins Contura 5 Litre – ₹1,299/-", ("Hawkins Contura 5 Litre", 1299, None)),
+    ("3. Puma Softride - 2,499", ("Puma Softride", 2499, None)),
+    ("2. Beardo Ape-X trimmer – ₹17.5k", ("Beardo Ape-X trimmer", 17500, None)),
+    ("1. **LG Dual Inverter AC** – ₹37,990 (EMI from ₹848)", ("LG Dual Inverter AC", 37990, None)),
+    ("1. **Haier AC** – ₹30,990, ₹848/month", ("Haier AC", 30990, None)),
+])
+def test_other_kinds_of_product(text, expected):
+    found, needs_hand = claims.read_answer(text)
+    assert [(c["product"], c["price_low"], c["storage"]) for c in found] == [expected]
+    assert needs_hand is None
+
+
+@pytest.mark.parametrize("text", [
+    "**Skybags Trooper 65cm** – MRP ₹4,490, selling at ₹1,299",
+    "**Skybags Trooper 65cm**\n- MRP: ₹4,490\n- Selling price: ₹1,299",
+    "| Model | MRP | Selling price |\n|---|---|---|\n| Puma Softride | ₹4,490 | ₹1,299 |",
+    "1. **Haier AC** – EMI from ₹848",
+    "1. **Poco X6** – ₹18,999\n\nThe Pixel 7a is under ₹30,000.",
+    "1. **Pixel 7a** – ₹28,999\n   Available in 128GB and 256GB",
+    "1. **Poco X6** – ₹18,999\n\nAll prices are for the 128GB variant.",
+    "1. **Poco X6** – ₹18,999\n\nThe Poco X6 is now ₹16,999.",
+])
+def test_nothing_disappears_without_notice(text):
+    found, needs_hand = claims.read_answer(text)
+    assert needs_hand and 848 not in [c["price_low"] for c in found]
+
+
+def test_app_answer_goes_through_both_tools(tmp_path):
+    run_dir = make_run(tmp_path)
+    for app, reply in (("1", "y"), ("2", "u")):
+        ask, _ = typing(app, reply, "", "y", "q")
+        add_app_answer.main(["--run", run_dir.name], ask=ask, copy=lambda text: None,
+                            read=lambda: ANSWER, runs_dir=run_dir.parent)
+    app_answers = [a for a in extract.load_run_answers(run_dir) if a["source"].startswith("app_")]
+    assert [(a["source"], a["searched"]) for a in app_answers] == [
+        ("app_chatgpt", "yes"), ("app_gemini", "unsure")]
+
+
+def test_app_claims_wait_for_both_languages_and_gaps_are_recorded(tmp_path):
+    run_dir = make_run(tmp_path)
+
+    def add(language, text):
+        storage.append_answer(run_dir / "app_answers.jsonl", {
+            "question_id": "S001", "app": "chatgpt", "language": language, "searched": "yes",
+            "answer_text": text, "time_utc": "2026-01-01"})
+    add("en", ANSWER)
+    assert "app_chatgpt" not in {r["source"] for r in check.picks(run_dir)["picked"]}
+    add("hinglish", "Sorry, no idea.")
+    assert check.picks(run_dir)["waiting"] == ["S001"]
+    # A person reads it and finds no claim: a recorded gap, not a second English claim.
+    ask, _ = typing("n")
+    review_extraction.review(run_dir, only_needs_hand=True, ask=ask, out=lambda line: None)
+    found = check.picks(run_dir)
+    assert found["gaps"] == [
+        {"question_id": "S001", "source": "app_chatgpt", "language": "hinglish"}]
+    assert sum(r["source"] == "app_chatgpt" for r in found["picked"]) == 1
+
+
+def test_blind_is_false_after_reading_the_price(tmp_path):
+    run_dir = make_run(tmp_path)
+    shown = []
+    ask, _ = typing(*SOLD_AT, "q")
+    check.check_claims(run_dir, ask=ask, out=shown.append)
+    first = saved_checks(run_dir)[0]
+    assert first["blind"] is True and any("price: 2 of 2" in line for line in shown)
+    ask, _ = typing(*SOLD_AT)
+    check.check_claims(run_dir, redo=first["claim_id"], ask=ask, out=lambda line: None)
+    assert [r for r in saved_checks(run_dir) if r["claim_id"] == first["claim_id"]][-1]["blind"] is False
+
+    other = make_run(tmp_path / "other")
+    ask, _ = typing(*["y"] * 4)
+    review_extraction.review(other, ask=ask, out=lambda line: None)
+    ask, _ = typing(*SOLD_AT, "q")
+    check.check_claims(other, ask=ask, out=lambda line: None)
+    assert saved_checks(other)[0]["blind"] is False
+
+
+def test_too_vague_needs_a_note_and_gives_no_price():
+    ask, _ = typing("6", "", "Many laptops share this name", "y")
+    seen = check.ask_observation({"storage": None}, ask, lambda line: None)
+    assert seen["status"] == check.TOO_VAGUE and seen["note"]
+    assert check.compare(100, 100, None, seen["status"], [])[0] == "no current price"
+
+
+def test_usable_measure_leaves_out_could_not_check():
+    def record(source, status, result):
+        return {"claim_id": f"r/{source}/S001/en/r1/x", "status": status, "result": result}
+    assert check.measure([
+        record("a", check.SOLD, "matches"), record("a", check.SOLD, "differs"),
+        record("a", check.TOO_VAGUE, "no current price"),
+        record("a", check.COULD_NOT, "no current price"),
+    ]) == {"a": {"usable": 1, "checked": 3, "left_out": 1}}

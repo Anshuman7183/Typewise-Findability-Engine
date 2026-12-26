@@ -23,12 +23,12 @@ def load_run_answers(run_dir):
         if r.get("status") == "ok":
             answers.append({"source": r["provider"], "question_id": r["question_id"],
                             "language": r.get("language", "en"), "repeat": r["repeat"],
-                            "searched": bool(r.get("searched")), "text": r["answer_text"],
+                            "searched": "yes" if r.get("searched") else "no", "text": r["answer_text"],
                             "time_utc": r["time_utc"]})
     for r in storage.load_answers(run_dir / "app_answers.jsonl")[0]:
         answers.append({"source": f"app_{r['app']}", "question_id": r["question_id"],
                         "language": r["language"], "repeat": 1,
-                        "searched": r.get("searched") == "y", "text": r["answer_text"],
+                        "searched": r.get("searched") or "unsure", "text": r["answer_text"],
                         "time_utc": r["time_utc"]})
     for a in answers:
         a["answer_id"] = "/".join(
@@ -44,7 +44,7 @@ def claim_id(answer_id, item):
 
 def with_ids(answer, items):
     about = {key: answer[key] for key in
-             ("answer_id", "source", "question_id", "language", "repeat")}
+             ("answer_id", "source", "question_id", "language", "repeat", "searched")}
     return [{"claim_id": claim_id(answer["answer_id"], c), **about, **c} for c in items]
 
 
@@ -58,6 +58,15 @@ def extract_run(run_dir):
         if reason:
             needs_hand[answer["answer_id"]] = reason
     return answers, rows, needs_hand
+
+
+def first_read(run_dir):
+    """{answer_id: when a person first read its prices}, for the blind record."""
+    path = checks_dir(run_dir.name, run_dir.parent) / "extraction_review.jsonl"
+    times = {}
+    for r in storage.load_answers(path)[0]:
+        times.setdefault(r["answer_id"], r["time_utc"])
+    return times
 
 
 def load_reviews(run_dir):
