@@ -63,7 +63,9 @@ def extract_run(run_dir):
 def first_read(run_dir):
     """{answer_id: when a person first read its prices}, for the blind record."""
     path = checks_dir(run_dir.name, run_dir.parent) / "extraction_review.jsonl"
-    times = {}
+    # An app answer was read when it was saved, because a person copied it by hand.
+    times = {a["answer_id"]: a["time_utc"] for a in load_run_answers(run_dir)
+             if a["source"].startswith("app_")}
     for r in storage.load_answers(path)[0]:
         times.setdefault(r["answer_id"], r["time_utc"])
     return times

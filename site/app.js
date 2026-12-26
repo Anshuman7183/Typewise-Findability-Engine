@@ -1,36 +1,39 @@
 // Loads the data file and starts each screen.
 
-import { aiPrice, billRows, calm, el, productName, rupees, shortQuestion, stamp, turningTag } from "./shared.js";
+import { billRows, calm, day, el, productName, stamp, turningTag } from "./shared.js";
 import { startGame } from "./game.js";
 import { startWall } from "./wall.js";
 import { startTrace } from "./trace.js";
 import { startAnswers } from "./answers.js";
-
-const wantsSample = new URLSearchParams(location.search).has("sample");
 
 function fill(data) {
   for (const node of document.querySelectorAll("[data-fill]")) {
     node.textContent = node.dataset.fill.split(".").reduce((value, key) => value[key], data);
   }
   for (const node of document.querySelectorAll("[data-link]")) node.href = data.links[node.dataset.link];
+  document.getElementById("updated").textContent = day(data.built_at);
+  // Parts that make sense only with a data file, or only when something has been checked.
+  for (const node of document.querySelectorAll("[data-needs]")) {
+    node.hidden = node.dataset.needs === "checks" && !data.totals.checked;
+  }
 }
 
 function opening(data) {
+  const t = data.totals;
+  if (!t.checked) return; // the page's question stays, with no numbers
+  document.getElementById("opening-title").replaceChildren(
+    el("span", {}, "We checked ", el("b", {}, String(t.checked)), ` AI recommendation${t.checked === 1 ? "" : "s"}.`), " ",
+    el("span", {}, el("b", {}, String(t.usable)), ` ${t.usable === 1 ? "was" : "were"} usable.`));
   const c = data.claims.find((x) => x.id === data.opening);
-  const title = document.getElementById("opening-title");
-  if (!c) {
-    title.textContent = "Is the AI's shopping advice right?";
-    document.getElementById("opening-about").textContent = "No price has been checked yet.";
-    return;
-  }
-  title.append(
-    el("span", {}, "The AI said ", el("b", {}, aiPrice(c)), "."), " ",
-    el("span", {}, "The shop said ", el("b", {}, rupees(c.shop.price)), "."));
-  const question = data.questions.find((q) => q.id === c.question_id);
-  document.getElementById("opening-about").textContent =
-    `${productName(c)}, recommended for: “${shortQuestion(question.text[c.language])}”`;
+  document.getElementById("opening-count").textContent =
+    `${t.questions_checked} of ${t.questions} questions checked so far.` +
+    (t.left_out ? ` ${t.left_out} more could not be checked and ${t.left_out === 1 ? "is" : "are"} not counted.` : "") +
+    (c ? " The tag shows one example, picked by a fixed random number, not by a person." : "");
+  if (!c) return;
+  const place = document.getElementById("opening-tag");
+  place.hidden = false;
   const tag = turningTag(c, data);
-  document.getElementById("opening-tag").append(tag);
+  place.append(tag);
   // It turns when it is on the screen, so a phone visitor sees it happen too.
   new IntersectionObserver((entries, watcher) => {
     if (!entries.some((e) => e.isIntersecting)) return;
@@ -68,11 +71,11 @@ document.getElementById("details").addEventListener("click", (event) => {
 });
 
 async function start() {
-  const reply = await fetch(wantsSample ? "sample.json" : "data.json").catch(() => null);
+  const reply = await fetch("data.json").catch(() => null);
   if (!reply || !reply.ok) {
     const problem = document.getElementById("problem");
     problem.hidden = false;
-    problem.append("No results have been built yet. ", el("a", { href: "?sample" }, "See the page with sample data"));
+    problem.textContent = "The results could not be loaded.";
     document.body.classList.add("empty");
     return;
   }

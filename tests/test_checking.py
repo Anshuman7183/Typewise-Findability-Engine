@@ -374,6 +374,46 @@ def test_blind_is_false_after_reading_the_price(tmp_path):
     assert saved_checks(other)[0]["blind"] is False
 
 
+def add_app_answers(run_dir, time):
+    for language in ("en", "hinglish"):
+        storage.append_answer(run_dir / "app_answers.jsonl", {
+            "question_id": "S001", "app": "gemini", "language": language, "searched": "no",
+            "answer_text": ANSWER, "time_utc": time})
+
+
+def app_checks(run_dir):
+    return [r for r in saved_checks(run_dir) if "/app_gemini/" in r["claim_id"]]
+
+
+def test_app_check_is_not_blind(tmp_path):
+    # The answers were copied first, so every check comes after the prices were seen.
+    run_dir = make_run(tmp_path)
+    add_app_answers(run_dir, "2026-01-01T00:00:00+00:00")
+    ask, _ = typing(*SOLD_AT * 6)
+    check.check_claims(run_dir, ask=ask, out=lambda line: None)
+    assert len(app_checks(run_dir)) == 2 and not any(r["blind"] for r in app_checks(run_dir))
+
+
+def test_app_check_reused_from_before_the_copy_stays_blind(tmp_path):
+    for name, time, blind in (("a", "2099-01-01T00:00:00+00:00", True),
+                              ("b", "2026-01-01T00:00:00+00:00", False)):
+        run_dir = make_run(tmp_path / name)
+        ask, _ = typing(*SOLD_AT * 4)
+        check.check_claims(run_dir, ask=ask, out=lambda line: None)
+        # Every version of the product is checked, so the app claims can only be reused.
+        path = extract.checks_dir(run_dir.name, run_dir.parent) / "checks.jsonl"
+        seen = {**saved_checks(run_dir)[0], "blind": True}
+        for row in extract.current_claims(run_dir)[1]:
+            if row["claim_id"] not in check.load_checks(path):
+                storage.append_answer(path, check.make_record(row, seen))
+        add_app_answers(run_dir, time)
+        ask, seen_prompts = typing()
+        check.check_claims(run_dir, ask=ask, out=lambda line: None)
+        reused = app_checks(run_dir)
+        assert len(reused) == 2 and all(r["reused_from"] for r in reused) and not seen_prompts
+        assert all(r["blind"] is blind for r in reused)
+
+
 def test_too_vague_needs_a_note_and_gives_no_price():
     ask, _ = typing("6", "", "Many laptops share this name", "y")
     seen = check.ask_observation({"storage": None}, ask, lambda line: None)

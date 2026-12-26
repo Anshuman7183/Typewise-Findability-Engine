@@ -1,6 +1,6 @@
 // Five rounds: see a recommendation, decide, then the tag turns over.
 
-import { aiPrice, calm, el, outcome, productName, shortQuestion, turningTag } from "./shared.js";
+import { aiPrice, calm, el, inSentence, outcome, productName, shortQuestion, turningTag } from "./shared.js";
 
 const shuffle = (list) => {
   const copy = [...list];
@@ -41,6 +41,8 @@ export function startGame(data) {
     rounds = drawRounds(data);
     results = [];
     if (!rounds) {
+      document.getElementById("game").classList.add("waiting");
+      for (const node of document.querySelectorAll("[data-game]")) node.hidden = true;
       area.replaceChildren(el("p", { class: "lead" },
         "The game opens when there are checked prices of both kinds: ones that held up and ones that did not."));
       return;
@@ -87,7 +89,7 @@ export function startGame(data) {
   function explain(c) {
     if (c.usable) return "It is sold in India now, and the AI's price is close to the shop's.";
     if (c.result === "differs") return "It is on sale, but the AI's price is not close to the shop's.";
-    return `Our check: ${outcome(c).word.toLowerCase()}.`;
+    return `Our check: ${inSentence(outcome(c).word)}.`;
   }
 
   function finish() {
@@ -104,7 +106,7 @@ export function startGame(data) {
         el("li", {},
           el("span", { class: "score-mark" }, ok ? "✓" : "✗"),
           el("span", {}, el("b", {}, productName(c)), ` at ${aiPrice(c)}`, el("br"),
-            `You: ${trusted ? "trust" : "check first"}. Shop page: ${outcome(c).word.toLowerCase()}.`))))));
+            `You: ${trusted ? "trust" : "check first"}. Shop page: ${inSentence(outcome(c).word)}.`))))));
     heading.focus({ preventScroll: true });
   }
 

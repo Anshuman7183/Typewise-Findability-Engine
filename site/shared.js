@@ -45,6 +45,9 @@ export function outcome(c) {
   return { key: "none", sign: "–", word: words[c.status] || "No price shown" };
 }
 
+// For the middle of a sentence. Only the first letter changes, so "India" stays right.
+export const inSentence = (word) => word[0].toLowerCase() + word.slice(1);
+
 export function difference(c) {
   if (c.result !== "differs") return null;
   const size = Math.abs(c.difference_percent);
