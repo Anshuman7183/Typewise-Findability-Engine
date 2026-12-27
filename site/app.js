@@ -6,6 +6,7 @@ import { startWall } from "./wall.js";
 import { startTrace } from "./trace.js";
 import { startAnswers } from "./answers.js";
 import { startChecker } from "./checker.js";
+import { startBrands } from "./brands.js";
 
 function fill(data) {
   for (const node of document.querySelectorAll("[data-fill]")) {
@@ -71,6 +72,18 @@ document.getElementById("details").addEventListener("click", (event) => {
   if (event.target.id === "details") event.target.close(); // a click outside the bill
 });
 
+// With a link such as "#brands" the browser jumps before the sections above are filled. This keeps
+// the section in place while the page grows, until the visitor does something.
+function holdLinkedSection() {
+  const section = document.getElementById(location.hash.slice(1));
+  if (!section) return;
+  const watcher = new ResizeObserver(() => section.scrollIntoView({ behavior: "instant" }));
+  watcher.observe(document.body);
+  const stop = () => watcher.disconnect();
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(event, stop, { once: true, passive: true });
+  setTimeout(stop, 4000);
+}
+
 async function start() {
   const reply = await fetch("data.json").catch(() => null);
   if (!reply || !reply.ok) {
@@ -91,6 +104,8 @@ async function start() {
   startAnswers(data);
   startChecker(data);
   methodBill(data);
+  startBrands();
+  holdLinkedSection();
 }
 
 start();

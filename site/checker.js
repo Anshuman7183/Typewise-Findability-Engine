@@ -164,6 +164,8 @@ export function startChecker(data) {
       : "We have not checked this one. Make sure the shop shows the same model.";
     return el("ul", { class: "facts" },
       found.answers && el("li", {}, `${p.named_in} of ${found.answers_read} answers named this model.`),
+      p.in_study.length > 0 && el("li", {}, "In our study, AI named this model in " + p.in_study.map((s) =>
+        `${s.named} of ${s.answers} answers to “${s.question}”`).join(" and ") + "."),
       p.two_prices && el("li", {}, "An answer gives more than one price for it. This is the first."),
       p.prices.length > 0 && p.unread > 0 && el("li", {}, `We could not read its price in ${many(p.unread, "answer", "answers")}.`),
       p.shop_check ? [names[p.name_is] && el("li", {}, names[p.name_is]), el("li", {}, shopFact(p))]

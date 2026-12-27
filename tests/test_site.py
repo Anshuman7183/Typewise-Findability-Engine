@@ -100,9 +100,10 @@ def test_sample_file_is_marked_and_invented():
         assert c["product"].startswith("Sample ") and "example.com" in "".join(c["links"])
 
 
-def test_no_number_is_typed_into_the_page():
-    html = (settings.SITE_DIR / "index.html").read_text(encoding="utf-8")
-    words = re.sub(r"<[^>]+>", " ", html.split("<body>")[1])
+@pytest.mark.parametrize("page", ["index.html", "brand.html"])
+def test_no_number_is_typed_into_the_page(page):
+    html = (settings.SITE_DIR / page).read_text(encoding="utf-8")
+    words = re.sub(r"<[^>]+>", " ", re.split(r"<body[^>]*>", html)[1])
     assert not re.search(r"(?<![A-Za-z])\d", words)  # "MediaNews4u" is a name
 
 

@@ -25,6 +25,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         if path.split("?")[0] == "/data.json":
             return str(self.data_path)
+        if path.split("?")[0] == "/brands.json" and self.data_path == settings.SAMPLE_PATH:
+            return ""  # real counts are never shown next to sample data
         return super().translate_path(path)
 
     def do_GET(self):
@@ -47,6 +49,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 class Server(http.server.ThreadingHTTPServer):
     allow_reuse_address = False  # otherwise Windows lets two programs share one port
+    request_queue_size = 50      # a page asks for many files at once; the usual 5 is too few
 
 
 def open_server(handler, port):

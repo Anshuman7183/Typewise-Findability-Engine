@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand report | Sifarish</title>
+<meta name="description" content="Which questions AI models answered with this brand, which of its models they named, and what we found when we checked them.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="brand.js"></script>
+</head>
+<body class="brand-page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="wordmark" href="index.html"><span lang="hi">सिफ़ारिश</span> <span>Sifarish</span></a>
+  <nav aria-label="Pages">
+    <a href="index.html#brands">All brands</a>
+    <a href="index.html#check">Check advice</a>
+    <a href="index.html#method">Method</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="report-head" aria-labelledby="brand-title">
+    <h1 id="brand-title">Brand report</h1>
+    <div id="brand-lead" class="lead"></div>
+    <div id="brand-actions" class="choices" hidden>
+      <button class="button" id="brand-csv">Download the data (CSV)</button>
+      <button class="button outline" id="brand-print">Print or save as PDF</button>
+    </div>
+  </section>
+  <div id="brand-parts" hidden>
+    <section class="report-part" aria-labelledby="named-title">
+      <h2 id="named-title">Where AI named it</h2>
+      <div id="named-area" class="named"></div>
+      <p id="not-named" class="small"></p>
+    </section>
+    <section class="report-part checks-part" aria-labelledby="checks-title">
+      <h2 id="checks-title">What we found in the shops</h2>
+      <div id="checks-area"></div>
+    </section>
+    <section class="report-part" aria-labelledby="made-title">
+      <h2 id="made-title">How these numbers were made</h2>
+      <ul id="made-area" class="made"></ul>
+      <p class="report-links"><a data-link="method">The full method</a> <a data-link="data">Every raw answer</a> <a data-link="code">The code</a></p>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <p>Built by <a href="https://anshuman7183.github.io">Anshuman Nayak</a></p>
+  <p>We test the AI's answer, not the brand.</p>
+</footer>
+</body>
+</html>

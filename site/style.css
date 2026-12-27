@@ -112,7 +112,8 @@ textarea { margin-top: .4rem; resize: vertical; }
 .check-summary { font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--label); max-width: 52rem; }
 .check-about { margin-top: .6rem; max-width: 46rem; overflow-wrap: anywhere; }
 .check-notes { margin-top: .6rem; padding-left: 1.2rem; max-width: 46rem; overflow-wrap: anywhere; }
-.whole-answer { position: sticky; top: 0; z-index: 3; width: fit-content; max-width: 100%; margin-top: 1rem; padding: .5rem .9rem .4rem; background: var(--ink); color: #fff; font: 700 1.35rem/1.25 var(--label); }
+.whole-answer { position: sticky; top: 0; z-index: 3; margin: 1rem calc(-1 * var(--edge)) 0; padding: .55rem var(--edge) .45rem; background: var(--ink); color: #fff; font: 700 1.35rem/1.25 var(--label); }
+html:has(.whole-answer:not(:empty)) { scroll-padding-top: 4.5rem; } /* the strip never hides a focused field */
 .whole-answer:empty { display: none; }
 .checked { list-style: none; padding: 0; margin-top: 2.2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 3rem 2rem; align-items: start; }
 .checked > li { position: relative; min-width: 0; }
@@ -213,6 +214,64 @@ textarea { margin-top: .4rem; resize: vertical; }
 
 .more { margin-top: 1.4rem; font-size: 1.2rem; padding: .7rem 1.1rem .6rem; }
 
+/* Brands: one block in a bar is one answer. English is ink, Hinglish is yellow with an ink edge. */
+.brands .field { margin-top: 1.6rem; }
+.brands-about { margin-top: 1rem; max-width: 46rem; }
+.brands-empty { margin-top: 1rem; font-weight: 600; }
+.brands-after { margin-top: 1.4rem; }
+.brands-after p + p { margin-top: .4rem; }
+.brand-bars { list-style: none; padding: 0; margin-top: 1.4rem; max-width: 66rem; border-top: 2px solid var(--ink); }
+.brand-bars li { border-bottom: 1px dashed var(--rule); }
+.brand-bars a { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 9rem; gap: .2rem 1.5rem; align-items: center; padding: .75rem 0 .65rem; text-decoration: none; }
+.brand-name { font: 700 1.55rem/1.1 var(--label); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 2px; }
+.brand-bars a:hover { background: var(--paper); }
+.brand-total { text-align: right; order: 3; }
+.brand-total b { font: 400 1.45rem/1 var(--display); }
+.bars { display: grid; gap: .3rem; }
+.bar-line { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) 3.4rem; gap: .7rem; align-items: center; font: 600 1.05rem/1 var(--label); }
+.bar-count { font-variant-numeric: tabular-nums; }
+.track { display: block; height: 1rem; background: #cbd9d4; position: relative; overflow: hidden; }
+.track::after { content: ""; position: absolute; inset: 0 -3px 0 0; background: repeating-linear-gradient(to right, transparent 0 calc(100% / var(--answers) - 3px), var(--counter) 0 calc(100% / var(--answers))); }
+.fill { display: block; height: 100%; width: calc(100% * var(--share)); background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.fill.hinglish { background: var(--accent); border-block: 2px solid var(--ink); }
+.grown .fill { transform: none; transition: transform .7s calc(var(--row) * 50ms) cubic-bezier(.2, .8, .2, 1); }
+
+/* The page of one brand */
+.brand-page section { padding-block: clamp(1.6rem, 3.5vw, 3rem); }
+.report-head .lead p { max-width: 46rem; }
+.report-head .choices { margin-top: 1.5rem; }
+.brand-page .report-part { border-top: 2px solid var(--ink); margin-inline: var(--edge); padding-inline: 0; }
+.brand-page h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); max-width: none; }
+.brand-list { list-style: none; padding: 0; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; font-weight: 600; }
+.named { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1.6rem; margin-top: 1.4rem; align-items: start; }
+.named-question { background: var(--paper); padding: 1.4rem clamp(1rem, 2vw, 1.6rem); min-width: 0; max-width: 44rem; }
+.named-total { margin-top: .2rem; font-size: 1.2rem; }
+.named-total b { font: 400 1.5rem/1.2 var(--display); }
+.brand-page h4 { margin: 0; font: 700 1.25rem/1.2 var(--label); }
+.brand-page table { width: 100%; font-size: 1.05rem; margin-top: .8rem; }
+.brand-page thead th { font: 600 1.05rem/1.2 var(--label); color: var(--soft); }
+.brand-page tbody th { font-weight: 600; }
+.marks { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.marks i { display: inline-block; width: .72rem; height: .72rem; margin-right: .16rem; border: 2px solid var(--ink); }
+.marks i.on { background: var(--ink); }
+.named-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.2rem 2rem; margin-top: 1.2rem; }
+.count-list { list-style: none; padding: 0; margin-top: .3rem; }
+.count-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px dashed var(--rule); line-height: 1.35; }
+.count-list span { overflow-wrap: anywhere; min-width: 0; }
+.count-list b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.named-lists .small { margin-top: .5rem; }
+#not-named:not(:empty) { margin-top: 1rem; }
+.checked-count { font: 700 clamp(1.4rem, 2.4vw, 1.75rem)/1.25 var(--label); margin-top: .9rem; }
+.checks-part p + p { margin-top: .5rem; }
+.checks .who, .checks .seller, .checks .shop-pages { display: block; line-height: 1.35; }
+.checks .who, .checks .shop-pages { font-size: 1rem; color: var(--soft); }
+.checks td, .checks th { overflow-wrap: anywhere; }
+.checks b, .checks td[data-label="Checked"] { white-space: nowrap; }
+.made { padding-left: 1.2rem; margin-top: .9rem; max-width: 50rem; }
+.made li + li { margin-top: .4rem; }
+.report-links { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 1.1rem; font: 600 1.2rem/1.3 var(--label); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* 4. Follow one price */
 .trace { background: #cbd9d4; }
 .field { display: grid; gap: .3rem; margin-top: 1.8rem; max-width: 36rem; }
@@ -309,6 +368,57 @@ dialog .stamp { display: flex; width: fit-content; margin-bottom: 1.6rem; }
   .tabs button { flex: 1 1 auto; padding-inline: .5rem; font-size: 1.12rem; white-space: nowrap; }
   .choices .button, .game .choices .button { font-size: 1.35rem; padding-block: .85rem .75rem; flex: 1; text-align: center; white-space: nowrap; padding-inline: .8rem; }
   .verdict { margin-top: 1rem; min-height: 5rem; }
+}
+@media screen and (max-width: 760px) {
+  .brand-bars a { grid-template-columns: minmax(0, 1fr) auto; }
+  .brand-total { order: 0; }
+  .bars { grid-column: 1 / -1; }
+  /* The table of checks becomes a list of bills. */
+  .checks, .checks tbody, .checks tr, .checks th, .checks td { display: block; }
+  .checks thead { display: none; }
+  .checks tr { background: var(--paper); padding: 1rem 1.1rem .6rem; margin-top: 1rem; }
+  .checks tbody th { font: 700 1.4rem/1.15 var(--label); border: 0; padding: 0 0 .3rem; }
+  .checks td { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; }
+  .checks td::before { content: attr(data-label); color: var(--soft); flex: none; }
+  .checks td > div { text-align: right; min-width: 0; }
+  .checks tr td:last-child { border: 0; }
+}
+@media (max-width: 500px) {
+  .bar-line { grid-template-columns: 4.1rem minmax(0, 1fr) 2.9rem; gap: .5rem; }
+  .marks i { width: .6rem; height: .6rem; margin-right: .1rem; }
+  .brand-page .button { font-size: 1.2rem; }
+}
+/* One brand on one A4 page: lists run on in a line, and the checks stay a table. */
+@media print {
+  @page { size: A4; margin: 9mm; }
+  .brand-page { background: #fff; font-size: 7.8pt; line-height: 1.28; }
+  .brand-page * { print-color-adjust: exact; }
+  .brand-page nav, .brand-page .choices, .brand-page .skip { display: none !important; }
+  .brand-page .top, .brand-page .foot { padding: 0; font-size: 7.8pt; }
+  .brand-page .wordmark { font-size: 12pt; } .brand-page .wordmark span + span { font-size: 10pt; }
+  .brand-page section { padding: 1.6mm 0; }
+  .brand-page .report-part { margin-inline: 0; border-top: 1px solid #000; }
+  .brand-page h1 { font-size: 17pt; max-width: none; } .brand-page h2 { font-size: 12pt; }
+  .brand-page h3 { font-size: 10pt; display: inline; } .brand-page .checked-count { font-size: 9pt; }
+  .brand-page h4 { font-size: 8.4pt; display: inline; } .brand-page h4::after { content: ": "; }
+  .brand-page .lead, .brand-page .small, .brand-page table, .brand-page thead th, .checks .who, .checks .shop-pages, .brand-page .report-links { font-size: 7.8pt; }
+  .brand-page .lead { margin-top: .5mm; max-width: none; } .brand-page .lead p, .brand-page .small { max-width: none; }
+  .named { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; margin-top: 1.2mm; }
+  .named-question { padding: 1.6mm 2.2mm; border: 1px solid #999; background: #fff; break-inside: avoid; }
+  .named-total { display: inline; margin-left: 2mm; } .named-total, .named-total b { font-size: 8.6pt; }
+  .named-lists { display: block; margin-top: 1mm; } .named-lists > div + div { margin-top: .6mm; }
+  .count-list, .count-list li { display: inline; padding: 0; border: 0; }
+  .count-list li:not(:last-child)::after { content: "; "; }
+  .count-list b { margin-left: 1mm; }
+  .brand-page table { margin-top: .8mm; }
+  .brand-page th, .brand-page td { padding: .3mm 1.6mm .3mm 0; }
+  .marks i { width: 1.8mm; height: 1.8mm; border-width: 1px; }
+  .checks .who, .checks .seller, .checks .shop-pages { display: inline; }
+  .checks .who::before, .checks .shop-pages::before { content: " "; }
+  .checks tr { break-inside: avoid; }
+  .made { max-width: none; columns: 2; column-gap: 6mm; margin-top: .8mm; }
+  .made li { break-inside: avoid; } .made li + li { margin-top: .4mm; }
+  .checked-count, .report-links, .checks-part p + p, #not-named:not(:empty) { margin-top: .6mm; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
