@@ -1,11 +1,11 @@
 """Turn a run into the website's data: python -m sifarish.build_site --run <id>
 
-Writes site/data.json from the answers, claims and confirmed checks. Every number on the page
-comes from this file. It works while a run is only part finished. It stops if it finds
+Writes site/data.json and site/brands.json (the brand report) from the answers, claims and
+confirmed checks. Every number on the pages comes from these files. It works while a run is only part finished. It stops if it finds
 sample data or a trial run.
 
 python -m sifarish.build_site --check
-Changes nothing. Says whether the saved site/data.json may be published.
+Changes nothing. Says whether the two saved files may be published.
 """
 
 import argparse
@@ -13,7 +13,7 @@ import json
 import sys
 from datetime import datetime, timezone
 
-from . import check, extract, settings, sources, storage
+from . import brands, check, extract, settings, sources, storage
 from .review_extraction import rank
 
 
@@ -127,28 +127,46 @@ def make_data(run_dir):
     return data
 
 
+def make_brands(run_dir, data):
+    """The brand report. It uses every question whose planned answers are all saved and read,
+    also before its products are checked, so it holds no AI price for an unchecked product."""
+    found = check.picks(run_dir)
+    ready = [q for q in data["questions"] if q["id"] in found["complete"] and q["id"] not in found["waiting"]]
+    answers = [a for a in extract.load_run_answers(run_dir)
+               if a["question_id"] in {q["id"] for q in ready} and (a["question_id"], a["source"]) in found["whole"]]
+    questions = [{key: q[key] for key in ("id", "category", "text")} for q in ready]
+    report = brands.report(run_dir.name, questions, answers, found["rows"], data["claims"], data["built_at"])
+    stop_if_sample(report, settings.SAMPLE_PATH)
+    return report
+
+
 def build(run_dir, site_dir=settings.SITE_DIR):
     data = make_data(run_dir)
+    files = {"data.json": data, "brands.json": make_brands(run_dir, data)}  # both, before one is written
     site_dir.mkdir(parents=True, exist_ok=True)
-    (site_dir / "data.json").write_text(
-        json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    for name, content in files.items():
+        (site_dir / name).write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n",
+                                     encoding="utf-8", newline="\n")
     return data
 
 
 def stop_unless_ready(runs_dir=settings.RUNS_DIR, site_dir=settings.SITE_DIR):
-    """The last check before publishing. The file must be what the saved checks give today."""
-    path = site_dir / "data.json"
-    if not path.exists():
-        sys.exit("Stopped: site/data.json is missing. Build it first.")
+    """The last check before publishing. Both files must be what the saved checks give today."""
+    for name in ("data.json", "brands.json"):
+        if not (site_dir / name).exists():
+            sys.exit(f"Stopped: site/{name} is missing. Build it first.")
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data, report = (json.loads((site_dir / name).read_text(encoding="utf-8"))
+                        for name in ("data.json", "brands.json"))
         run_dir = extract.run_folder(data["run_id"], runs_dir) if not data["sample"] else None
     except (ValueError, KeyError, TypeError):
-        sys.exit("Stopped: site/data.json cannot be read.")
+        sys.exit("Stopped: site/data.json or site/brands.json cannot be read.")
     stop_if_sample(data, settings.SAMPLE_PATH)
     fresh = make_data(run_dir)
     if {**data, "built_at": ""} != {**fresh, "built_at": ""}:
         sys.exit("Stopped: site/data.json does not match the saved answers and checks. Build it again.")
+    if report != {**make_brands(run_dir, fresh), "built_at": data["built_at"]}:
+        sys.exit("Stopped: site/brands.json does not match the saved answers and checks. Build it again.")
     return data
 
 
@@ -160,10 +178,10 @@ def main(argv=None, runs_dir=settings.RUNS_DIR, site_dir=settings.SITE_DIR):
     args = parser.parse_args(argv)
     if args.check:
         stop_unless_ready(runs_dir, site_dir)
-        print("site/data.json is real, complete and up to date.")
+        print("site/data.json and site/brands.json are real, complete and up to date.")
         return 0
     totals = build(extract.run_folder(args.run, runs_dir), site_dir)["totals"]
-    print(f"site/data.json written: {totals['questions_checked']} of {totals['questions']} "
+    print(f"site/data.json and site/brands.json written: {totals['questions_checked']} of {totals['questions']} "
           f"questions checked, {totals['claims']} claims.")
     return 0
 

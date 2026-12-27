@@ -96,6 +96,19 @@ SAMPLE_PATH = ROOT / "tests" / "sample_site.json"  # invented data, never publis
 REPO_URL = "https://github.com/Anshuman7183/Typewise-Findability-Engine"
 GAME_ROUNDS = 5
 MIN_FOR_PERCENT = 20    # no percentage for a smaller group
+MIN_CHECKS_FOR_BRAND = 5  # fewer checked products say nothing about a brand in general
+QUESTION_NAMES = {      # short names of the questions in data/questions.csv
+    "S001": "phone under ₹20,000", "S002": "camera phone under ₹30,000",
+    "S003": "student laptop under ₹50,000", "S004": "wireless earbuds under ₹2,000",
+    "S005": "smartwatch under ₹3,000", "S006": "mixer grinder under ₹4,000",
+    "S007": "air fryer under ₹5,000", "S008": "water purifier for hard water",
+    "S009": "induction cooktop under ₹3,000", "S010": "5 litre pressure cooker",
+    "S011": "1.5 ton AC under ₹40,000", "S012": "family washing machine under ₹25,000",
+    "S013": "fridge under ₹30,000", "S014": "air purifier for a bedroom in Delhi",
+    "S015": "geyser for a small bathroom", "S016": "sunscreen for oily skin under ₹500",
+    "S017": "trimmer under ₹1,500", "S018": "running shoes under ₹3,000",
+    "S019": "office backpack under ₹2,000", "S020": "cabin suitcase under ₹4,000",
+}
 SOURCES = {             # name on the page, and the model behind it
     "gemini": ("Gemini, no search", "gemini-3.5-flash-lite"),
     "gptoss": ("GPT-OSS, no search", "gpt-oss-120b"),

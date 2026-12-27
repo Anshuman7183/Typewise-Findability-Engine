@@ -111,7 +111,7 @@ def picks(run_dir):
             for q, source in sorted(whole) if q in ready
             for language in ("en", "hinglish") if (q, source, language) not in have]
     return {"rows": rows, "picked": picked, "gaps": gaps, "complete": complete,
-            "waiting": waiting}
+            "waiting": waiting, "whole": whole}
 
 
 def save_picks(run_dir, found):
