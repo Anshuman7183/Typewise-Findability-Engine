@@ -10,6 +10,9 @@ const SOURCE_WORDS = {
   "could not check": { sign: "?", words: "The search text was not saved", key: "none" },
 };
 
+// The search tool often gives "site.com - viewing lines [0 - 92] of 92" instead of a title.
+const pageTitle = (s) => (!s.title || s.title.includes(" - viewing lines [") ? "Open this page" : s.title);
+
 export function startTrace(data) {
   const area = document.getElementById("trace-area");
   const claims = data.claims.filter((c) => c.source_check);
@@ -34,7 +37,7 @@ export function startTrace(data) {
         el("div", { class: "webpage" }, el("p", { class: "webpage-bar" }, s.url ? hostOf(s.url) : "No page"),
           text(s.result === "supported" ? aiPrice(c) : "Price not found", "step-main"),
           text(`${sign} ${words}`, `step-result ${key}`),
-          s.url && el("p", {}, outside(s.url, s.title || s.url)),
+          s.url && el("p", {}, outside(s.url, pageTitle(s))),
           !s.confirmed && text("Found by code. A person has not confirmed it yet."))),
       el("li", { class: "step" }, el("h3", {}, "What the AI told the shopper"),
         el("div", { class: "tag" }, text(aiPrice(c), "step-main"), text(productName(c), "tag-product"),
@@ -51,7 +54,7 @@ export function startTrace(data) {
   area.append(
     el("div", { class: "field" }, el("label", { for: "trace-select" }, "Choose a price to follow"), select),
     steps,
-    el("p", { class: "trace-count" }, "Of ", el("b", {}, String(supported.length)),
+    supported.length > 0 && el("p", { class: "trace-count" }, "Of ", el("b", {}, String(supported.length)),
       " prices that matched the page the AI read, ", el("b", {}, String(notUsable.length)),
       " were not usable when we looked at the shop."));
   select.value = first;

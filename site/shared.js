@@ -29,7 +29,10 @@ export const day = (iso) =>
     day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata",
   });
 
-export const productName = (c) => c.product + (c.storage ? `, ${c.storage}` : "");
+// "256GBSSD+1TBHDD" is shown as "256GB SSD + 1TB HDD".
+const storageWords = (size) => size.replace(/([GT]B)(?=[A-Z])/g, "$1 ").replace(/\+/g, " + ");
+
+export const productName = (c) => c.product + (c.storage ? `, ${storageWords(c.storage)}` : "");
 
 // What the stamp says. The word and the sign carry the meaning; colour only repeats it.
 export function outcome(c) {
