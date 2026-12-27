@@ -66,13 +66,13 @@ def build_request(provider, question, env, system_message):
     return url, headers, body
 
 
-def send(url, headers, body):
+def send(url, headers, body, timeout=settings.TIMEOUT_SECONDS):
     """POST the request. Returns (status code, response headers, response text)."""
     request = urllib.request.Request(
         url, data=json.dumps(body).encode("utf-8"), headers=headers, method="POST"
     )
     try:
-        with urllib.request.urlopen(request, timeout=settings.TIMEOUT_SECONDS) as reply:
+        with urllib.request.urlopen(request, timeout=timeout) as reply:
             return reply.status, dict(reply.headers), reply.read().decode("utf-8")
     except urllib.error.HTTPError as error:
         return error.code, dict(error.headers), error.read().decode("utf-8", "replace")

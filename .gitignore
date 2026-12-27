@@ -38,3 +38,6 @@ case-studies/typewise/outputs/*
 data/runs/request_log.jsonl
 # Web page text returned by search. Kept on this computer, never published.
 data/runs/*/search_evidence.jsonl
+
+# Times of live-checker questions, for the daily limit
+backend/usage_log.jsonl
