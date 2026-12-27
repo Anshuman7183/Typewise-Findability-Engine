@@ -83,6 +83,23 @@ def test_missing_price_must_be_typed(tmp_path):
     assert saved_checks(run_dir)[0]["prices_seen"][0]["price"] == 20000
 
 
+def test_every_size_on_the_page_is_saved_when_the_name_gives_none(tmp_path):
+    """Size, weight, capacity and pack are treated like storage (docs/METHOD.md)."""
+    run_dir = make_run(tmp_path)
+    number, rows = next(iter(products(run_dir).items()))
+    note = "599 is for 100 g, 399 is for 50 g."
+    code = found.main(["--run", run_dir.name, "--number", number, "--status", "1", "--link",
+                       "https://shop.test/cream", "--seller", "Shop", "--price", "599 ; 399", "--note", note],
+                      runs_dir=run_dir.parent)
+    saved = found.load_found(run_dir)[number]
+    assert code == 0 and saved["note"] == note
+    assert saved["prices_seen"] == [{"storage": None, "price": 599}, {"storage": None, "price": 399}]
+    # Any version may match, and otherwise the nearest one is compared.
+    for ai_price, result in ((599, "matches"), (400, "matches"), (480, "differs")):
+        assert check.compare(ai_price, ai_price, None, check.SOLD, saved["prices_seen"])[0] == result
+    assert check.compare(500, 500, None, check.SOLD, saved["prices_seen"]) == ("differs", -16.5)
+
+
 def test_wrong_status_asks_the_usual_questions(tmp_path):
     run_dir = make_run(tmp_path)
     find_all(run_dir)
