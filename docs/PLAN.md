@@ -4,6 +4,18 @@
 
 The Typewise study stays unchanged as case study 1.
 
+## Order of work from 27 December 2026
+
+Nothing is merged, renamed or published until the owner says so.
+
+| Step | What | State |
+| --- | --- | --- |
+| A | **Live checker**: paste an AI's answer or ask a question, and see the facts for each product. [How it works](CHECKER.md) | Built, runs on the owner's computer |
+| B | **Brand report** | Not started |
+| C | **All 20 questions** collected and checked (stages 1 to 3 below) | 6 of 20 checked |
+| D | **Fix test** | Not started |
+| E | **Launch** (stage 4 below) | Not started |
+
 ## Stage 1: Collect (current)
 
 - 20 questions, each in English and Hinglish, asking for up to 3 models with their price.
@@ -35,5 +47,5 @@ The website is built early, with invented sample data, in `site/`. It is not pub
 
 - A bold, interactive website that opens with the main finding.
 - A visitor picks a question and sees what the AI said next to the price we found.
-- An "Ask it live" box sends the visitor's question to two models and shows where they disagree, with strict limits.
+- The live checker (step A) replaces the earlier idea of an "Ask it live" box with two models. It needs a free host before it works on the published site.
 - Rename the repository to `sifarish`, put the Typewise dashboard back online, and set up a scheduled run.

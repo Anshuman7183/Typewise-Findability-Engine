@@ -14,6 +14,8 @@ Sifarish asks AI what to buy, the way an Indian shopper would, and saves every r
 4. Claude Code, an AI assistant, found the shop pages. Many prices were typed by a person who read them on the page, and the person confirmed or corrected every result. 7 of the first 31 products were looked at again by a Claude that had seen AI answers, so those checks are marked not blind. This does not apply to the app answers, which the person copied by hand.
 5. Claude Code also read the few answers that the code could not read clearly.
 
+There is also a **live checker**: paste an AI's answer, or ask a shopping question, and see the facts for each product. It runs on your own computer for now: [docs/CHECKER.md](docs/CHECKER.md).
+
 Method and limits: [docs/METHOD.md](docs/METHOD.md). Stages: [docs/PLAN.md](docs/PLAN.md).
 
 ## Earlier work, and what we add
@@ -42,6 +44,8 @@ python -m sifarish.add_app_answer --run 2026-W52-main      # optional: copy app 
 python -m sifarish.sources --run 2026-W52-main             # did the search text say it?
 python -m sifarish.build_site --run 2026-W52-main          # make site/data.json from the checks
 python -m sifarish.show_site                               # open the website on this computer
+pip install -r backend/requirements.txt                    # once, for the live checker
+python -m backend.start                                    # the website and the live checker together
 python -m pytest                                           # tests; no internet or keys needed
 ```
 

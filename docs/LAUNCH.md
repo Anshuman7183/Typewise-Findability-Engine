@@ -1,5 +1,9 @@
 # Launch steps
 
+The launch is step E of [the plan](PLAN.md), after the live checker, the brand report, all 20 questions and the fix test. Nothing is merged, renamed or published until the owner says so.
+
+**The live checker needs its own free host.** GitHub Pages can show only the page. Without a host the page says the checker is not available, and the study still works. What to change: the end of [CHECKER.md](CHECKER.md).
+
 None of these steps has been done. Do them in this order, and stop if one fails.
 
 **Before you start**
