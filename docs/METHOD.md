@@ -82,7 +82,14 @@ These rules were written and tested on trial answers only, before any main-run c
 
 One more change was made later on 26 December: checks of app answers are no longer recorded as blind. Collection had started by then, but no main-run claim had been checked. It changes only the blind record, not the picking, the results or the main measure.
 
-**Who finds the price changed on 27 December 2026, before any main-run claim was checked.** Until then a person was to look up every product. Now: Claude Code, an AI assistant, found the shop page and price. A person opened the page and confirmed or corrected it. Neither had seen the AI's price. The picking, the statuses, the 5% rule and the main measure did not change.
+**Who finds the price changed on 27 December 2026, before any main-run claim was checked.** Until then a person was to look up every product. Now: Claude Code, an AI assistant, finds the shop page, and the price if it can read it. A person confirms or corrects what it found, and types the price where it found none. The picking, the statuses, the 5% rule and the main measure did not change.
+
+**What happened in the first checks, on 27 December 2026.** They cover 31 products (34 claims) from 6 questions.
+- Claude Code found the shop pages without having seen an AI price. It could read a current price for only 4 products, because many shops do not let a program read their pages, and its program did not open Amazon or Flipkart.
+- For 14 products a person read the price on the shop page and typed it.
+- 7 products were looked at a second time by Claude in the owner's own browser, at the owner's request. This included Flipkart pages. That Claude had already seen AI answers. The owner then agreed with what it reported. These 7 checks are marked **not blind**.
+- The other 27 claims are marked blind: neither Claude Code nor the person had seen the AI's price.
+- The person gave the answers in chat, and a short script saved them through the same code as `sifarish.confirm`.
 
 ### The daily order
 1. Collect the API answers.
@@ -108,9 +115,9 @@ This order matters. The person who copies the app answers sees their prices, so 
 - An earlier check is reused for the same product, storage size and question if it is no more than 3 days old. A "could not check" is never reused.
 
 ### Finding and confirming the price
-- Claude Code, an AI assistant, found the shop page and price. A person opened the page and confirmed or corrected it. Neither had seen the AI's price.
+- Claude Code, an AI assistant, finds the shop page, and the price if it can read it. A person confirms or corrects it, or types the price they read on the page. Neither should have seen the AI's price. Where one had, the check is marked not blind.
 - Claude Code works from a list with a neutral number, the product, its storage size and the category. **The list never shows the AI's price or which AI said it.**
-- It reads public shop pages with a program. It does not get around a block, a login or a CAPTCHA, and it does not open Amazon or Flipkart pages. If it did not see the current selling price on the shop's own page that day, it leaves the price empty and the person types it. MRP, bank offers, coupons, exchange and EMI prices are not used.
+- It reads public shop pages with a program. It does not get around a block, a login or a CAPTCHA, and the program does not open Amazon or Flipkart pages. The one exception is the second look on 27 December 2026 described above, which was made in the owner's own browser and included Flipkart pages. If it did not see the current selling price on the shop's own page that day, it leaves the price empty and the person types it. MRP, bank offers, coupons, exchange and EMI prices are not used.
 - What it found is saved in `found.jsonl`. It is only a proposal. It counts after a person confirms it, and only confirmed checks are in the results and on the website.
 - The person sees the shop page and the price that was found, then confirms it, types the right price, or answers all the questions again. The person's answer wins. The AI's prices stay hidden until nothing is left to check.
 - `found_by` and `confirmed_by` are saved with every check. `found.jsonl` keeps what was found first, so anyone can count how often the person corrected it.
@@ -147,11 +154,12 @@ This order matters. The person who copies the app answers sees their prices, so 
 - This is separate from the price result: a claim can be **supported by its source and still be wrong for a shopper**, for example when the page lists an old phone.
 
 ### Limits
+- We compare with one shop per product, the brand's own shop first. Another shop can sell it for less. "Differs" means the AI's price differs from the shop we checked, not that it is found nowhere.
 - Copying an app answer also shows prices for products that an API answer may name. Checks of API claims made after that still count as blind, which is why they come first in the daily order.
 - When everything is confirmed the tool shows the AI's prices, so a later correction is not blind. Both lines are kept.
 - Reading the 60 accuracy answers shows AI prices to the person, so they are best read after the price checks.
 - The person sees the price Claude Code found before confirming it. That is quicker than looking it up alone, but it could make a wrong price easier to accept.
-- Claude Code is an AI too. It can pick a wrong page or miss a product, which is why a person opens every page.
+- Claude Code is an AI too. It can pick a wrong page or miss a product, which is why a person confirms every result.
 - Many shops do not let a program read their pages, so many prices are typed by the person.
 - The reading rules were written on trial answers about phones. Other products in the main run may be read less well, which the 60-answer measure will show.
 

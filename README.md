@@ -11,7 +11,7 @@ Sifarish asks AI what to buy, the way an Indian shopper would, and saves every r
 1. 20 shopping questions, each in English and Hinglish: [data/questions.csv](data/questions.csv).
 2. Gemini and an open OpenAI model answer without web search. The same open model answers again with search. Some answers are also copied by hand from the ChatGPT and Gemini apps.
 3. Every raw answer is saved in `data/runs/` and never edited.
-4. Claude Code, an AI assistant, found the shop page and price. A person opened the page and confirmed or corrected it. Neither had seen the AI's price. This does not apply to the app answers, which the person copied by hand.
+4. Claude Code, an AI assistant, found the shop pages. Many prices were typed by a person who read them on the page, and the person confirmed or corrected every result. 7 of the first 31 products were looked at again by a Claude that had seen AI answers, so those checks are marked not blind. This does not apply to the app answers, which the person copied by hand.
 5. Claude Code also read the few answers that the code could not read clearly.
 
 Method and limits: [docs/METHOD.md](docs/METHOD.md). Stages: [docs/PLAN.md](docs/PLAN.md).
