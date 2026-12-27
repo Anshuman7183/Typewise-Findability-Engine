@@ -1,8 +1,13 @@
-"""Check picked claims by hand: python -m sifarish.check --run <id>
+"""The checking rules, and a way to check without help.
 
-The code picks the claims. You look each product up and type what you see. The AI's
-price and which AI said it stay hidden until your answer is saved. Nothing is opened
-or read from the web by this program. Results are added to data/checks/<id>/checks.jsonl.
+python -m sifarish.check --run <id> --list
+Prints the products that still need a shop page, each with a neutral number. It never
+prints the AI's price or which AI said it. Claude Code works from this list and saves
+what it finds with sifarish.found. You then confirm it with sifarish.confirm.
+
+python -m sifarish.check --run <id>
+You look each product up yourself and type what you see. The AI's price stays hidden until
+nothing is left to check. Results are added to data/checks/<id>/checks.jsonl.
 """
 
 import argparse
@@ -25,6 +30,7 @@ STATUSES = {
 }
 SOLD, NOT_ON_SALE, NEVER_SOLD, NO_SUCH, COULD_NOT, TOO_VAGUE = STATUSES.values()
 OBSERVATION = ("status", "links", "seller", "prices_seen", "note", "checked_at", "blind")
+WHO = ("found_by", "confirmed_by")  # added on 27 December 2026; older lines do not have them
 BRAND_SITES = {
     "samsung": "samsung.com/in", "galaxy": "samsung.com/in", "pixel": "store.google.com",
     "google": "store.google.com", "redmi": "mi.com/in", "xiaomi": "mi.com/in",
@@ -155,6 +161,7 @@ def make_record(row, observation, reused_from=None):
     keep = ("claim_id", "question_id", "product", "name", "storage", "price_low", "price_high")
     return {**{key: row[key] for key in keep},
             **{key: observation[key] for key in OBSERVATION},
+            **{key: observation.get(key) for key in WHO},
             "result": result, "difference_percent": difference, "reused_from": reused_from}
 
 
@@ -174,6 +181,56 @@ def reusable(row, saved, now):
         and now - datetime.fromisoformat(r["checked_at"]) <= timedelta(days=settings.REUSE_DAYS)
     ]
     return max(earlier, key=lambda r: r["checked_at"], default=None)
+
+
+def save_reused(path, row, saved, earlier, read_at):
+    """Fill a claim from an earlier check of the same product."""
+    read = read_at.get(row["answer_id"])
+    blind = earlier["blind"] and not (read and read <= earlier["checked_at"])
+    record = make_record(row, {**earlier, "blind": blind}, earlier["claim_id"])
+    storage.append_answer(path, record)
+    saved[row["claim_id"]] = record
+
+
+def product_number(row):
+    """A neutral number, always the same for a product in a question. A claim ID would show
+    which AI said it. Anyone can work the number out from the claim, so the two stay linked."""
+    text = "|".join([row["question_id"], row["name"], row["storage"] or ""])
+    return f"{int(rank(text)[:12], 16) % 1_000_000:06d}"
+
+
+def products_to_check(picked, saved):
+    """{number: claims of that product}, for picked claims with no check and no earlier
+    check to reuse. Two AIs that name the same product need only one look."""
+    products, now = {}, datetime.now(timezone.utc)
+    for row in picked:
+        if row["claim_id"] not in saved and not reusable(row, saved, now):
+            products.setdefault(product_number(row), []).append(row)
+    for rows in products.values():
+        if len({(r["question_id"], r["name"], r["storage"]) for r in rows}) > 1:
+            sys.exit("Two products have the same number. Change product_number.")
+    return products
+
+
+def categories(run_dir):
+    plan = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+    questions = storage.load_questions(settings.QUESTION_LISTS[plan["question_list_version"]])
+    return {q["question_id"]: q["category"] for q in questions}
+
+
+def list_products(run_dir, found_numbers, out=print):
+    """The work list for the price finder. No price, no claim ID and no source."""
+    path = extract.checks_dir(run_dir.name, run_dir.parent) / "checks.jsonl"
+    picked = picks(run_dir)
+    products = products_to_check(picked["picked"], load_checks(path))
+    category = categories(run_dir)
+    todo = {n: rows[0] for n, rows in products.items() if n not in found_numbers}
+    for number, row in sorted(todo.items()):
+        out(f"{number} | {category[row['question_id']]} | {row['product']} | "
+            f"{row['storage'] or 'no storage given'}")
+    out(f"{len(todo)} products to look up, {len(products) - len(todo)} waiting to be confirmed.")
+    if picked["waiting"]:
+        out(f"Held back until unclear answers are read: {', '.join(picked['waiting'])}")
 
 
 def bring_up_to_date(path, saved, rows):
@@ -272,7 +329,8 @@ def ask_observation(row, ask, out):
             note = asked(ask, "Note (Enter to skip): ")
         if asked(ask, "Save this? (y/n): ").lower() == "y":
             return {"status": status, "links": links, "seller": seller, "prices_seen": prices,
-                    "note": note, "checked_at": datetime.now(timezone.utc).isoformat()}
+                    "note": note, "checked_at": datetime.now(timezone.utc).isoformat(),
+                    "found_by": extract.PERSON, "confirmed_by": extract.PERSON}
         out("Not saved. Again:")
 
 
@@ -280,9 +338,19 @@ def show_result(record, row, out):
     price = f"₹{row['price_low']:,}" + (
         f" to ₹{row['price_high']:,}" if row["price_high"] != row["price_low"] else "")
     difference = record["difference_percent"]
-    out(f"Saved. {row['source']} said {price}. Result: {record['result']}"
+    out(f"\n{row['product']}: {row['source']} said {price}. Result: {record['result']}"
         + (f" ({difference:+.1f}%)" if record["result"] == "differs" else ""))
-    out(f"To correct it later: --redo {row['claim_id']}")
+    out(f"  To correct it: python -m sifarish.check --run {row['claim_id'].split('/')[0]} "
+        f"--redo {row['claim_id']}")
+
+
+def show_results_if_done(found, saved, out):
+    """The AI's prices appear only when nothing is left to check."""
+    if found["waiting"] or any(r["claim_id"] not in saved for r in found["picked"]):
+        out("The AI's prices stay hidden until everything is checked.")
+        return
+    for row in found["picked"]:
+        show_result(saved[row["claim_id"]], row, out)
 
 
 def show_product(row, out):
@@ -331,7 +399,7 @@ def check_claims(run_dir, redo=None, ask=input, out=print):
         record = make_record(row, observation)
         storage.append_answer(path, record)
         saved[row["claim_id"]] = record
-        show_result(record, row, out)
+        out("Saved.")
         last = row
 
     try:
@@ -341,21 +409,19 @@ def check_claims(run_dir, redo=None, ask=input, out=print):
                 sys.exit("There is no claim with that ID.")
             one(row)
             bring_up_to_date(path, saved, rows)
+            show_results_if_done(found, saved, out)
             return
         for row in picked:
             if row["claim_id"] in saved:
                 continue
             earlier = reusable(row, saved, datetime.now(timezone.utc))
             if earlier:
-                read = read_at.get(row["answer_id"])
-                blind = earlier["blind"] and not (read and read <= earlier["checked_at"])
-                record = make_record(row, {**earlier, "blind": blind}, earlier["claim_id"])
-                storage.append_answer(path, record)
-                saved[row["claim_id"]] = record
+                save_reused(path, row, saved, earlier, read_at)
                 out("\nOne claim filled from your earlier check of the same product.")
             else:
                 one(row)
         out("\nNothing left to check for the complete questions.")
+        show_results_if_done(found, saved, out)
     except (Stop, EOFError):
         out("\nStopped. Run the same command to continue.")
     finally:
@@ -368,8 +434,14 @@ def main(argv=None, runs_dir=settings.RUNS_DIR):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--run", required=True)
     parser.add_argument("--redo", help="claim ID to check again")
+    parser.add_argument("--list", action="store_true", help="print the products to look up")
     args = parser.parse_args(argv)
-    check_claims(extract.run_folder(args.run, runs_dir), args.redo)
+    run_dir = extract.run_folder(args.run, runs_dir)
+    if args.list:
+        from .found import load_found  # here, because found.py uses this file
+        list_products(run_dir, load_found(run_dir))
+    else:
+        check_claims(run_dir, args.redo)
     return 0
 
 

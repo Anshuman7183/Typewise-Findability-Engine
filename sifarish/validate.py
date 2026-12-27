@@ -4,7 +4,7 @@ import json
 import sys
 from collections import Counter
 
-from . import check, extract, settings, sources, storage
+from . import check, extract, found, settings, sources, storage
 
 QUESTION_COUNT = 20
 LANGUAGES = ["en", "hinglish"]
@@ -93,7 +93,7 @@ def check_checks(run_dir):
     if not folder.is_dir():
         return []
     errors, lines = [], {}
-    for name in ("claims", "extraction_review", "checks", "source_checks"):
+    for name in ("claims", "extraction_review", "found", "checks", "source_checks"):
         lines[name], bad = storage.load_answers(folder / f"{name}.jsonl")
         errors += [f"{name}.jsonl line {n} is not valid JSON" for n in bad]
     answer_ids = {a["answer_id"] for a in extract.load_run_answers(run_dir)}
@@ -105,6 +105,11 @@ def check_checks(run_dir):
     errors += [f"extraction review without a verdict: {r.get('answer_id')}"
                for r in lines["extraction_review"]
                if r.get("verdict") not in ("right", "corrected") or "correct" not in r]
+    errors += [f"extraction review by an unknown reader: {r.get('answer_id')}"
+               for r in lines["extraction_review"]
+               if r.get("reader", extract.PERSON) not in (extract.PERSON, extract.CLAUDE)]
+    errors += [f"found {r.get('number')}: {problem}" for r in lines["found"]
+               for problem in found.problems(r)]
     for r in lines["checks"]:
         where = f"check of {r.get('claim_id')}"
         try:
@@ -123,6 +128,9 @@ def check_checks(run_dir):
                 errors.append(f"{where}: needs a note")
             if not isinstance(r["blind"], bool):
                 errors.append(f"{where}: blind must be true or false")
+            if r["confirmed_by"] != extract.PERSON or r["found_by"] not in (
+                    extract.PERSON, extract.CLAUDE):
+                errors.append(f"{where}: who found and confirmed it is missing")
             if not r["checked_at"]:
                 errors.append(f"{where}: no date")
         except (KeyError, TypeError):

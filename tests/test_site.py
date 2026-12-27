@@ -42,9 +42,11 @@ def test_answers_wait_until_every_check_of_the_question_is_done(tmp_path):
     path = extract.checks_dir(run_dir.name, run_dir.parent) / "checks.jsonl"
     seen = {"status": check.SOLD, "links": ["https://shop.test"], "seller": "Shop", "note": "",
             "prices_seen": [{"storage": None, "price": 18999}], "checked_at": "2026-01-01T00:00:00+00:00",
-            "blind": True}
+            "blind": True, "found_by": "claude_code", "confirmed_by": "person"}
     for row in picked[:-1]:
         storage.append_answer(path, check.make_record(row, seen))
+    # A line that no person confirmed is not used.
+    storage.append_answer(path, check.make_record(picked[-1], {**seen, "confirmed_by": None}))
     data = build_site.build(run_dir, tmp_path / "site")
     assert len(data["claims"]) == 3 and all(q["answers"] == [] for q in data["questions"])
 

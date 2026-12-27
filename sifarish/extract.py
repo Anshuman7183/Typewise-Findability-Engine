@@ -11,6 +11,8 @@ import sys
 
 from . import claims, settings, storage
 
+PERSON, CLAUDE = "person", "claude_code"  # who read an answer or found a price
+
 
 def checks_dir(run_id, runs_dir=settings.RUNS_DIR):
     return runs_dir.parent / "checks" / run_id
@@ -61,24 +63,27 @@ def extract_run(run_dir):
 
 
 def first_read(run_dir):
-    """{answer_id: when a person first read its prices}, for the blind record."""
+    """{answer_id: when a person first read its prices}, for the blind record.
+    An answer read only by Claude Code does not count: the person has not seen it."""
     path = checks_dir(run_dir.name, run_dir.parent) / "extraction_review.jsonl"
     # An app answer was read when it was saved, because a person copied it by hand.
     times = {a["answer_id"]: a["time_utc"] for a in load_run_answers(run_dir)
              if a["source"].startswith("app_")}
     for r in storage.load_answers(path)[0]:
-        times.setdefault(r["answer_id"], r["time_utc"])
+        if r.get("reader", PERSON) == PERSON:
+            times.setdefault(r["answer_id"], r["time_utc"])
     return times
 
 
-def load_reviews(run_dir):
-    """A person's reading of an answer. The last line for an answer is the one that counts."""
+def load_reviews(run_dir, only_person=False):
+    """A reading of an answer by a person or by Claude Code. The last line for an answer counts."""
     path = checks_dir(run_dir.name, run_dir.parent) / "extraction_review.jsonl"
-    return {r["answer_id"]: r for r in storage.load_answers(path)[0]}
+    return {r["answer_id"]: r for r in storage.load_answers(path)[0]
+            if not only_person or r.get("reader", PERSON) == PERSON}
 
 
 def current_claims(run_dir):
-    """Like extract_run, but a person's reading replaces the code's."""
+    """Like extract_run, but a saved reading of an answer replaces the code's."""
     answers, rows, needs_hand = extract_run(run_dir)
     reviews = load_reviews(run_dir)
     rows = [row for row in rows if row["answer_id"] not in reviews]

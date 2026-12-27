@@ -1,6 +1,6 @@
 """Turn a run into the website's data: python -m sifarish.build_site --run <id>
 
-Writes site/data.json from the answers, claims and hand checks. Every number on the page
+Writes site/data.json from the answers, claims and confirmed checks. Every number on the page
 comes from this file. It works while a run is only part finished. It stops if it finds
 sample data or a trial run.
 
@@ -101,7 +101,9 @@ def make_data(run_dir):
         sys.exit("Stopped: this is a trial run. Trial answers are not used in results.")
     found = check.picks(run_dir)
     folder = extract.checks_dir(run_dir.name, run_dir.parent)
-    saved = check.load_checks(folder / "checks.jsonl")
+    # What Claude Code found is in found.jsonl, which is not used here. Only confirmed checks count.
+    saved = {key: r for key, r in check.load_checks(folder / "checks.jsonl").items()
+             if r.get("confirmed_by") == extract.PERSON}
     source_lines = sources.load_results(folder / "source_checks.jsonl")
     claims = [claim_for_page(r, saved[r["claim_id"]], source_lines.get(r["claim_id"]))
               for r in found["picked"] if r["claim_id"] in saved]
