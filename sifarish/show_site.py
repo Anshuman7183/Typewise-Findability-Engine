@@ -1,7 +1,8 @@
 """Open the website on this computer: python -m sifarish.show_site
 
 Shows site/data.json if it has been built, otherwise the sample data. Add --sample to see
-the sample data anyway. Ctrl+C stops it. The published site has no sample data.
+the sample data anyway. If another program uses port 8000, the next free one is taken.
+Ctrl+C stops it. The published site has no sample data.
 """
 
 import argparse
@@ -30,6 +31,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Server(http.server.ThreadingHTTPServer):
+    allow_reuse_address = False  # otherwise Windows lets two programs share one port
+
+
+def open_server(handler, port):
+    for number in range(port, port + 10):
+        try:
+            return Server(("127.0.0.1", number), handler)
+        except OSError:  # another program is using it
+            continue
+    raise SystemExit(f"Ports {port} to {port + 9} are all in use.")
+
+
 def main(argv=None, port=8000):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--sample", action="store_true", help="show the invented sample data")
@@ -37,8 +51,8 @@ def main(argv=None, port=8000):
     real = built.exists() and not parser.parse_args(argv).sample
     handler = functools.partial(Handler, directory=str(settings.SITE_DIR),
                                 data_path=built if real else settings.SAMPLE_PATH)
-    address = f"http://localhost:{port}/"
-    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
+    with open_server(handler, port) as server:
+        address = f"http://localhost:{server.server_port}/"
         print(f"{'Real data' if real else 'Sample data'}: {address}\nPress Ctrl+C to stop.")
         webbrowser.open(address)
         try:
