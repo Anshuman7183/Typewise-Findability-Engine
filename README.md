@@ -11,7 +11,8 @@ Sifarish asks AI what to buy, the way an Indian shopper would, and saves every r
 1. 20 shopping questions, each in English and Hinglish: [data/questions.csv](data/questions.csv).
 2. Gemini and an open OpenAI model answer without web search. The same open model answers again with search. Some answers are also copied by hand from the ChatGPT and Gemini apps.
 3. Every raw answer is saved in `data/runs/` and never edited.
-4. Next, prices and products are checked against brand pages.
+4. Claude Code, an AI assistant, found the shop page and price. A person opened the page and confirmed or corrected it. Neither had seen the AI's price. This does not apply to the app answers, which the person copied by hand.
+5. Claude Code also read the few answers that the code could not read clearly.
 
 Method and limits: [docs/METHOD.md](docs/METHOD.md). Stages: [docs/PLAN.md](docs/PLAN.md).
 
@@ -35,9 +36,9 @@ python -m sifarish.collect --run 2026-W52-main --dry-run   # show the plan, call
 python -m sifarish.collect --run 2026-W52-main             # ask everything that is missing
 python -m sifarish.validate                                # check the saved answers
 python -m sifarish.extract --run 2026-W52-main             # read the products and prices
-python -m sifarish.check --run 2026-W52-main               # check the API claims by hand
-python -m sifarish.add_app_answer --run 2026-W52-main      # then copy the app answers
-python -m sifarish.check --run 2026-W52-main               # again, for the app claims
+python -m sifarish.check --run 2026-W52-main --list        # products to look up, for Claude Code
+python -m sifarish.confirm --run 2026-W52-main             # confirm what Claude Code found
+python -m sifarish.add_app_answer --run 2026-W52-main      # optional: copy app answers, then repeat
 python -m sifarish.sources --run 2026-W52-main             # did the search text say it?
 python -m sifarish.build_site --run 2026-W52-main          # make site/data.json from the checks
 python -m sifarish.show_site                               # open the website on this computer

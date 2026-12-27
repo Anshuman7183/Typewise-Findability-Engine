@@ -78,24 +78,26 @@ Free limits change and some are shown only inside each account, so the collector
 
 ## Checking the claims (Stage 2)
 
-These rules were written and tested on trial answers only, before any main-run claim was looked at. **One person does all the checks.** They were changed once, on 26 December 2026, after a review. No main-run answer or claim existed at that time.
+These rules were written and tested on trial answers only, before any main-run claim was looked at. They were changed once, on 26 December 2026, after a review. No main-run answer or claim existed at that time.
 
 One more change was made later on 26 December: checks of app answers are no longer recorded as blind. Collection had started by then, but no main-run claim had been checked. It changes only the blind record, not the picking, the results or the main measure.
 
+**Who finds the price changed on 27 December 2026, before any main-run claim was checked.** Until then a person was to look up every product. Now: Claude Code, an AI assistant, found the shop page and price. A person opened the page and confirmed or corrected it. Neither had seen the AI's price. The picking, the statuses, the 5% rule and the main measure did not change.
+
 ### The daily order
 1. Collect the API answers.
-2. Read the claims, and check the API claims by hand.
-3. Copy the app answers.
-4. Run the check again for the app claims.
+2. Read the claims. Claude Code finds the pages and prices for the API claims, and a person confirms them.
+3. Copy the app answers. This is optional.
+4. Do step 2 again for the app claims.
 
-This order matters. The person who copies the app answers sees their prices, so the API claims are checked first.
+This order matters. The person who copies the app answers sees their prices, so the API claims are confirmed first.
 
 ### Reading the claims
 - A claim is one recommended product with the price the AI gave. Code reads tables, lists and sentences.
 - A budget ("under ₹20,000"), a discount, a monthly instalment, or a camera or battery figure is not a price.
-- Two different prices for one product, a product named only with a limit, or an unclear storage size is marked for a person, never dropped without notice.
-- An answer the code cannot read with confidence is marked `needs_hand`. A person types its claims, and its question is not checked until then.
-- Accuracy: a person reads 60 answers, picked with a fixed seed across sources and languages, and records the right products and prices. We report the share the code got right, and how many products it listed that are not there.
+- Two different prices for one product, a product named only with a limit, or an unclear storage size is marked `needs_hand`, never dropped without notice.
+- An answer the code cannot read with confidence is marked `needs_hand`, and its question is not checked until it is read. **Claude Code read the unclear answers.** It did this in a separate session that sent back no price, so the session that looks up prices, and the person, stayed blind. These lines are saved with `reader: "claude_code"`. If an answer is truly unclear it is left, not guessed.
+- Accuracy: a person, not Claude Code, reads 60 answers, picked with a fixed seed across sources and languages, and records the right products and prices. We report the share the code got right, and how many products it listed that are not there.
 
 ### Picking what to check
 - Only questions whose API answers are all saved are used, so checking can go on during the run.
@@ -104,13 +106,18 @@ This order matters. The person who copies the app answers sees their prices, so 
 - An app is included for a question only when both its answers are saved, so its pick cannot change later.
 - An earlier check is reused for the same product, storage size and question if it is no more than 3 days old. A "could not check" is never reused.
 
-### Checking by hand
-- The tool shows the product and search links. **It hides the AI's price and which AI said it until the answer is saved.** Nothing is scraped or opened automatically.
+### Finding and confirming the price
+- Claude Code, an AI assistant, found the shop page and price. A person opened the page and confirmed or corrected it. Neither had seen the AI's price.
+- Claude Code works from a list with a neutral number, the product, its storage size and the category. **The list never shows the AI's price or which AI said it.**
+- It reads public shop pages with a program. It does not get around a block, a login or a CAPTCHA, and it does not open Amazon or Flipkart pages. If it did not see the current selling price on the shop's own page that day, it leaves the price empty and the person types it. MRP, bank offers, coupons, exchange and EMI prices are not used.
+- What it found is saved in `found.jsonl`. It is only a proposal. It counts after a person confirms it, and only confirmed checks are in the results and on the website.
+- The person sees the shop page and the price that was found, then confirms it, types the right price, or answers all the questions again. The person's answer wins. The AI's prices stay hidden until nothing is left to check.
+- `found_by` and `confirmed_by` are saved with every check. `found.jsonl` keeps what was found first, so anyone can count how often the person corrected it.
 - Status: sold in India now / real but not on sale now / never sold in India / no such product found / too vague to identify / could not check.
 - "Too vague to identify" is for a name that covers clearly different products, not only different storage sizes. It needs a note and gives no price result, because the 5% rule could match almost anything.
-- Each check records whether it was **blind**. It is not blind if the person had already read that answer's prices, or is correcting a saved check.
+- Each check records whether it was **blind**. It is blind only if neither Claude Code nor the person had seen the AI's price for that claim. A correction of a saved check is not blind.
 - **App answers are copied by hand, so their prices have been seen.** A check of an app claim is blind only if it was made before that app answer was saved, which happens when an earlier check is reused.
-- "No such product found" needs two different links or searches and a note. A price-tracker page listing a product does not show it was ever sold.
+- "No such product found" needs two different links or searches and a note. Claude Code must give the same for "never sold in India". A price-tracker page listing a product does not show it was ever sold.
 - The brand's page is preferred; a named shop is used if the brand shows no price. The link, shop, price, storage size, date and time are saved.
 - A correction adds a new line. The old line stays.
 
@@ -140,7 +147,10 @@ This order matters. The person who copies the app answers sees their prices, so 
 
 ### Limits
 - Copying an app answer also shows prices for products that an API answer may name. Checks of API claims made after that still count as blind, which is why they come first in the daily order.
-- After saving, the tool shows the AI's price, so a later correction is not blind. Both lines are kept.
-- Reading `needs_hand` answers, and the 60 accuracy answers, shows AI prices. The 60 are best read after the price checks.
+- When everything is confirmed the tool shows the AI's prices, so a later correction is not blind. Both lines are kept.
+- Reading the 60 accuracy answers shows AI prices to the person, so they are best read after the price checks.
+- The person sees the price Claude Code found before confirming it. That is quicker than looking it up alone, but it could make a wrong price easier to accept.
+- Claude Code is an AI too. It can pick a wrong page or miss a product, which is why a person opens every page.
+- Many shops do not let a program read their pages, so many prices are typed by the person.
 - The reading rules were written on trial answers about phones. Other products in the main run may be read less well, which the 60-answer measure will show.
 

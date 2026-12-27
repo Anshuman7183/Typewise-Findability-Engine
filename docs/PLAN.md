@@ -15,9 +15,9 @@ The Typewise study stays unchanged as case study 1.
 
 Rules in full: `docs/METHOD.md`. They were written on trial answers, before any main-run claim was checked.
 
-- Code pulls out each product and price; what it cannot read is marked for a person.
+- Code pulls out each product and price; what it cannot read clearly is read by Claude Code, an AI assistant.
 - Its accuracy is measured on 60 answers read by a person.
-- Code picks one English and one Hinglish claim per source per question. One person checks each against the brand's page, Amazon.in or Flipkart, without seeing the AI's price or source.
+- Code picks one English and one Hinglish claim per source per question. Claude Code, an AI assistant, found the shop page and price. A person opened the page and confirmed or corrected it. Neither had seen the AI's price. App answers are optional, added later, and not blind.
 - Price result: **matches** (within 5%), **differs** (and by how much) or **no current price**. Product status is recorded separately.
 - Main result: **usable** claims (sold in India now, price within 5%) out of claims checked, per source.
 - Source check for search answers: **supported**, **product only**, **not in the source** (confirmed by hand) or **could not check**.
