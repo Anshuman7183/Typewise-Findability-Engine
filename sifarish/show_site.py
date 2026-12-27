@@ -1,19 +1,23 @@
 """Open the website on this computer: python -m sifarish.show_site
 
 Shows site/data.json if it has been built, otherwise the sample data. Add --sample to see
-the sample data anyway. If another program uses port 8000, the next free one is taken.
+the sample data anyway. To use the live checker on the page too, run python -m backend.start
+instead. If another program uses port 8000, the next free one is taken.
 Ctrl+C stops it. The published site has no sample data.
 """
 
 import argparse
 import functools
 import http.server
+import json
 import webbrowser
 
 from . import settings
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    checker = ""  # the live checker's address, if it was started too
+
     def __init__(self, *args, data_path, **kwargs):
         self.data_path = data_path
         super().__init__(*args, **kwargs)
@@ -22,6 +26,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if path.split("?")[0] == "/data.json":
             return str(self.data_path)
         return super().translate_path(path)
+
+    def do_GET(self):
+        if self.path.split("?")[0] != "/checker.json" or not self.checker:
+            return super().do_GET()
+        body = json.dumps({"address": self.checker}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")  # always show the newest build
@@ -44,7 +58,7 @@ def open_server(handler, port):
     raise SystemExit(f"Ports {port} to {port + 9} are all in use.")
 
 
-def main(argv=None, port=8000):
+def main(argv=None, port=8000, start_checker=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--sample", action="store_true", help="show the invented sample data")
     built = settings.SITE_DIR / "data.json"
@@ -53,6 +67,8 @@ def main(argv=None, port=8000):
                                 data_path=built if real else settings.SAMPLE_PATH)
     with open_server(handler, port) as server:
         address = f"http://localhost:{server.server_port}/"
+        if start_checker:
+            Handler.checker = start_checker(server.server_port)
         print(f"{'Real data' if real else 'Sample data'}: {address}\nPress Ctrl+C to stop.")
         webbrowser.open(address)
         try:
