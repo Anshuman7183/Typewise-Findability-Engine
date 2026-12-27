@@ -1,5 +1,6 @@
 """The live checker. Every AI answer here is invented, and nothing uses the network."""
 
+import itertools
 import json
 import logging
 import time
@@ -26,14 +27,15 @@ def groq_reply(text, reason="stop"):
 
 
 class FakeAI:
-    """Gives the replies in turn and remembers what was sent."""
+    """Gives the replies in turn and remembers what was sent. The three questions are sent at the
+    same time, so each takes its own number: no reply is given twice or left out."""
 
     def __init__(self, *replies):
-        self.replies, self.sent = list(replies), []
+        self.replies, self.sent, self.turn = list(replies), [], itertools.count()
 
     def __call__(self, url, headers, body, timeout):
         self.sent.append((url, headers, body, timeout))
-        reply = self.replies[(len(self.sent) - 1) % len(self.replies)]
+        reply = self.replies[next(self.turn) % len(self.replies)]
         if isinstance(reply, Exception):
             raise reply
         return reply
@@ -253,15 +255,18 @@ def test_no_score_is_made_up(client):
 
 # ---- Asking an AI -----------------------------------------------------------------------------
 
-def test_ask(client):
-    ai = FakeAI(groq_reply("1. **CMF Phone 1** – ₹15,999"), groq_reply("1. **CMF Phone 1** – ₹17,000"),
-                groq_reply("1. **Moto G85 (128GB)** – ₹17,999", "length"))
+@pytest.mark.parametrize("order", itertools.permutations(range(3)))  # they may arrive in any order
+def test_ask(client, order):
+    replies = [groq_reply("1. **CMF Phone 1** – ₹15,999"), groq_reply("1. **CMF Phone 1** – ₹17,000"),
+               groq_reply("1. **Moto G85 (128GB)** – ₹17,999", "length")]
+    ai = FakeAI(*[replies[i] for i in order])
     reply = client(ai).post("/api/ask", json={"question": QUESTION}).json()
     first = reply["products"][0]
     assert (first["product"], first["named_in"], first["price_low"], first["price_high"]) == (
         "CMF Phone 1", 2, 15999, 17000)
     assert first["shop_check"]["result"] == "differs"  # 17,000 is more than 5% from 16,000
-    assert len(reply["answers"]) == reply["answers_read"] == 3 and reply["answers"][2]["cut_off"] is True
+    assert len(reply["answers"]) == reply["answers_read"] == 3
+    assert ["Moto G85" in a["text"] for a in reply["answers"] if a["cut_off"]] == [True]  # only that one
     # Three separate requests, each with only the date and the question.
     assert len(ai.sent) == 3
     for _, _, body, timeout in ai.sent:
