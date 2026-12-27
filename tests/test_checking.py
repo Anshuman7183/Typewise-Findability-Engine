@@ -163,6 +163,18 @@ def test_price_and_source_stay_hidden_until_saved(tmp_path):
     assert saved_checks(run_dir) == []
 
 
+def test_extract_prints_no_price(tmp_path, capsys):
+    run_dir = make_run(tmp_path)
+    storage.append_answer(run_dir / "answers.jsonl", {
+        "provider": "gemini", "question_id": "S002", "language": "en", "repeat": 1, "status": "ok",
+        "answer_text": "1. **Acme X1 (3 Litre) / X2 (10 Litre)**\n* *Approx. Price:* ₹5,500 (3L) to ₹8,500 (10L)",
+        "time_utc": "t"})
+    extract.main(["--run", run_dir.name], runs_dir=run_dir.parent)
+    text = capsys.readouterr().out
+    assert "needs_hand 2026-W01/gemini/S002/en/r1" in text
+    assert "₹" not in text and "5,500" not in text and "Acme" not in text
+
+
 def test_stop_and_continue_and_reuse(tmp_path):
     run_dir = make_run(tmp_path)
     ask, _ = typing(*SOLD_AT, "q")

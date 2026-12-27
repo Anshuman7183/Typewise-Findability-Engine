@@ -118,8 +118,8 @@ def main(argv=None, runs_dir=settings.RUNS_DIR):
     answers, rows, needs_hand = write_claims(run_folder(args.run, runs_dir))
     print(f"{len(answers)} answers read, {len(rows)} claims, "
           f"{len(needs_hand)} answers need a person.")
-    for answer_id, reason in needs_hand.items():
-        print(f"  needs_hand {answer_id}: {reason}")
+    for answer_id in needs_hand:  # not the reason: it repeats words of the answer, so also prices
+        print(f"  needs_hand {answer_id}")
     return 0
 
 
