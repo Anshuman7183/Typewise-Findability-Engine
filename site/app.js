@@ -5,6 +5,7 @@ import { startGame } from "./game.js";
 import { startWall } from "./wall.js";
 import { startTrace } from "./trace.js";
 import { startAnswers } from "./answers.js";
+import { startChecker } from "./checker.js";
 
 function fill(data) {
   for (const node of document.querySelectorAll("[data-fill]")) {
@@ -88,6 +89,7 @@ async function start() {
   startWall(data);
   startTrace(data);
   startAnswers(data);
+  startChecker(data);
   methodBill(data);
 }
 
