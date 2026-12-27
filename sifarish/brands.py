@@ -26,7 +26,7 @@ BRANDS = {
     "Crompton": ["crompton"], "Wonderchef": ["wonderchef"], "Panasonic": ["panasonic"],
     "Morphy Richards": ["morphy richards"], "INALSA": ["inalsa"], "Pigeon": ["pigeon"],
     "Usha": ["usha"], "Orient": ["orient"], "Atomberg": ["atomberg"], "Hawkins": ["hawkins"],
-    "Lifelong": ["lifelong"], "Kenstar": ["kenstar"], "Greenchef": ["greenchef", "green chef"],
+    "Lifelong": ["lifelong"], "Kenstar": ["kenstar"], "Cadlec": ["cadlec"], "Greenchef": ["greenchef", "green chef"],
     "AGARO": ["agaro"], "V-Guard": ["v guard", "vguard"], "Maharaja Whiteline": ["maharaja whiteline"],
     "Vidiem": ["vidiem"], "iBELL": ["ibell"], "KENT": ["kent"], "Eureka Forbes": ["eureka forbes", "aquaguard"],
     "Pureit": ["pureit"], "Livpure": ["livpure"], "AO Smith": ["ao smith", "a o smith"],

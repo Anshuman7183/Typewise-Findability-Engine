@@ -98,7 +98,7 @@ def test_questions_are_never_added_together():
 @pytest.mark.parametrize("product, brand", [
     ("Moto G85", "Motorola"), ("Motorola Edge 50", "Motorola"), ("Redmi Note 14", "Xiaomi"),
     ("Xiaomi Redmi Note 14", "Xiaomi"), ("Google Pixel 8a", "Google"), ("Pixel 8a", "Google"),
-    ("Butter Fly Jet", "Butterfly"), ("Butterfly Jet", "Butterfly"), ("Poco X6", "POCO"), ("Xiaomi Poco X6", "POCO"),
+    ("Butter Fly Jet", "Butterfly"), ("Cadlec BlendCraft 750 W Mixer Grinder", "Cadlec"), ("Butterfly Jet", "Butterfly"), ("Poco X6", "POCO"), ("Xiaomi Poco X6", "POCO"),
     ("iQOO Z9", "iQOO"), ("CMF Phone 1", "CMF"), ("CMF by Nothing Phone 1", "CMF"), ("Nothing Phone (2a)", "Nothing"),
     ("Dot & Key Sunscreen", "Dot & Key"), ("Galaxy M35", "Samsung"), ("Unknown Thing 5", None), ("Motorway 5", None)])
 def test_joined_names(product, brand):
