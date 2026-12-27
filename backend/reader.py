@@ -4,9 +4,11 @@ Reading, comparing and naming are done by the study's own code in `sifarish`. Th
 tidies pasted text first, and puts the facts together.
 """
 
+import json
 import re
 
-from sifarish import build_site, check, claims, extract, settings, storage
+from sifarish import brands, build_site, check, claims, extract, settings, storage
+from sifarish.brands import same_name
 
 LONGEST_LINE = 600
 TAG = re.compile(r"</?(?!br\b)[a-zA-Z][^<>]{0,300}>")
@@ -121,12 +123,6 @@ def tidy(text):
                 line = f"- **{name}** - {start}" if name else line
             lines.append(line)
     return "\n".join(lines)
-
-
-def same_name(name):
-    """Two spellings of one product: "750 watt" and "750w", "samsung galaxy" and "galaxy"."""
-    name = re.sub(r"\b(\d+) ?(?:watts?|w)\b", r"\1w", name)
-    return re.sub(r"^(?:samsung (?=galaxy)|google (?=pixel)|motorola (?=moto\b))", "", name)
 
 
 # ---- Reading one answer --------------------------------------------------------------------
@@ -257,7 +253,13 @@ def name_is(product, saved):
     return "not sure"
 
 
-def facts(readings, saved):
+def load_study(site_dir=settings.SITE_DIR):
+    """Every model named in the study's answers, from the brand report. Empty if there is none."""
+    path = site_dir / "brands.json"
+    return brands.models_named(json.loads(path.read_text(encoding="utf-8"))) if path.exists() else {}
+
+
+def facts(readings, saved, study):
     """One entry per product and storage size, over one or more readings of answers."""
     products = {}
     for p in sorted((p for r in readings for p in r["products"]), key=lambda p: not p["price"]):
@@ -281,6 +283,7 @@ def facts(readings, saved):
             "named_in": sum(any(q["name"] == p["name"] for q in r["products"]) for r in readings),
             "name_is": name_is(p, saved),
             "shop_check": shop_check(p, prices, saved),
+            "in_study": study.get(brands.model_key(p["product"]), []),  # the exact model only
             "search_links": [{"label": label, "url": url}
                              for label, url in check.search_links(p["product"])],
         })

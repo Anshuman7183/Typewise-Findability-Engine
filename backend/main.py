@@ -46,10 +46,10 @@ def problem(status, code, message):
     return JSONResponse({"error": code, "message": message}, status)
 
 
-def result(given, saved, **more):
+def result(given, saved, named, **more):
     readings = [reader.read(a["text"]) for a in given]
     notes = dict.fromkeys(note for r in readings for note in r["notes"])
-    return {"answers_read": len(given), "products": reader.facts(readings, saved),
+    return {"answers_read": len(given), "products": reader.facts(readings, saved, named),
             "notes": list(notes), **more}
 
 
@@ -70,6 +70,7 @@ def create_app(origins, env=None, send=providers.send, limits=None, site_dir=stu
     env = collect.read_env(study.ENV_PATH) if env is None else env
     limits = limits or Limits()
     saved = reader.load_shop_checks(runs_dir)
+    named = reader.load_study(site_dir)
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
@@ -106,7 +107,7 @@ def create_app(origins, env=None, send=providers.send, limits=None, site_dir=stu
             return problem(422, "empty", "Paste an AI's answer first.")
         if len(body.text) > settings.MAX_ANSWER_CHARS:
             return problem(413, "too long", f"Please paste at most {settings.MAX_ANSWER_CHARS:,} characters.")
-        return result([{"text": body.text}], saved)
+        return result([{"text": body.text}], saved, named)
 
     @app.post("/api/ask")
     def ask_question(body: Question, request: Request):
@@ -126,7 +127,7 @@ def create_app(origins, env=None, send=providers.send, limits=None, site_dir=stu
         except ask.NoAnswer as none:
             limits.give_back(visitor)
             return problem(STATUS_CODES[none.code], none.code, MESSAGES[none.code])
-        return result(answers, saved, question=question, answers=answers, ai=settings.AI_LABEL,
+        return result(answers, saved, named, question=question, answers=answers, ai=settings.AI_LABEL,
                       asked=settings.ANSWERS_PER_QUESTION, left_today=limits.left_today())
 
     @app.get("/api/example")
@@ -135,7 +136,7 @@ def create_app(origins, env=None, send=providers.send, limits=None, site_dir=stu
             question, answers, ai = study_example(site_dir)
         except (OSError, ValueError, KeyError, StopIteration):
             return problem(404, "no example", "There is no saved example yet.")
-        return result(answers, saved, question=question, ai=ai, asked=len(answers),
+        return result(answers, saved, named, question=question, ai=ai, asked=len(answers),
                       answers=[{"text": a["text"], "cut_off": False} for a in answers],
                       saved_on=answers[0]["time_utc"])
 

@@ -128,7 +128,7 @@ def test_other_figures_and_parts_are_not_products(client, text):
 
 def test_a_missed_price_joins_the_tag_of_the_same_product():
     readings = [reader.read(t) for t in (f"₹15,000–₹20,000: {M35}", f"- {M35} (128GB) – ₹14,999", f"Buy {M35}.")]
-    product, = reader.facts(readings, [])
+    product, = reader.facts(readings, [], {})
     assert (product["storage"], product["named_in"], product["price_low"], product["unread"]) == ("128GB", 3, 14999, 1)
 
 
@@ -204,6 +204,23 @@ def test_shop_check_and_name(client):
     assert product["name_is"] == "exact"
     far, = paste(client(), "- CMF Phone 1 – ₹12,000")["products"]
     assert far["shop_check"]["result"] == "differs" and far["shop_check"]["difference_percent"] == -25.0
+
+
+def test_named_in_our_study_for_the_exact_model_only():
+    study_file = {"moto g85": [{"question": "phone under ₹20,000", "named": 2, "answers": 14}]}
+    read = lambda text: [bool(p["in_study"]) for p in reader.facts([reader.read(text)], [], study_file)]
+    assert read("- Moto G85 5G (128GB) – ₹17,000") == read("- Motorola Moto G85 – ₹17,000") == [True]
+    assert read("- Moto G85 Pro – ₹17,000\n- Moto G8 – ₹9,000\n- Moto G85 4G – ₹15,000") == [False] * 3
+
+
+def test_study_counts_come_from_the_brand_report(client, tmp_path):
+    assert paste(client(), "- CMF Phone 1 – ₹15,999")["products"][0]["in_study"] == []  # no report built yet
+    report = {"questions": [{"id": "S001", "name": "phone under ₹20,000", "answers": {"total": 14}, "unrecognised": []}],
+              "brands": [{"questions": [{"id": "S001", "models": [{"key": "cmf phone 1", "total": 5}]}]}]}
+    (tmp_path / "site").mkdir()
+    (tmp_path / "site" / "brands.json").write_text(json.dumps(report), encoding="utf-8")
+    assert paste(client(), "- CMF Phone 1 – ₹15,999")["products"][0]["in_study"] == [
+        {"question": "phone under ₹20,000", "named": 5, "answers": 14}]
 
 
 def test_only_the_same_size_and_only_confirmed_checks_are_used(client):
