@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from backend import ask, main, reader, settings
 from backend.limits import Limits
-from sifarish import check, claims, providers, storage
+from sifarish import check, claims, extract, providers, storage
 from sifarish import settings as study
 
 SITE = "http://site.test"
@@ -92,12 +92,52 @@ def test_paste_is_read(client, text, expected):
     assert found(answer) == expected and answer["notes"] == []
 
 
+M35, NOTE, NORD = "Samsung Galaxy M35 5G", "Redmi Note 14 5G", "OnePlus Nord CE4 Lite"
+
+
+@pytest.mark.parametrize("text, expected", [
+    (f"I'd go with the {M35} (₹14,999–₹16,999) or the {NOTE} (~₹17k). If you can stretch, {NORD} at 19,999.",
+     [(M35, 14999), (NOTE, 17000), (NORD, 19999)]),
+    (f"₹14,999: {M35}", [(M35, 14999)]),
+    (f"- **₹14,999** - {M35}\n- ₹17,999 – {NOTE}", [(M35, 14999), (NOTE, 17999)]),
+    (f"₹14,999\n{M35}\n₹17,999\n{NOTE}", [(M35, 14999), (NOTE, 17999)]),  # each price above its product
+    ("boAt Airdopes 141 at 1999, Noise Buds VS104 (1,299)", [("boAt Airdopes 141", 1999), ("Noise Buds VS104", 1299)]),
+    ("HP Pavilion 14 at 45k", [("HP Pavilion 14", 45000)]),
+    # Not clear, so the name is shown without a price.
+    (f"₹15,000–₹20,000: {M35}", [(M35, None)]),
+    (f"₹14,999: {M35}, {NOTE}", [(M35, None), (NOTE, None)]),
+    (f"Take {NORD} 19,999 or CMF Phone 1 for ₹15,999.", [("CMF Phone 1", 15999), (NORD, None)]),
+    (f"CMF Phone 1 – ₹15,999. The {M35} is under 20,000.", [("CMF Phone 1", 15999), (M35, None)]),
+    ("Redmi Note 14 – ₹17,999, or stretch to the Redmi Note 14 Pro", [("Redmi Note 14", 17999), ("Redmi Note 14 Pro", None)]),
+    ("CMF Phone 1 – ₹15,999. Also see Pigeon Healthifry 2,999", [("CMF Phone 1", 15999), ("Pigeon Healthifry", None)]),
+])
+def test_no_product_disappears(client, text, expected):
+    products = paste(client(), text)["products"]
+    assert [(p["product"], p["price_low"]) for p in products] == expected
+    assert [p["unread"] for p in products] == [int(price is None) for _, price in expected]
+
+
+@pytest.mark.parametrize("text", [
+    "CMF Phone 1 – ₹15,999, best of 2026 with 5,000 mAh, 4k video and a Sony IMX882 sensor.",
+    "CMF Phone 1 – ₹15,999. Samsung Exynos 1380 is slower. The CMF Phone 1 has 12,000 reviews.",
+    "| Model | Price |\n|---|---|\n| CMF Phone 1 (Dimensity 7300) | ₹15,999 |\n\nThe CMF Phone 1 wins."])
+def test_other_figures_and_parts_are_not_products(client, text):
+    product, = paste(client(), text)["products"]
+    assert (product["price_low"], product["unread"], product["two_prices"]) == (15999, 0, False)
+
+
+def test_a_missed_price_joins_the_tag_of_the_same_product():
+    readings = [reader.read(t) for t in (f"₹15,000–₹20,000: {M35}", f"- {M35} (128GB) – ₹14,999", f"Buy {M35}.")]
+    product, = reader.facts(readings, [])
+    assert (product["storage"], product["named_in"], product["price_low"], product["unread"]) == ("128GB", 3, 14999, 1)
+
+
 def test_no_price(client):
     answer = paste(client(), "I would take the CMF Phone 1 or the Moto G85. Both are good.")
     assert found(answer) == [("CMF Phone 1", None, None), ("Moto G85", None, None)]
     assert answer["products"][0]["prices"] == []
     only_budget = paste(client(), "Your budget of ₹20,000 is fine. The CMF Phone 1 fits under ₹20,000.")
-    assert [p["price_low"] for p in only_budget["products"]] == [None]
+    assert [(p["price_low"], p["unread"]) for p in only_budget["products"]] == [(None, 0)]
     assert paste(client(), "Hello, how are you?")["products"] == []
 
 
@@ -124,7 +164,8 @@ def test_html_and_instructions_stay_text(client):
 
 
 @pytest.mark.parametrize("piece", [" ", "123 ", "₹1,000 - ", "**", "|", "1GB+", "Redmi A1 ", "₹ ", "<a", "\t",
-                                   "- Redmi A1 – ₹1,000\n", "Price: ₹1\n"])
+                                   "- Redmi A1 – ₹1,000\n", "Price: ₹1\n",
+                                   "Redmi A1 at at at at ", " at:", "Redmi A1 at 1,999 ", "₹1,000\nRedmi A1\n"])
 def test_the_longest_text_is_read_quickly(client, piece):
     text = "x" + (piece * settings.MAX_ANSWER_CHARS)[:settings.MAX_ANSWER_CHARS - 1]
     start = time.perf_counter()
@@ -140,8 +181,14 @@ def test_too_long_and_empty(client):
     assert client().post("/api/ask", json={"question": QUESTION + "a" * 400}).status_code == 413
 
 
-def test_tidying_changes_nothing_for_the_study():
-    """The study's published answers are read the same with and without the tidying."""
+def test_the_study_is_read_as_before():
+    """The study's own reader still gives the claims saved in Git, and the tidying for visitors
+    changes nothing in how the published answers are read."""
+    for folder in sorted((study.RUNS_DIR.parent / "checks").iterdir()):
+        _, rows, needs_hand = extract.extract_run(study.RUNS_DIR / folder.name)
+        saved = [json.loads(line) for line in (folder / "claims.jsonl").read_text(encoding="utf-8").splitlines()]
+        assert [r for r in saved if "claim_id" in r] == rows and len(rows) > 0
+        assert {r["answer_id"]: r["needs_hand"] for r in saved if "needs_hand" in r} == needs_hand
     data = json.loads((study.SITE_DIR / "data.json").read_text(encoding="utf-8"))
     texts = [a["text"] for q in data["questions"] for a in q["answers"]]
     assert texts and all(claims.read_answer(t) == claims.read_answer(reader.tidy(t)) for t in texts)

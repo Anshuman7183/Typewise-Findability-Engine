@@ -112,6 +112,8 @@ textarea { margin-top: .4rem; resize: vertical; }
 .check-summary { font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--label); max-width: 52rem; }
 .check-about { margin-top: .6rem; max-width: 46rem; overflow-wrap: anywhere; }
 .check-notes { margin-top: .6rem; padding-left: 1.2rem; max-width: 46rem; overflow-wrap: anywhere; }
+.whole-answer { position: sticky; top: 0; z-index: 3; width: fit-content; max-width: 100%; margin-top: 1rem; padding: .5rem .9rem .4rem; background: var(--ink); color: #fff; font: 700 1.35rem/1.25 var(--label); }
+.whole-answer:empty { display: none; }
 .checked { list-style: none; padding: 0; margin-top: 2.2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 3rem 2rem; align-items: start; }
 .checked > li { position: relative; min-width: 0; }
 .checked > li::before { content: ""; position: absolute; left: calc(50% - 1px); top: -1.2rem; width: 2px; height: 3.4rem; background: var(--ink); z-index: 1; }

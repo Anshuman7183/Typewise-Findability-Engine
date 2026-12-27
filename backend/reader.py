@@ -11,6 +11,18 @@ from sifarish import build_site, check, claims, extract, settings, storage
 LONGEST_LINE = 600
 TAG = re.compile(r"</?(?!br\b)[a-zA-Z][^<>]{0,300}>")
 
+# A price without a rupee sign, right after a product's name: "at 19,999", "(~17k)", "- 19999".
+# Short figures ("4k", "1080p"), units ("5,000 mAh") and years are not taken as prices.
+BARE_PRICE = re.compile(
+    r"(?:[ ,]{0,2}(?:\b(?:priced|price|costs?|mrp|at|for|is|around|about|approx\.?|lagbhag|only|just|ka|ki|hai)\b"
+    r"|[@:(~≈=]|-(?= ))){1,4} ?"
+    rf"(?P<figure>\d{{1,2}},(?:\d{{2}},)?\d{{3}}|\d{{2,3}}(?:\.\d)?k|\d{{4,6}})(?![\w,.]*\d)(?!\w)(?![ -]*{claims.UNIT})", re.I)
+YEAR = re.compile(r"20[2-3]\d")
+FIGURES = re.compile(r"(?<![\w.])\d{1,2},(?:\d{2},)?\d{3}(?!\d)|(?<![\w.])\d{2,3}k\b", re.I)
+# Brand names are also used for parts and software: "Samsung Exynos 1380", "Sony IMX882".
+NOT_A_PRODUCT = re.compile(
+    r"\b(?:exynos|isocell|tensor|imx\w*|lyt\w*|gn\d|hp\d|jn\d|os|ui|ai|sensors?|chip|processor|warranty|service|cancell?(?:ation|ing))\b", re.I)
+
 
 # ---- Tidying pasted text -------------------------------------------------------------------
 
@@ -38,16 +50,69 @@ def name_above(lines):
     return None
 
 
+def with_rupee_signs(line):
+    """"OnePlus Nord CE4 Lite at 19,999" -> "... at ₹19,999", only right after a known product."""
+    done, start = "", 0
+    for match in BARE_PRICE.finditer(line):
+        figure = match.group("figure")
+        before = re.sub(r"(?:\s*\([^()]*\)|(?<=\d)/\w+)\s*$", "", line[start:match.start()].replace("*", ""))
+        named = claims.brand_names(before)
+        if (named and claims.clean_name(before).endswith(claims.clean_name(named[-1]))
+                and not YEAR.fullmatch(figure)):
+            done += line[start:match.start("figure")] + "₹" + figure
+            start = match.end()
+    return done + line[start:]
+
+
+def price_first(line):
+    """"₹14,999: Samsung Galaxy M35 5G" -> the name first, if it is one price and one product."""
+    amounts = claims.amounts_in(line)
+    if len(amounts) != 1 or not amounts[0][4] or amounts[0][2] != amounts[0][3]:
+        return line
+    start, end = amounts[0][:2]
+    rest = re.match(r"[\s*]*(?::|-|=|for(?: the| an?)?\b)[\s*]*(.+)", line[end:])
+    if not rest or re.search(r"\w", claims.LIST_START.sub("", line[:start])):
+        return line
+    rest = rest.group(1).replace("*", "")
+    named = claims.brand_names(rest)
+    if len(named) != 1 or not claims.tidy_name(rest).startswith(named[0]):
+        return line
+    return f"- **{named[0]}** ({claims.storage_of(rest) or 'no size'}) - {line[start:end].strip('* ')}"
+
+
+def prices_above(lines):
+    """A list copied with each price above its product. Only if every price is followed by one."""
+    kinds = []
+    for number, line in enumerate(lines):
+        if len(line) > 200:  # a price or a name is short
+            continue
+        amounts, bare = claims.amounts_in(line), line.replace("*", "").strip()
+        if len(amounts) == 1 and amounts[0][4] and not re.search(r"[A-Za-z]{3}", bare):
+            kinds.append(("price", number))
+        elif not amounts and claims.looks_like_name(bare) and re.match(claims.BRAND, bare):
+            kinds.append(("name", number))
+    if len(kinds) % 2 or any(kind != ("price", "name")[i % 2] for i, (kind, _) in enumerate(kinds)):
+        return lines
+    lines = list(lines)
+    for (_, price), (_, name) in zip(kinds[::2], kinds[1::2]):
+        lines[name] = f"- **{lines[name].replace('*', '').strip()}** - {lines[price].strip('* ')}"
+        lines[price] = ""
+    return lines
+
+
 def tidy(text):
     """Text copied from an app loses its Markdown. Tables arrive with tabs, and a "Price:" line
-    is no longer tied to the product above it. This puts both back."""
+    is no longer tied to the product above it. This puts both back. It also makes a price
+    readable that has no rupee sign or stands before its product."""
     lines = []
-    for raw in TAG.sub(" ", claims.plain(text)).splitlines():
+    for raw in prices_above(TAG.sub(" ", claims.plain(text)).splitlines()):
         if raw.strip().count("\t"):
             lines.append("| " + " | ".join(re.sub(r"\s+", " ", c).strip()[:200]
                                            for c in raw.strip().split("\t")[:12]) + " |")
             continue
         for line in shorter(raw):
+            if not line.strip().startswith("|"):
+                line = price_first(with_rupee_signs(line))
             start = re.sub(r"^[\s*]+", "", line)
             prices = claims.prices_in(start)
             if (prices and not re.match(r"\s|[-*•] ", line)
@@ -66,6 +131,9 @@ def same_name(name):
 
 # ---- Reading one answer --------------------------------------------------------------------
 
+SHOWN = ("two models share one price", "table row with no price")
+
+
 def in_words(reason):
     """Why something was left out, for a visitor."""
     kind, _, detail = reason.partition(": ")
@@ -74,6 +142,40 @@ def in_words(reason):
     if kind == "table row with no price":
         return f"No price is given for: {detail}"
     return "Part of this answer was not clear to our code, so a product or price may be missing."
+
+
+def core(name):
+    """A name without words that only follow it in a sentence: "cmf phone 1 best" -> "cmf phone 1"."""
+    words = same_name(name).split()
+    while len(words) > 1 and not (re.search(r"\d", words[-1]) or words[-1] in claims.MODEL_WORDS):
+        words.pop()
+    return " ".join(words)
+
+
+def keys(product):
+    """Every way a listed product may be named again: "HL7756/01 (750 W)" is also "HL7756"."""
+    parts = [product, re.split(r"[(/]", product)[0], *re.findall(r"\(([^()]*)\)", product)]
+    return {core(claims.clean_name(p)) for p in parts if claims.clean_name(p)}
+
+
+def without_price(text, products, notes):
+    """Products named in the text that have no price in our reading, so that none disappears
+    without a word. We can recognise only a known brand, with a model number or with a figure
+    right after the name."""
+    seen = set().union(*(keys(p["product"]) for p in products))
+    # Notes that already show the product's name to the visitor.
+    noted = claims.clean_name(" ".join(n for n in notes if n.startswith(SHOWN)))
+    flat = FIGURES.sub(" ¤ ", claims.PRICE.sub(" ¤ ", text.replace("*", "").replace("|", " , ")))
+    missing = []
+    for name in claims.brand_names(flat):
+        key = core(claims.clean_name(name))
+        if key in seen or key in noted or NOT_A_PRODUCT.search(name) or claims.is_two_models(name):
+            continue
+        if re.search(r"\d", key) or re.search(re.escape(name) + r"[\s(:@~=-]*¤", flat):
+            seen.add(key)
+            missing.append({"product": name, "name": same_name(claims.clean_name(name)), "storage": None,
+                            "price": None, "two_prices": False})
+    return missing
 
 
 def read(text):
@@ -87,11 +189,11 @@ def read(text):
         # The answer contradicts itself. The study gives such an answer to a person to read.
         "two_prices": any(r.startswith("two prices") and c["product"][:40] in r for r in reasons),
     } for c in found]
-    if not found:  # an answer that names products and gives no price
-        for name in dict.fromkeys(claims.brand_names(re.sub(r"\*+", "", text))):
-            if re.search(r"\d", name) and not claims.is_two_models(name):
-                products.append({"product": name, "name": same_name(claims.clean_name(name)),
-                                 "storage": None, "price": None, "two_prices": False})
+    missing = without_price(text, products, reasons)
+    # If the answer gives prices, we may have missed this one. If it gives none, there is none.
+    has_prices = bool(found) or any(claims.prices_in(x) or FIGURES.search(claims.PRICE.sub(" ", x)) for x in text.splitlines())
+    products += [{**p, "unread": has_prices} for p in missing]
+    if missing and not found:
         reasons = [r for r in reasons if r != "no product with a price was found"]
     # Two prices for a listed product are shown at the product, so they need no note.
     reasons = [r for r in reasons if not (r.startswith("two prices") and any(
@@ -158,12 +260,16 @@ def name_is(product, saved):
 def facts(readings, saved):
     """One entry per product and storage size, over one or more readings of answers."""
     products = {}
-    for reading in readings:
-        for p in reading["products"]:
-            entry = products.setdefault((p["name"], p["storage"]), {**p, "prices": []})
+    for p in sorted((p for r in readings for p in r["products"]), key=lambda p: not p["price"]):
+        # Without a price there is no size either, so it belongs to a tag of the same name.
+        same = next((e for (name, _), e in products.items() if name == p["name"]), None)
+        entry = same if same and not p["price"] else products.setdefault(
+            (p["name"], p["storage"]), {**p, "prices": [], "unread": 0})
+        if p["price"]:
+            entry["prices"].append(p["price"])
             entry["two_prices"] = entry["two_prices"] or p["two_prices"]
-            if p["price"]:
-                entry["prices"].append(p["price"])
+        else:
+            entry["unread"] += p["unread"]
     result = []
     for p in products.values():
         prices = p["prices"]
@@ -171,7 +277,7 @@ def facts(readings, saved):
             "product": p["product"], "storage": p["storage"], "prices": prices,
             "price_low": min((low for low, _ in prices), default=None),
             "price_high": max((high for _, high in prices), default=None),
-            "two_prices": p["two_prices"],
+            "two_prices": p["two_prices"], "unread": p["unread"],  # answers whose price we missed
             "named_in": sum(any(q["name"] == p["name"] for q in r["products"]) for r in readings),
             "name_is": name_is(p, saved),
             "shop_check": shop_check(p, prices, saved),

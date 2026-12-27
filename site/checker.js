@@ -129,16 +129,13 @@ export function startChecker(data) {
     const n = products.length;
     const checked = products.filter((p) => p.shop_check);
     const days = [...new Set(checked.map((p) => shortDay(p.shop_check.checked_at)))];
-    const look = n - checked.length;
-    return [`${many(n, "product", "products")} found.`,
-      checked.length ? `${many(checked.length, "was", "were")} checked by us on ${days.join(" and ")}.`
-        : `We have not checked ${n === 1 ? "it" : "any of them"}.`,
-      look ? `${many(look, "needs", "need")} a look at the shop.` : ""].join(" ");
+    const them = n === 1 ? "it" : checked.length === n ? "all of them" : `${checked.length} of them`;
+    return `${many(n, "product", "products")} found. ` + (checked.length
+      ? `We checked ${them} on ${days.join(" and ")}.` : `We have not checked ${n === 1 ? "it" : "them"} yet.`);
   }
 
   function shopFact(p) {
     const c = p.shop_check;
-    if (!c) return ["We have not checked this product in a shop."];
     const when = `${day(c.checked_at)} (${age(c.checked_at)})`;
     const page = c.links.length ? [" ", outside(c.links[0], "Page we used")] : [];
     if (!c.seen) {
@@ -161,20 +158,23 @@ export function startChecker(data) {
     const names = {
       exact: "Exact name: it was clear enough for us to look up.",
       "too vague": "Too vague: this name covers different products.",
-      "not sure": "Not sure if the name is exact. Look for the same model at the shop.",
     };
+    // One line when we have not checked it.
+    const unchecked = p.name_is === "too vague" ? `${names[p.name_is]} We have not checked it.`
+      : "We have not checked this one. Make sure the shop shows the same model.";
     return el("ul", { class: "facts" },
       found.answers && el("li", {}, `${p.named_in} of ${found.answers_read} answers named this model.`),
       p.two_prices && el("li", {}, "An answer gives more than one price for it. This is the first."),
-      el("li", {}, names[p.name_is]),
-      el("li", {}, shopFact(p)));
+      p.prices.length > 0 && p.unread > 0 && el("li", {}, `We could not read its price in ${many(p.unread, "answer", "answers")}.`),
+      p.shop_check ? [names[p.name_is] && el("li", {}, names[p.name_is]), el("li", {}, shopFact(p))]
+        : el("li", {}, unchecked));
   }
 
-  function askShop(p, place) {
+  function askShop(p, place, compared) {
     const box = el("div", { class: "ask-shop" }, el("h4", {}, "What does the shop say?"),
       el("p", { class: "shop-links" }, p.search_links.map((l) => outside(l.url, l.label))));
     if (!p.prices.length) {
-      box.append(el("p", { class: "small" }, "The AI gave no price, so there is nothing to compare."));
+      box.append(el("p", { class: "small" }, `${p.unread ? "We could not read its price" : "The AI gave no price"}, so there is nothing to compare.`));
       return box;
     }
     const id = `seen-${Math.random().toString(36).slice(2)}`;
@@ -188,10 +188,12 @@ export function startChecker(data) {
         const seen = /^\d{1,8}(\.\d+)?$/.test(text) ? Number(text) : 0;
         if (!seen) {
           place.replaceChildren();
+          compared(null);
           note.textContent = "Type the price as a number, for example 17,999.";
           return;
         }
         const r = compare(p.prices, seen, data.rules.match_percent);
+        compared(r.matches);
         const words = inWords(r.percent, p.prices.length > 1, p.price_low !== p.price_high);
         place.replaceChildren(el("div", { class: `stamp ${r.matches ? "match" : "differ"}` },
           el("span", { class: "stamp-word" }, r.matches ? "✓ Matches" : "≠ Differs"),
@@ -204,9 +206,9 @@ export function startChecker(data) {
     return box;
   }
 
-  function product(p, found) {
+  function product(p, found, compared) {
     const place = el("div", {});
-    const price = !p.prices.length ? el("p", { class: "tag-price missing" }, "No price given")
+    const price = !p.prices.length ? el("p", { class: "tag-price missing" }, p.unread ? "We could not read its price" : "No price given")
       : el("p", { class: "tag-price" + (p.price_low === p.price_high ? "" : " range") },
         p.price_low === p.price_high ? rupees(p.price_low) : `${rupees(p.price_low)} to ${rupees(p.price_high)}`);
     const label = !p.prices.length ? null : p.price_low === p.price_high ? "at this price"
@@ -217,17 +219,36 @@ export function startChecker(data) {
           el("h3", { class: "tag-product" }, productName(p))),
         el("div", {}, label && el("p", { class: "tag-label" }, label), price),
         place),
-      facts(p, found), askShop(p, place));
+      facts(p, found), askShop(p, place, compared));
+  }
+
+  // One line for the whole answer, above the tags. It counts only what the visitor compared.
+  function wholeAnswer(products) {
+    const line = el("p", { class: "whole-answer", role: "status" });
+    const results = new Map(); // product -> true (matches) or false (differs)
+    const withPrice = products.filter((p) => p.prices.length).length;
+    const compared = (p, matches) => {
+      if (matches === null) results.delete(p);
+      else results.set(p, matches);
+      const match = [...results.values()].filter(Boolean).length, differ = results.size - match;
+      const without = products.length - withPrice;
+      line.textContent = !results.size ? "" : `${results.size} of ${withPrice} compared: ` + [
+        match && many(match, "matches", "match"), differ && many(differ, "differs", "differ"),
+      ].filter(Boolean).join(", ") + "." + (without ? ` ${many(without, "product has", "products have")} no price to compare.` : "");
+    };
+    return { line, compared };
   }
 
   function show(found, about) {
+    const { line, compared } = wholeAnswer(found.products);
     const heading = el("h2", { class: "check-summary", tabindex: "-1" }, found.products.length
       ? summary(found.products) : "We found no product in this text.");
     results.replaceChildren(heading, ...about.map((text) => el("p", { class: "check-about" }, text)),
       found.products.length ? "" : el("p", { class: "check-about" },
         "Our code looks for a product name with a price in rupees, or a known brand with a model number."),
       found.notes.length ? el("ul", { class: "check-notes" }, found.notes.map((n) => el("li", {}, n))) : "",
-      el("ul", { class: "checked" }, found.products.map((p) => product(p, found))));
+      line,
+      el("ul", { class: "checked" }, found.products.map((p) => product(p, found, (matches) => compared(p, matches)))));
     if (found.answers) {
       results.append(el("div", { class: "ai-answers" }, el("h3", {}, "What the AI wrote"),
         found.answers.map((a, i) => el("details", {}, el("summary", {}, `Answer ${i + 1}`),
