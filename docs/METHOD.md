@@ -163,3 +163,32 @@ This order matters. The person who copies the app answers sees their prices, so 
 - Many shops do not let a program read their pages, so many prices are typed by the person.
 - The reading rules were written on trial answers about phones. Other products in the main run may be read less well, which the 60-answer measure will show.
 
+## The brand report
+
+These counting rules were written on 27 December 2026, before any brand was counted. The report answers one question: when Indian shoppers ask AI what to buy, which brands does it name, and what did we find when we checked them? It describes what these AI models answered on these dates. It does not measure how good a brand is, or how much it sells.
+
+### What is counted
+- Only saved main-run answers, their claims, and checks that a person confirmed. Trial runs are left out.
+- Only questions with every planned API answer saved and read. An app's answers are used only when both languages are saved.
+- **The unit is an answer.** A brand counts once per answer, however many of its models are named.
+- An answer names a brand when it recommends a product of that brand. The products are the ones read for the price checks. If an item has no price of its own (one price for two models, or no price), it is not a claim and has no model count, but its brand still counts as named. A brand mentioned only in passing does not count.
+- Every count is shown as "named in X of Y answers". Y is the number of answers to that question, or to that question from one AI or in one language when the count is for that part only. A percentage is never shown alone.
+- Questions are kept apart. Counts of different questions are never added together, and there is no overall ranking.
+- Each AI is shown separately, and English next to Hinglish. The AIs did not give the same number of answers, so Y differs.
+
+### Which name belongs to which brand
+- One list, in [`sifarish/brands.py`](../sifarish/brands.py), joins the names of one brand: Moto with Motorola, Redmi with Xiaomi, Google Pixel with Google, "Butter Fly" with Butterfly. POCO, iQOO and CMF are kept separate, because they are sold as brands of their own.
+- A product belongs to the brand whose name comes first in it.
+- A product whose brand is not in the list is shown as "brand not recognised". It is never dropped.
+- Two spellings are one model when the study's price checks treat them as the same name. The storage size and "4G" or "5G" are ignored, and "Galaxy M35" is the same as "Samsung Galaxy M35".
+
+### Which brands appear together
+- For each question: of the answers that named this brand, how many also named the other one.
+
+### Check results
+- Counts only, for example "3 products checked: 1 usable, 1 price differs, 1 not on sale". A product here is one model in one storage size.
+- If one product was checked for several AI answers and the results are not all the same, it counts once, as "different results for different answers".
+- "Could not check" is shown but is not counted as a checked product.
+- Under 5 checked products, the page says: too few checks to say anything about this brand in general.
+- Brands are never ordered by mistakes. A wrong price is the AI's mistake, not the brand's, and the page says so.
+- An AI's price is shown only for a product that has been checked, because shop prices are still confirmed without seeing the AI's price.
