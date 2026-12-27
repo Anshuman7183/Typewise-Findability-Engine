@@ -8,7 +8,7 @@ None of these steps has been done. Do them in this order, and stop if one fails.
 
 **Before you start**
 - The run is finished, or you are happy to publish a part-finished one. The page shows how many questions are checked.
-- `site/data.json` is built, committed and pushed on the `sifarish` branch.
+- `site/data.json` and `site/brands.json` are built, committed and pushed on the `sifarish` branch.
 - Both checks pass:
 
 ```powershell
@@ -56,7 +56,7 @@ On GitHub: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 
 On GitHub: **Actions > Publish the site > Run workflow**, branch `main`. The button appears only after step 1, because GitHub looks for it on `main`.
 
-The workflow runs `validate`, then `build_site --check`, and stops if `site/data.json` is missing, holds sample data, or does not match the saved answers and checks. Then it publishes the `site` folder. The sample data is in `tests/`, so it is never published.
+The workflow runs `validate`, then `build_site --check`, and stops if `site/data.json` or `site/brands.json` is missing, holds sample data, or does not match the saved answers and checks. Then it publishes the `site` folder. The sample data is in `tests/`, so it is never published.
 
 Then open https://anshuman7183.github.io/sifarish/ on a computer and a phone. Share the link in a private chat to see its picture.
 

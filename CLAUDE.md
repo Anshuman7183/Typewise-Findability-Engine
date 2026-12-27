@@ -6,7 +6,7 @@ Question: when an Indian shopper asks AI what to buy, is the product real and th
 
 - `sifarish/` Python package; model names and settings are in `settings.py`
 - `data/checks/<run>/` claims, `found.jsonl` (what Claude Code found, only a proposal) and `checks.jsonl` (confirmed by a person; only these count). Never edit a saved line; `claims.jsonl` is made by code; `data/questions.csv` current list (v2); `data/questions_v1.csv` trial list; `data/runs/` one folder per run; a `TRIAL` file excludes a run from results
-- `site/` the website: plain HTML, CSS and JavaScript, one file per screen. All numbers come from `site/data.json` (made by code). `tests/sample_site.json` is invented data, made by `tests/make_sample_site.py`; never mix the two or put sample data in `site/`. Not published yet: `docs/LAUNCH.md` has the steps, and `.github/workflows/publish-site.yml` runs only by hand.
+- `site/` the website: plain HTML, CSS and JavaScript, one file per screen. All numbers come from `site/data.json` and `site/brands.json` (both made by `build_site`). `brand.html?b=realme` is one brand's report. The one list of brand names is in `sifarish/brands.py`; its counting rules are in `docs/METHOD.md`. `tests/sample_site.json` is invented data, made by `tests/make_sample_site.py`; never mix the two or put sample data in `site/`. Not published yet: `docs/LAUNCH.md` has the steps, and `.github/workflows/publish-site.yml` runs only by hand.
 - `backend/` the live checker (FastAPI, local only): `docs/CHECKER.md`. It reuses `sifarish`; do not copy its logic. Save or log nothing a visitor writes. `site/checker.json` stays empty in Git
 - `tests/` Sifarish tests
 - `case-studies/typewise/` frozen July 2026 study with its own tests and dashboard
@@ -30,7 +30,7 @@ Never edit or delete a saved line in `data/runs/`. Gemini: at most 90 requests a
 
 ## Finding prices (you find, the owner confirms)
 
-- Stay blind. Never open, print, grep or diff `answers.jsonl`, `claims.jsonl`, `extraction_review.jsonl` or `site/data.json` of a main run, and never tell the owner an AI price before everything is confirmed. If you see one by accident, say so and use `--not-blind`.
+- Stay blind. Never open, print, grep or diff `answers.jsonl`, `claims.jsonl`, `extraction_review.jsonl`, `site/data.json` or `site/brands.json` of a main run, and never tell the owner an AI price before everything is confirmed. If you see one by accident, say so and use `--not-blind`.
 - Unclear answers: a separate subagent reads only those with `review_extraction --needs-hand --reader claude_code` and replies with answer IDs only.
 - Work from `check --list` and save with `sifarish.found`. Exact model only; brand's India site first, then a named Indian shop. Current selling price seen on the shop's own page today, or no price. Do not open Amazon or Flipkart with a program or get around a block. "Never sold" and "no such product" need two links and a note. Not sure: "could not check".
 - `--note` is published. Put advice for the owner in `--hint`.
@@ -50,7 +50,7 @@ python -m sifarish.found --run <id> --number <n> --status <1-6> --link <url> ...
 python -m sifarish.confirm --run <id>
 python -m sifarish.sources --run <id>
 python -m sifarish.build_site --run <id>
-python -m sifarish.build_site --check    # may site/data.json be published?
+python -m sifarish.build_site --check    # may the two data files be published?
 python -m sifarish.show_site [--sample]
 python -m backend.start                  # the site and the live checker
 cd case-studies\typewise; python -m pytest; python -m src.validate_data; cd ..\..

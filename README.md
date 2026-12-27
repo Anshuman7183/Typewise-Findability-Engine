@@ -16,6 +16,8 @@ Sifarish asks AI what to buy, the way an Indian shopper would, and saves every r
 
 There is also a **live checker**: paste an AI's answer, or ask a shopping question, and see the facts for each product. It runs on your own computer for now: [docs/CHECKER.md](docs/CHECKER.md).
 
+The **brand report** counts, for each question, in how many answers the AIs named each brand, and shows what we found when we checked its products. It is not a ranking of brands. The rules: [docs/METHOD.md](docs/METHOD.md#the-brand-report).
+
 Method and limits: [docs/METHOD.md](docs/METHOD.md). Stages: [docs/PLAN.md](docs/PLAN.md).
 
 ## Earlier work, and what we add
@@ -42,7 +44,7 @@ python -m sifarish.check --run 2026-W52-main --list        # products to look up
 python -m sifarish.confirm --run 2026-W52-main             # confirm what Claude Code found
 python -m sifarish.add_app_answer --run 2026-W52-main      # optional: copy app answers, then repeat
 python -m sifarish.sources --run 2026-W52-main             # did the search text say it?
-python -m sifarish.build_site --run 2026-W52-main          # make site/data.json from the checks
+python -m sifarish.build_site --run 2026-W52-main          # make the website's two data files
 python -m sifarish.show_site                               # open the website on this computer
 pip install -r backend/requirements.txt                    # once, for the live checker
 python -m backend.start                                    # the website and the live checker together
@@ -73,7 +75,7 @@ This is an independent research project. It is not an official Typewise product 
 - API answers can differ from what you see in the apps.
 - A few models, 20 questions and one run are a small sample.
 - A price check is true for one page on one day.
-- Nothing has been checked yet.
+- Only part of the 20 questions has been checked so far.
 
 ## Author
 

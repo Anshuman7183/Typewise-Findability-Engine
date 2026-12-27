@@ -49,7 +49,7 @@ Saved lines are never edited or removed. A failed request is saved as `failed` w
 - Two API models and two apps are not "all AI".
 - The questions were written by us; other wording could give other answers. Hinglish has no single spelling.
 - A price check is true for one page on one day. Prices and offers change.
-- No claim has been checked yet. There are no findings.
+- Only part of the questions is checked so far. No findings have been written.
 
 ## Terms we checked (24 and 25 December 2026)
 
@@ -180,7 +180,7 @@ These counting rules were written on 27 December 2026, before any brand was coun
 - One list, in [`sifarish/brands.py`](../sifarish/brands.py), joins the names of one brand: Moto with Motorola, Redmi with Xiaomi, Google Pixel with Google, "Butter Fly" with Butterfly. POCO, iQOO and CMF are kept separate, because they are sold as brands of their own.
 - A product belongs to the brand whose name comes first in it.
 - A product whose brand is not in the list is shown as "brand not recognised". It is never dropped.
-- Two spellings are one model when the study's price checks treat them as the same name. The storage size and "4G" or "5G" are ignored, and "Galaxy M35" is the same as "Samsung Galaxy M35".
+- Two spellings are one model when the study's price checks treat them as the same name. The storage size and "5G" are ignored, and "Galaxy M35" is the same as "Samsung Galaxy M35". A name that says "4G" is a model of its own here.
 
 ### Which brands appear together
 - For each question: of the answers that named this brand, how many also named the other one.

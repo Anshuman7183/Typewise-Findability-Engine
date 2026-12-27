@@ -30,10 +30,13 @@
 - **Name**: *exact* or *too vague* only if a person decided it in our check of that name, or if the name is only a brand or a series, such as "Samsung Galaxy". Everything else is *not sure*, because the study's rule (does the name cover clearly different products?) needs a look at the shop.
 - **Our check**: only checks that a person confirmed, for the same name and storage size. It shows the price, shop, date and age. Spellings such as "750 Watt" and "750W" count as the same name.
 - **Matches or differs**: the study's 5% rule. With several AI prices, the one furthest from the shop decides, so "matches" means that all of them match. For one answer that gives a price range, the nearest end counts, as in the study.
+- **In our study**: if the study's answers named exactly this model, in how many answers to which question. The numbers come from the brand report, `site/brands.json`. A longer or shorter model name, or the 4G version, does not count as the same model.
+- **Not checked by us**: one line says so, and asks the visitor to look for the same model at the shop.
 - There is no score, and no price is called right without a shop price.
+- **No product disappears.** If a known brand is named with a model number and its price is not clear, the name is shown with "We could not read its price". This step is in `backend/reader.py` only. The study's own reader has not changed.
 - One price for two models is left out, and the page says so. If an answer gives two prices for one product, the first is shown and marked.
 
-The price a visitor types stays in the browser.
+The price a visitor types stays in the browser. So does the line above the tags, such as "2 of 3 compared: 1 matches, 1 differs".
 
 ## Which AI, and its free limits
 
@@ -64,6 +67,6 @@ The checker asks `openai/gpt-oss-20b` on Groq. **It is a smaller model than the 
 ## Known limits
 
 - The shopping check is a list of words. An unusual product may be refused, and a clever question can get through. It still gets the "name up to 3 models" ending.
-- An answer without prices gives only known brands with a model number.
+- A product without a readable price is found only if its brand is in the study's list and it has a model number, or a figure right after its name. A product that is only mentioned in passing is shown too.
 - The reader makes mistakes. Its accuracy is measured later, on the study's 60 answers.
 - Before publishing: choose a free host, put its address in `site/checker.json`, allow the real site's address, and read the visitor's address from the host's proxy. Without that last step, all visitors would share one limit.
