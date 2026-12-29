@@ -208,7 +208,7 @@ These counting rules were written on 27 December 2026, before any brand was coun
 
 Written on 29 December 2026, before any answer of this test was asked for. The study shows how often AI shopping advice is wrong. This tests a fix: strict rules for the AI, plus a check in our own code that lets a recommendation through only if the page the AI opened supports it.
 
-**What we already knew when we wrote this:** the "before" results of 5 of the 13 questions (S001 to S004 and S006). The shop prices of the other 8 were not confirmed yet.
+**What we already knew when we wrote this:** the "before" results of 5 of the 13 questions (S001 to S004 and S006). The shop prices of the other 8 were not confirmed yet. Later the same day, before any real answer, all of them were confirmed and we made three changes. They are listed under "Three changes before the real run".
 
 ### What is compared
 - **Before:** the search answers of the main run (`gptoss_search`, 13 questions, English and Hinglish, one answer each).
@@ -233,16 +233,20 @@ This is the whole system message:
 **Clear or not:** Fisher's exact test (two-sided) on the main measure. Below 0.05 we say "clear difference", otherwise "not clear with this many answers". We publish the result whichever way it goes.
 
 ### When it stops
-- After at most two nights of the free Groq limit, in the order of the question list. A night is noon to noon in India, and counts if an answer was saved in it.
+- After at most five nights of the free Groq limit, in the order of the question list. A night is noon to noon in India, and counts if an answer was saved in it.
 - Only questions with both languages saved count, and "before" uses the same questions.
 - The result is worked out after the last night, when every picked recommendation is confirmed.
 - **Practice:** only questions that are not among the 13 may be used to try the rules, for example S009. After the real run starts, the rules and the code check are not changed.
 
 ### Our code check
 It reads the saved search text and does not ask an AI. A recommendation passes only if all of these are true:
-- the product and its price are together on a page the AI opened, by the same rule as in "Did the search text say it?"
+- the product and its price are on a page the AI opened
 - that page is a product page of a brand's India site or an Indian shop, not an article, a list, a search page or a price tracker
 - the page does not say it is out of stock or unavailable
+
+**Where the price must be.** If it is a shop's product page and the page's own title names the product, the price may be anywhere on that page. The title is the page's first main heading. The price must have a currency next to it (₹, Rs or INR), and it does not count on a line about MRP, EMI, a monthly price, exchange, a coupon or a bank or card offer. On every other page the rule is the one in "Did the search text say it?": near the name.
+
+**Spelling of units.** "2000 W", "2000 Watts" and "2000w" are the same here. So are the spellings of litre, gram, ml, kg, GB and ton. This is only in our code check. "Did the search text say it?" and the main results still need the unit as the AI wrote it.
 
 If the kind of page is unclear, the recommendation is stopped, and the reason says so.
 
@@ -250,15 +254,29 @@ The code is in [`sifarish/gate.py`](../sifarish/gate.py). The one list of shops,
 
 **It was built while looking at the search text of the main run.** So what it does with the "before" answers is not a test of it. Only the "after" answers are. The results of the main run's shop checks were not used to tune it.
 
+### Three changes before the real run
+Made on 29 December 2026, after the practice answer below and before any real answer of this test.
+
+| Change | Before | Now | Why |
+| --- | --- | --- | --- |
+| Units, in our code check only | the unit had to be spelled the same way | "2000 W", "2000 Watts" and "2000w" are the same | the practice answer was stopped only because of the spelling |
+| Price on a shop's product page | near the name, as on other pages | anywhere on the page, if its own title names the product, but not on a line about MRP, EMI and the like | the shop pages of the practice answer show the price far below the name |
+| Nights | 2 | 5 | two nights would give only about 10 answers, too few to show anything but a very big change |
+
+All "before" results were known by then. The changes came from the practice answer, not from the shop results.
+
+What they did: our code check now lets both recommendations of the practice answer through, and 5 of the 78 search recommendations of the main run instead of 4.
+
 ### What the practice showed (29 December 2026)
 One practice answer was collected with the rules, for S009 in English, in a run marked as a trial (`2026-W53-fixtrial`). It is not part of any result. It took one request and 35,513 tokens.
 - The AI named two products, not three. It had opened the Amazon.in product page of both, and both prices are on those pages.
-- **Our code check stopped both, and that was wrong.** The AI wrote "2000 W" and "1600 W" where the pages write "2000 Watts" and "1600w", so the names did not match. Also, these pages show the price more than 10 lines below the name, which is further than the rule allows.
-- At this rate two nights are enough for about 5 of the 13 questions.
+- **Our code check, as it was then, stopped both, and that was wrong.** The AI wrote "2000 W" and "1600 W" where the pages write "2000 Watts" and "1600w", so the names did not match. Also, these pages show the price more than 10 lines below the name, which is further than the rule allows.
+- A question is asked in two languages and is started only if both answers fit into the free limit of 200,000 tokens a day. At this rate that is 2 questions a night, so about 10 of the 13 in five nights. Shorter answers would allow more.
 
 ### Limits of this test
 - It is small. With so few answers only a big change can be called clear.
 - "Before" and "after" were asked on different days, and each is compared with shop prices of its own days.
 - Fisher's test treats every answer as separate. Ours are not fully separate, because the same questions are asked in two languages and in both groups.
 - The page text comes from the search tool and may be a saved copy, so a price that passes our code check can still be out of date.
+- On a product page our code check cannot tell the selling price from another price without a label, such as a crossed-out price or the price of a similar product.
 - One model and one search tool were tested. Another AI may follow the same rules better or worse.

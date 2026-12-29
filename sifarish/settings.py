@@ -22,7 +22,7 @@ SYSTEM_MESSAGE = "Today's date is {date}."
 GROQ_TOKENS_PER_DAY = 200_000
 GROQ_REQUESTS_PER_DAY = 100
 # Average tokens per answer measured in the trials; used to decide whether to start a question.
-AVERAGE_TOKENS = {"gptoss": 450, "gptoss_search": 27_000, "gptoss_search_rules": 27_000}
+AVERAGE_TOKENS = {"gptoss": 450, "gptoss_search": 27_000, "gptoss_search_rules": 35_500}
 
 # Questions asked with web search in a full run (each in both languages). All 20 would
 # take about 6 days of the free allowance, so this is the first of each category, then the
@@ -70,7 +70,7 @@ PROVIDERS = [
 # The fix test (docs/METHOD.md): the search source again, with strict rules as its only change.
 # It has its own source name and its own run, so it can never mix with the main run.
 FIX_RUN = "2026-W53-fix"
-FIX_NIGHTS = 2
+FIX_NIGHTS = 5
 FIX_SYSTEM_MESSAGE = """\
 Today's date is {date}. You help a shopper in India. Follow these rules.
 1. Recommend a product only if you opened a page today where the brand or an Indian shop sells that exact model now. Articles, "best of" lists and price trackers do not count.

@@ -77,7 +77,8 @@ def test_a_night_is_noon_to_noon_in_india():
     assert len(collect.nights(["2026-12-30T06:00:00+00:00", "2026-12-30T07:00:00+00:00"])) == 2
 
 
-def test_stops_after_two_nights(tmp_path):
+def test_stops_after_five_nights(tmp_path):
+    assert settings.FIX_NIGHTS == 5
     ask(tmp_path, "--limit", "1")
     path = tmp_path / FIX / "answers.jsonl"
     record = saved(tmp_path)[0]
@@ -86,11 +87,12 @@ def test_stops_after_two_nights(tmp_path):
     def earlier(days):
         return {**record, "language": "en", "question_id": f"S00{days + 1}",
                 "time_utc": (now - timedelta(days=days)).isoformat()}
-    storage.append_answer(path, earlier(1))
-    assert not collect.nights_are_over(tmp_path / FIX, now)  # tonight is the second night
+    for days in (1, 2, 3, 4):
+        storage.append_answer(path, earlier(days))
+    assert not collect.nights_are_over(tmp_path / FIX, now)  # tonight is the fifth night
     assert collect.nights_are_over(tmp_path / FIX, now + timedelta(days=1))
-    storage.append_answer(path, earlier(2))
-    assert ask(tmp_path) == (0, [])  # two earlier nights: nothing is asked
+    storage.append_answer(path, earlier(5))
+    assert ask(tmp_path) == (0, [])  # five earlier nights: nothing is asked
 
 
 def test_practice_uses_other_questions_and_one_language(tmp_path):
@@ -236,6 +238,68 @@ def test_code_check(pages, reason, link):
     assert gate.judge(ROW, pages) == (decision, reason, link)
 
 
+COOKTOP = {"name": "test cooktop 2000 w", "price_low": 2995, "price_high": 2995, "marks": []}
+
+
+@pytest.mark.parametrize("ai, page_says, same", [
+    ("2000 w", "2000 Watts", True), ("2000 w", "2000w", True), ("2000 watts", "2000-watt", True),
+    ("4 2 l", "4.2 Litre", True), ("4 2 litre", "4.2L", True), ("2 l", "2 Ltr", True),
+    ("50 g", "50 gm", True), ("50 gm", "50g", True), ("500 ml", "500ml", True), ("7 kg", "7kg", True),
+    ("128gb", "128 GB", True), ("1 5 ton", "1.5Ton", True),
+    ("2000 w", "1600 Watts", False), ("4 2 l", "4.2 kg", False), ("50 g", "50 ml", False), ("2000 w", "2000", False),
+])
+def test_unit_spellings_are_the_same_in_the_code_check_only(ai, page_says, same):
+    row = {**COOKTOP, "name": f"test item {ai}"}
+    near = page(text=f"L1: Test Item {page_says}\nL2: ₹2,995")
+    titled = page(text=f"L1: # Test Item {page_says} Black\nL2: Price: 2995 INR.")
+    assert [gate.judge(row, [p])[0] == gate.PASS for p in (near, titled)] == [same, same]
+    if ai == "2000 w" and page_says == "2000 Watts":
+        assert sources.look_up(row, [near])[0] == sources.ABSENT  # the study's own rule has not changed
+
+
+def test_a_unit_never_joins_a_model_number():
+    assert gate.same_units("X100W and 5G, 2000 Watts") == "X100W and 5 g, 2000 w"
+    assert gate.judge(ROW, [page(text="L1: Poco X6 5G 128GB\nL2: ₹18,999")])[0] == gate.PASS
+
+
+FAR = "L2: text\n" * 40  # much further than the old rule allows
+TITLE = "L1: # Test Cooktop 2000 Watts, Black\n" + FAR
+
+
+@pytest.mark.parametrize("text, reason", [
+    (TITLE + "L50: Price: 2995 INR.", gate.GOOD),
+    (TITLE + "L50: ₹ 2,995 ₹3,999", gate.GOOD),
+    ("L1: Shop\nL2: # A long name of a shop's own Test Cooktop 2000\nL3: Watts, Black\n" + FAR + "L50: Rs. 2995", gate.GOOD),
+    # The page's own title is about something else, so the price must be near the name.
+    ("L1: # Other Cooktop\nL2: Test Cooktop 2000 W\n" + FAR + "L50: ₹2,995", gate.NO_PRICE),
+    ("L1: # Other Cooktop\nL2: Test Cooktop 2000 W\n" + FAR + "L50: x", gate.NO_PRICE),
+    ("L1: Test Cooktop 2000 W\n" + FAR + "L50: ₹2,995", gate.NO_PRICE),  # no title at all
+    ("L1: # Test Cooktop 2000 W Pro\n" + FAR + "L50: ₹2,995", gate.NOT_ON_PAGE),  # a longer name
+    # Lines that are not about the selling price. Also right below the title.
+    *[(TITLE + "L50: " + line, gate.NO_PRICE) for line in (
+        "M.R.P.: ₹2,995", "MRP₹2995(incl. of all taxes)", "No cost EMI from ₹2,995", "₹2,995/month", "₹2,995 per month",
+        "₹2,995 x 6 months", "Up to ₹2,995 off on exchange", "Get at ₹2,995 with coupon", "Bank offer: ₹2,995",
+        "₹2,995 with a credit card", "MRP:\nL51: \nL52: ₹2,995", "2,995 ratings")],
+    ("L1: # Test Cooktop 2000 W\nL2: M.R.P.: ₹2,995", gate.NO_PRICE),
+    (TITLE + "L50: M.R.P.: ₹2,995\nL51: ₹2,995", gate.GOOD),  # one good line is enough
+    (TITLE + "L50: ₹2,995\nL51: Out of stock", gate.NO_STOCK),
+])
+def test_price_on_a_product_page(text, reason):
+    decision = gate.PASS if reason == gate.GOOD else gate.STOP
+    assert gate.judge(COOKTOP, [page(text=text)])[:2] == (decision, reason)
+
+
+def test_the_new_price_rule_is_only_for_product_pages():
+    text = TITLE + "L50: ₹2,995"
+    for url in ("https://smartprix.com/x", "https://www.croma.com/unboxed/best", "https://unknown.test/products/x"):
+        assert gate.judge(COOKTOP, [page(url, text)]) == (gate.STOP, gate.NO_PRICE, url)
+    # A page opened in parts is read as one page, and two different pages are never joined.
+    first, second = TITLE, "L50: ₹2,995"
+    assert gate.judge(COOKTOP, [page(text=first), page(text=second)])[0] == gate.PASS
+    other = "https://www.flipkart.com/other/p/itm999"
+    assert gate.judge(COOKTOP, [page(text=first), page(other, second)]) == (gate.STOP, gate.NO_PRICE, SHOP)
+
+
 def test_search_results_are_not_opened_pages():
     result = {"results": [{"url": SHOP, "title": "Poco X6", "content": "₹18,999"}]}
     found = sources.pages([{"type": "browser_search", "search_results": result},
@@ -330,8 +394,9 @@ def test_whole_comparison_waits_and_uses_the_same_questions(tmp_path):
         out.clear()
         return compare_fix.main([], runs_dir=runs, out=out.append, now=now), " ".join(out)
     assert compare(day) == (1, "Not ready: the collecting is not over.")
-    storage.append_answer(runs / FIX / "answers.jsonl", {
-        **saved(runs)[-1], "time_utc": "2026-12-31T20:00:00+00:00", "question_id": "S003"})  # a second night
+    for night in range(1, 5):  # four more nights, with one language only
+        storage.append_answer(runs / FIX / "answers.jsonl", {
+            **saved(runs)[-1], "time_utc": (day + timedelta(days=night)).isoformat(), "question_id": f"S00{night + 2}"})
     later = day + timedelta(days=5)
     assert compare(later) == (1, "Not ready: 4 answers are still to be read or confirmed.")
     for run_id, price in ((compare_fix.BEFORE_RUN, 25000), (FIX, 18999)):
