@@ -161,6 +161,7 @@ This order matters. The person who copies the app answers sees their prices, so 
 - For search answers only, code looks in the locally saved search text for the product and the price.
 - **supported**: the price is within 3 lines before or 10 lines after the product's name, or is in the passage the answer's 【…】 mark points to on that product's page. **product only**: the product is there without that price nearby. **not in the source**: the product was not found. **could not check**: no saved text.
 - Every "not in the source" is confirmed by hand before it counts, because a wrong accusation is worse than a missed one. "Product only" is decided by code and can miss a price written in an unusual way.
+- In the main run the code gave "not in the source" to 17 of the 78 recommendations with web search. No person has confirmed them yet, so they do not count. At least 6 of them look like only another spelling of a unit, such as "400 W" and "400 Watts". The website leaves the unconfirmed ones out and says how many there are among the checked recommendations.
 - We publish the result, the link and the title, never the page text. Others therefore cannot repeat this step from the repository.
 - This is separate from the price result: a claim can be **supported by its source and still be wrong for a shopper**, for example when the page lists an old phone.
 
@@ -234,7 +235,8 @@ This is the whole system message:
 
 ### When it stops
 - After at most five nights of the free Groq limit, in the order of the question list. A night is noon to noon in India, and counts if an answer was saved in it.
-- Only questions with both languages saved count, and "before" uses the same questions.
+- **Five nights cover about 10 of the 13 questions**, because about two questions fit into the free limit of one night. We keep it at five.
+- Only questions with both languages saved count, and "before" uses the same questions. So a question that was not reached is left out of both sides.
 - The result is worked out after the last night, when every picked recommendation is confirmed.
 - **Practice:** only questions that are not among the 13 may be used to try the rules, for example S009. After the real run starts, the rules and the code check are not changed.
 
