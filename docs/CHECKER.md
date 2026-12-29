@@ -1,6 +1,6 @@
 # The live checker
 
-"Check AI's shopping advice before you buy." A visitor pastes an AI's answer, or asks a shopping question, and sees the facts we have about each product. On [the website](https://anshuman7183.github.io/sifarish/) it runs on Render's free plan, which can need a minute to wake up. [LAUNCH.md](LAUNCH.md) says how it is started there. It also runs on your own computer:
+"Check AI's shopping advice before you buy." A visitor pastes an AI's answer, or asks a shopping question, and sees the facts we have about each product. It is online since 29 December 2026: [open it on the website](https://anshuman7183.github.io/sifarish/#check). There it runs on Render's free plan, which can need a minute to wake up. [LAUNCH.md](LAUNCH.md) says how it was started and how to stop it. It also runs on your own computer:
 
 ```powershell
 .venv\Scripts\python -m pip install -r backend\requirements.txt   # once
