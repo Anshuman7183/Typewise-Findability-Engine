@@ -1,70 +1,106 @@
 # Launch steps
 
-The launch is step E of [the plan](PLAN.md), after the live checker, the brand report, all 20 questions and the fix test. Nothing is merged, renamed or published until the owner says so.
+The launch is step E of [the plan](PLAN.md). We launch before the fix test has a result. That result is added later, as an update.
 
-**The live checker needs its own free host.** GitHub Pages can show only the page. Without a host the page says the checker is not available, and the study still works. What to change: the end of [CHECKER.md](CHECKER.md).
+**Nothing is merged, renamed or published until the owner says so.** None of these steps has been done. Do them in this order, in one sitting if you can, and stop if one fails.
 
-None of these steps has been done. Do them in this order, and stop if one fails.
+| Step | Where | Who |
+| --- | --- | --- |
+| [1. Delete the Streamlit app](#1-delete-the-streamlit-app) | Streamlit | you |
+| [2. Rename the repository](#2-rename-the-repository) | GitHub, then this computer | you, then Claude Code |
+| [3. Set the Pages source](#3-set-the-pages-source) | GitHub | you |
+| [4. Merge and publish](#4-merge-and-publish) | GitHub | you |
+| [5. Start the live checker on Render](#5-start-the-live-checker-on-render) | Render | you, because you paste the key |
+| [6. Put the Streamlit app back](#6-put-the-streamlit-app-back) | Streamlit | you |
 
-**Before you start**
-- The run is finished, or you are happy to publish a part-finished one. The page shows how many questions are checked.
-- `site/data.json` and `site/brands.json` are built, committed and pushed on the `sifarish` branch.
-- Both checks pass:
+The Typewise dashboard is offline from step 1 to step 6.
+
+**Before you start**, on the `sifarish` branch, with everything committed and pushed:
 
 ```powershell
+cd "d:\projects\Typewise Findability Engine"
+git status
 .venv\Scripts\python -m sifarish.validate
 .venv\Scripts\python -m sifarish.build_site --check
 ```
 
-## 1. Merge
+## 1. Delete the Streamlit app
 
-On GitHub, open a pull request from `sifarish` to `main`, read it, and choose **Create a merge commit**. That keeps every commit and makes the step easy to undo.
-
-- **What it breaks:** probably nothing, but check the Typewise dashboard. Streamlit runs `app.py` from `main` and updates itself after a merge. `app.py` is now a small launcher for `case-studies/typewise/app.py`. Open the [dashboard](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/) a few minutes later. Links to old Typewise file paths on `main` (for example `/blob/main/research/...`) stop working, because those files moved.
-- **Undo:** press **Revert** on the merged pull request and merge the revert. The branch and its history stay. To merge the work again later, first revert the revert.
-
-## 2. Rename the repository
-
-Streamlit finds an app by its repository name. [Its guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/rename-your-app) says to delete the app **before** a rename, or you can lose control of it. So this step starts on Streamlit and step 5 finishes there.
+Streamlit finds an app by its repository name. [Its guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/rename-your-app) says to delete the app **before** a rename, or you can lose control of it.
 
 1. On [share.streamlit.io](https://share.streamlit.io), open the app's **Settings**. Write down its address, its Python version and any secrets.
 2. Delete the app. This removes only the running copy. The code stays on GitHub.
-3. On GitHub: **Settings > General > Repository name**, type `sifarish`, press **Rename**.
-4. On your computer:
+
+- **What it breaks:** the [dashboard](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/) is offline until step 6.
+- **Undo:** create the app again as in step 6, with the old repository name.
+
+## 2. Rename the repository
+
+1. On GitHub: **Settings > General > Repository name**, type `sifarish`, press **Rename**.
+2. On your computer:
 
 ```powershell
 cd "d:\projects\Typewise Findability Engine"
 git remote set-url origin https://github.com/Anshuman7183/sifarish.git
-git switch main
-git pull
-git switch -c rename-links
+git fetch
 ```
 
-5. Change `REPO_URL` in `sifarish/settings.py` to the new address. Build the data file again, because it holds that link: `.venv\Scripts\python -m sifarish.build_site --run 2026-W52-main`. Commit, push the branch, and merge it with a pull request.
+3. Change `REPO_URL` in `sifarish/settings.py` to `https://github.com/Anshuman7183/sifarish`. The site's data files hold that link, so build them again, then commit and push:
 
-- **What it breaks:** the dashboard is offline from the delete until step 5. GitHub sends old repository links and `git` addresses to the new name, but only while no new repository uses the old name.
-- **Undo:** rename it back on the same page, set the old address with `git remote set-url`, undo the `REPO_URL` change, and deploy the dashboard again as in step 5 with the old name.
+```powershell
+.venv\Scripts\python -m sifarish.build_site --run 2026-W52-main
+.venv\Scripts\python -m sifarish.build_site --check
+.venv\Scripts\python -m pytest
+git add sifarish/settings.py site/data.json site/brands.json
+git commit -m "Links to the renamed repository"
+git push origin sifarish
+```
 
-## 3. Turn on Pages
+- **What it breaks:** probably nothing. GitHub sends old links and `git` addresses to the new name, but only while no new repository uses the old name.
+- **Undo:** rename it back on the same page, set the old address with `git remote set-url`, and undo the `REPO_URL` commit with `git revert`.
+
+## 3. Set the Pages source
 
 On GitHub: **Settings > Pages > Build and deployment > Source: GitHub Actions**. Do not choose a branch, because that would publish the whole repository.
 
 - **What it breaks:** nothing. No page exists until step 4. Your own site at `anshuman7183.github.io` is a different repository and does not change.
 - **Undo:** nothing is published yet, so you can leave the setting as it is.
 
-## 4. First publish
+## 4. Merge and publish
 
-On GitHub: **Actions > Publish the site > Run workflow**, branch `main`. The button appears only after step 1, because GitHub looks for it on `main`.
+1. On GitHub, open a pull request from `sifarish` to `main`, read it, and choose **Create a merge commit**. That keeps every commit and makes the step easy to undo.
+2. **Actions > Publish the site > Run workflow**, branch `main`. The button appears only after the merge.
+3. Open https://anshuman7183.github.io/sifarish/ on a computer and a phone. Share the link in a private chat to see its picture.
 
-The workflow runs `validate`, then `build_site --check`, and stops if `site/data.json` or `site/brands.json` is missing, holds sample data, or does not match the saved answers and checks. Then it publishes the `site` folder. The sample data is in `tests/`, so it is never published.
+The workflow runs `validate`, then `build_site --check`, and stops if a data file is missing, holds sample data, or does not match the saved answers and checks. Then it publishes the `site` folder. Until step 5 the page says that the live checker is not available right now. Everything else works.
 
-Then open https://anshuman7183.github.io/sifarish/ on a computer and a phone. Share the link in a private chat to see its picture.
+- **What it breaks:** links to old Typewise file paths on `main` (for example `/blob/main/research/...`) stop working, because those files moved. From now on the results are public on a web page. Search engines and other sites may keep a copy, even after you take it down.
+- **Undo the page:** **Settings > Pages**, open the menu next to "Your site is live", choose **Unpublish site**.
+- **Undo the merge:** press **Revert** on the merged pull request and merge the revert. The branch and its history stay. To merge the work again later, first revert the revert.
 
-- **What it breaks:** nothing that existed. From now on the results are public on a web page. Search engines and other sites may keep a copy, even after you take it down.
-- **Undo:** **Settings > Pages**, open the menu next to "Your site is live", choose **Unpublish site**. To go back to an older version instead, revert the change on `main` and run the workflow again.
-- **To update the site later:** build, commit, merge to `main`, and run the workflow again. It never runs by itself.
+## 5. Start the live checker on Render
 
-## 5. Put the Typewise dashboard back
+`render.yaml` holds every setting: one free web service in Singapore, no disk and no database.
+
+1. Make a second key for it on [console.groq.com](https://console.groq.com/keys). It shares the same free limits, but you can delete it alone.
+2. Sign in on [dashboard.render.com](https://dashboard.render.com) with GitHub. Give Render access only to the `sifarish` repository. **Do not add a payment card. If Render asks for one, stop here.**
+3. Press **New > Blueprint** and **Connect** next to `sifarish`. Give it any name, and choose the branch `main`.
+4. Render lists what it will make. Check that it is one web service, `sifarish-checker`, on the **free** plan.
+5. Paste the Groq key where Render asks for `GROQ_API_KEY`. If it does not ask, open the new service afterwards, then **Environment**, and add it there. Never paste a key into a file of the repository, an issue or a chat.
+6. Press **Deploy Blueprint** and wait until the service is live. Then check it:
+
+```powershell
+Invoke-RestMethod https://sifarish-checker.onrender.com/health    # ok: True
+```
+
+7. Open the site, press **Try a real answer**, then ask one question.
+
+If somebody else already uses the name, Render gives the service a different address. Then put that address in `site/checker.json` and in `PUBLIC_CHECKER` in `backend/settings.py`, commit, merge, and run the workflow of step 4 again.
+
+- **What it breaks:** nothing. After every change on `main`, Render starts the new version by itself.
+- **Undo:** on Render, open the service, then **Settings**, and suspend or delete it. Delete its key on Groq. The page then says that the checker is not available, and the rest still works.
+
+## 6. Put the Streamlit app back
 
 On [share.streamlit.io](https://share.streamlit.io), press **Create app** and choose:
 
@@ -73,26 +109,26 @@ On [share.streamlit.io](https://share.streamlit.io), press **Create app** and ch
 | Repository | `Anshuman7183/sifarish` |
 | Branch | `main` |
 | Main file path | `app.py` |
-| App URL | the address from step 2, without `.streamlit.app` |
+| App URL | the address from step 1, without `.streamlit.app` |
 | Advanced settings | the same Python version and secrets as before |
 
-Streamlit says an address is normally free again right after its app is deleted. If you get the same one, every old link works again.
+`app.py` is now a small launcher for `case-studies/typewise/app.py`. Streamlit says an address is normally free again right after its app is deleted. If you get the same one, every old link works again.
 
-- **What it breaks:** if the old address is refused, old links to the dashboard stay broken. Then change the link in `README.md` and in the **Website** field on the GitHub page. Leave the frozen Typewise files as they are.
-- **Undo:** delete the new app. To return to the old setup, undo step 2 as well.
+- **What it breaks:** if the old address is refused, old links to the dashboard stay broken. Then change the link in `README.md`. Leave the frozen Typewise files as they are.
+- **Undo:** delete the new app.
 
 ## After the launch
 
-- Set the **Website** field on the GitHub page to the new site.
-- Change "Not published yet" in `README.md`, `CLAUDE.md` and `docs/PLAN.md`.
+- Set the **Website** field on the GitHub page to https://anshuman7183.github.io/sifarish/.
+- Change "not published yet" and "not online yet" in `README.md`, `CLAUDE.md`, `docs/PLAN.md` and `docs/CHECKER.md`.
+- **To update the site later**, for example with the result of the fix test: build, commit, merge to `main`, and run the workflow of step 4 again. It never runs by itself.
 
-## Decisions to make first
+## One decision to make first
 
-1. **When to publish:** now, with part of the questions checked, or after the whole run.
-2. **Dashboard downtime:** the dashboard is offline between steps 2 and 5. Doing steps 2 to 5 in one sitting keeps that short.
-3. **Its address:** keep the long Typewise address, so old links work, or choose a shorter one and update the links.
+**The dashboard's address:** keep the long Typewise address, so old links work, or choose a shorter one and update the link in `README.md`.
 
-## Sources, read on 26 December 2026
+## Sources
 
-- Streamlit: [renaming](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/rename-your-app), [deleting](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/delete-your-app)
-- GitHub: [renaming a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository), [Pages source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [unpublishing](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site)
+- Streamlit, read on 26 December 2026: [renaming](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/rename-your-app), [deleting](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/delete-your-app)
+- GitHub, read on 26 December 2026: [renaming a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository), [Pages source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [unpublishing](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site)
+- Render, read on 29 December 2026: [Blueprints](https://render.com/docs/infrastructure-as-code), [the settings file](https://render.com/docs/blueprint-spec), [the free plan](https://render.com/docs/free)
