@@ -2,7 +2,7 @@
 
 The launch is step E of [the plan](PLAN.md). We launch before the fix test has a result. That result is added later, as an update.
 
-**Nothing is merged, renamed or published until the owner says so.** None of these steps has been done. Do them in this order, in one sitting if you can, and stop if one fails.
+**Steps 1 to 4 were done on 29 December 2026. Steps 5 and 6 are left.** Nothing more is merged or published until the owner says so. Keep this order, and stop if a step fails.
 
 | Step | Where | Who |
 | --- | --- | --- |
@@ -120,7 +120,6 @@ On [share.streamlit.io](https://share.streamlit.io), press **Create app** and ch
 ## After the launch
 
 - Set the **Website** field on the GitHub page to https://anshuman7183.github.io/sifarish/.
-- Change "not published yet" and "not online yet" in `README.md`, `CLAUDE.md`, `docs/PLAN.md` and `docs/CHECKER.md`.
 - **To update the site later**, for example with the result of the fix test: build, commit, merge to `main`, and run the workflow of step 4 again. It never runs by itself.
 
 ## One decision to make first
