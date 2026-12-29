@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- The picture shown when the site's link is shared (site/share.png, 1200 x 630).
+     It holds no result, because results change. To make it again, in PowerShell:
+     & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD\site\share.png" "$PWD\docs\share_image.html" -->
+<html lang="en-IN">
+<meta charset="utf-8">
+<title>Sifarish share image</title>
+<link rel="stylesheet" href="../site/fonts/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #dfe8e5; color: #16232b; position: relative; border-top: 14px solid #16232b; }
+  .words { position: absolute; left: 70px; top: 62px; width: 640px; }
+  .name { font: 400 46px/1.2 "Rozha One"; }
+  .name span { font: 600 36px/1 "Khand"; margin-left: 8px; }
+  h1 { font: 400 88px/1.02 "Rozha One"; margin-top: 46px; }
+  .about { font: 600 33px/1.2 "Khand"; margin-top: 34px; color: #46545c; }
+  .string { position: absolute; left: 934px; top: 0; width: 3px; height: 78px; background: #16232b; z-index: 2; }
+  .hang { position: absolute; left: 745px; top: 38px; transform: rotate(3deg); transform-origin: 50% 40px; filter: drop-shadow(0 14px 16px rgb(22 35 43 / .25)); }
+  .tag { width: 380px; height: 505px; background: #ffc60a; padding: 112px 38px 34px; clip-path: polygon(60px 0, 320px 0, 380px 60px, 380px 100%, 0 100%, 0 60px); position: relative; }
+  .tag::before { content: ""; position: absolute; left: 168px; top: 24px; width: 44px; height: 44px; border-radius: 50%; background: #16232b; border: 10px solid #fffaf0; }
+  .label { font: 600 32px/1.1 "Khand"; }
+  .price { font: 400 104px/1.05 "Rozha One"; }
+  .line { border-top: 3px dashed #16232b; margin: 20px 0 24px; }
+</style>
+<div class="words">
+  <p class="name"><b style="font-weight:400" lang="hi">सिफ़ारिश</b><span>Sifarish</span></p>
+  <h1>Is the AI's shopping advice right?</h1>
+  <p class="about">We ask AI what to buy, then check the product and the price at a real shop.</p>
+</div>
+<div class="string"></div>
+<div class="hang"><div class="tag">
+  <p class="label">The AI said</p><p class="price">₹ …</p>
+  <div class="line"></div>
+  <p class="label">The shop said</p><p class="price">₹ ?</p>
+</div></div>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sifarish: check AI's shopping advice before you buy</title>
+<meta name="description" content="Paste what an AI told you to buy and see what we know about each product. Sifarish also asks AI what to buy, the way Indian shoppers ask, then checks the product and the price against a real shop page.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sifarish: is the AI's shopping advice right?">
+<meta property="og:description" content="We ask AI what to buy, the way Indian shoppers ask, then check the product and the price against a real shop page.">
+<!-- These two need the full address of the published site. -->
+<meta property="og:url" content="https://anshuman7183.github.io/sifarish/">
+<meta property="og:image" content="https://anshuman7183.github.io/sifarish/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A shop price tag with the words: Is the AI's shopping advice right?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<p class="sample-band" id="sample-band" hidden><strong>SAMPLE DATA</strong> Invented products and prices.</p>
+
+<header class="top">
+  <a class="wordmark" href="#check"><span lang="hi">सिफ़ारिश</span> <span>Sifarish</span></a>
+  <nav aria-label="Sections">
+    <a href="#check">Check advice</a>
+    <a href="#game">Play</a>
+    <a href="#wall">Results</a>
+    <a href="#brands">Brands</a>
+    <a href="#trace">Follow a price</a>
+    <a href="#answers">Answers</a>
+    <a href="#method">Method</a>
+  </nav>
+</header>
+
+<main id="main">
+  <p id="problem" class="problem" hidden></p>
+
+  <section id="check" class="check" aria-labelledby="check-title">
+    <h1 id="check-title">Check AI's shopping advice before you buy</h1>
+    <p class="lead">Give us an AI's answer, or a question for an AI. For each product you see the facts we have, and where to look at the shop's own price.</p>
+    <div class="tabs switch" role="tablist" aria-label="How do you want to start?">
+      <button role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="true">Paste an AI's answer</button>
+      <button role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="false" tabindex="-1">Ask a question</button>
+    </div>
+    <form id="panel-paste" class="panel" role="tabpanel" aria-labelledby="tab-paste">
+      <label for="paste-text">Answer from ChatGPT, Gemini or any other AI</label>
+      <textarea id="paste-text" rows="4" aria-describedby="paste-note"></textarea>
+      <p id="paste-note" class="small">Our own code reads it. No AI is called, and we do not save it.</p>
+      <div class="choices">
+        <button class="button">Check this answer</button>
+        <button class="button outline" type="button" id="paste-example">Try a real answer</button>
+      </div>
+    </form>
+    <form id="panel-ask" class="panel" role="tabpanel" aria-labelledby="tab-ask" hidden>
+      <label for="ask-text">Your shopping question, in English or Hinglish</label>
+      <textarea id="ask-text" rows="2" aria-describedby="ask-note"></textarea>
+      <p id="ask-note" class="small">Your question is sent to Groq, a company in the USA that runs the AI model<span id="ask-model"></span>. We do not save it. <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">How Groq handles data</a></p>
+      <div class="choices">
+        <button class="button">Ask the AI three times</button>
+        <button class="button outline" type="button" id="ask-example">See a real example</button>
+      </div>
+      <p id="ask-left" class="small"></p>
+    </form>
+    <p id="check-state" class="check-state" role="status"></p>
+    <div id="check-results"></div>
+  </section>
+
+  <section id="opening" class="opening" aria-labelledby="opening-title">
+    <div class="opening-words">
+      <h2 id="opening-title">Is the AI's shopping advice right?</h2>
+      <p class="opening-usable" data-needs="checks" hidden><strong>Usable</strong> means sold in India now, at a price within <span data-fill="rules.match_percent"></span>% of the shop we checked.</p>
+      <p class="opening-about">Sifarish asks AI what to buy, the way Indian shoppers ask, then checks the product and the price against a real shop page.</p>
+      <a class="button" href="#game" data-game>Can you spot the wrong one?</a>
+      <p class="small" id="opening-count"></p>
+    </div>
+    <div class="opening-tag" id="opening-tag" hidden></div>
+  </section>
+
+  <section id="game" class="game" aria-labelledby="game-title">
+    <div class="game-head">
+      <h2 id="game-title">Would you trust this price?</h2>
+      <p id="game-count" class="game-count"></p>
+    </div>
+    <div id="game-area"></div>
+    <p class="small game-note" data-game>Rounds always mix recommendations that held up with ones that did not. Your score says nothing about how often the AI is right; the results below do.</p>
+  </section>
+
+  <section id="wall" class="wall" aria-labelledby="wall-title">
+    <h2 id="wall-title">Every checked price, on one wall</h2>
+    <p class="lead">Each tag is one product an AI recommended. <strong>Usable</strong> means sold in India now, at a price within <span data-fill="rules.match_percent"></span>% of the shop we checked.</p>
+    <div class="switch" role="group" aria-label="Group the tags" id="wall-buttons"></div>
+    <p id="wall-summary" class="wall-summary" aria-live="polite"></p>
+    <div id="wall-groups" class="wall-groups"></div>
+  </section>
+
+  <section id="brands" class="brands" aria-labelledby="brands-title">
+    <h2 id="brands-title">Which brands does AI name?</h2>
+    <p class="lead">Every bar counts answers: a brand counts once in an answer, however many of its models are named. Open a brand to see its models and what we found when we checked them.</p>
+    <div id="brands-area"></div>
+  </section>
+
+  <section id="trace" class="trace" aria-labelledby="trace-title">
+    <h2 id="trace-title">Follow one price from page to shop</h2>
+    <p class="lead">With web search on, the AI reads a page before it answers. It can repeat that page correctly and still be wrong for a shopper, because the page itself may be old.</p>
+    <div id="trace-area"></div>
+  </section>
+
+  <section id="answers" class="answers" aria-labelledby="answers-title">
+    <h2 id="answers-title">Read what the AI wrote</h2>
+    <p class="lead">The full answers to the same question, asked in English and in Hinglish.</p>
+    <div id="answers-area"></div>
+  </section>
+
+  <section id="method" class="method" aria-labelledby="method-title">
+    <h2 id="method-title">How we checked</h2>
+    <div class="method-grid">
+      <div class="bill" id="method-bill"></div>
+      <div class="method-words">
+        <h3>The steps</h3>
+        <ol>
+          <li>We ask each AI the same shopping questions in English and in Hinglish, and save every answer unchanged.</li>
+          <li>Code reads each product and price. Claude Code, an AI assistant, read the answers that were unclear.</li>
+          <li>Code picks one English and one Hinglish recommendation per AI and question, using fixed random numbers. Nobody chooses.</li>
+          <li>Claude Code, an AI assistant, found the shop pages. Many prices were typed by a person who read them on the page. The person confirmed or corrected every result.</li>
+          <li>A few checks are marked not blind, because a Claude that had already seen AI answers looked at the shop first. On the first day this was in the owner's own browser, at the owner's request, and included Flipkart pages. The person confirmed these results too. The full method gives the numbers and the reasons.</li>
+          <li>For answers with web search, code also looks for the product and price in the text the search returned.</li>
+        </ol>
+        <h3>The limits</h3>
+        <ul>
+          <li>One person confirmed the prices. <span data-fill="totals.blind"></span> of <span data-fill="totals.claims"></span> checks were blind: neither Claude Code nor the person had seen the AI's price.</li>
+          <li>We compare with one shop per product, the brand's own shop first. Another shop can sell it for less. “Differs” means the AI's price differs from the shop we checked, not that it is found nowhere.</li>
+          <li>Shop prices change daily. Each result is true for the date on its bill.</li>
+          <li>If the AI gave no storage size, a price close to any current version counts as a match.</li>
+          <li>These are samples of a few answers per question. They do not describe every answer an AI gives.</li>
+          <li>We test the AI's answer, not the product or the company that makes it.</li>
+        </ul>
+        <h3>Earlier studies</h3>
+        <p>SparkToro and Gumshoe found that AI tools rarely give the same list of brands twice (<a href="https://searchengineland.com/ai-recommendation-lists-rarely-repeat-study-468076">Search Engine Land's report</a>). FTA Global found that recommended brands change with the buyer's city and language (<a href="https://www.medianews4u.com/nearly-3-of-top-5-ai-recommended-brands-change-across-markets-fta-global/">MediaNews4u's report</a>). We check whether the product and its price hold up.</p>
+        <p class="method-links"><a data-link="code">The code</a> <a data-link="data">Every raw answer</a> <a data-link="method">The full method</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Built by <a href="https://anshuman7183.github.io">Anshuman Nayak</a></p>
+  <p data-needs="data" hidden><a data-link="code">Code on GitHub</a></p>
+  <p data-needs="data" hidden>Last updated <span id="updated"></span></p>
+</footer>
+
+<dialog id="details" aria-labelledby="details-title"></dialog>
+</body>
+</html>

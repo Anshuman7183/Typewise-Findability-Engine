@@ -1,161 +1,103 @@
-﻿# Typewise Findability Engine
+# Sifarish
 
-An independent research tool for measuring how often Typewise appears in AI-assisted customer-service software discovery.
+**The website: https://anshuman7183.github.io/sifarish/**
 
-## Why I built this
+Sifarish asks AI what to buy, the way an Indian shopper would, and saves every raw answer in public. Then it checks: is the product real, and is the price right? Does web search fix it? Does asking in Hinglish change the advice?
 
-Buyers increasingly start software research in search engines and AI assistants. A company can have useful product evidence and still be absent from the answers buyers see first.
+"Sifarish" is Hindi for recommendation. People also use it for getting picked through influence instead of merit.
 
-I built this project to make that gap observable. It uses a fixed set of buyer-intent queries, retains exact-query responses, and turns the collected evidence into visibility metrics and a ranked experiment backlog. It is an independent candidate research project, not an official Typewise product or study.
+**Status:** all 20 questions are asked and checked, and the website is published.
 
-## What the project does
+## What we found
 
-1. Maintains a fixed library of buyer-intent queries.
-2. Collects one exact-query response from six discovery platforms.
-3. Normalizes substantive vendor mentions and visible citations.
-4. Checks extracted vendor order against a reviewed baseline.
-5. Calculates Typewise visibility by platform, query, category, and scope.
-6. Matches verified Typewise evidence to observed query gaps.
-7. Produces a deterministic, data-backed opportunity backlog.
-8. Presents the results in a read-only Streamlit dashboard.
+We checked 106 recommendations: one English and one Hinglish recommendation for each AI and question. **Usable** means sold in India now, at a price within 5% of the shop we checked.
 
-## Current dataset
+- **15 of 104 recommendations were usable.** 2 more could not be checked and are not counted.
 
-| Item | Count |
+| AI | Usable |
 | --- | ---: |
-| Buyer queries | 20 |
-| Primary observations | 80 |
-| Extended observations | 40 |
-| Total observations | 120 |
-| Verified Typewise evidence records | 10 |
+| Gemini without search | 6 of 40 |
+| GPT-OSS without search | 3 of 38 |
+| GPT-OSS with search (13 of the 20 questions) | 6 of 26 |
 
-Primary scope contains Google, ChatGPT, Gemini, and Perplexity. Extended scope contains Claude and Microsoft Copilot. The scopes are always reported separately before they are combined into the all-platform view.
+- **Search fixed the products that do not exist.** We asked the same model the same 13 questions. Without search, 16 of 25 products could not be found anywhere. With search, it was 0 of 26. That difference is clear (Fisher's exact test, p below 0.001).
+- **Most prices were still not right for a shopper.** On those 13 questions, 1 of 25 recommendations was usable without search and 6 of 26 with it. That is not a clear difference with this many answers (p about 0.10).
+- **Hinglish made no clear difference.** In English 8 of 52 were usable, in Hinglish 7 of 52.
 
-A complete generic response can validly have an empty `vendor_order` when it contains no substantive vendor recommendation. That is recorded as an observation, not treated as missing data.
+This is a small sample, checked at one shop per product on 27 and 29 December 2026.
 
-## Key findings from the frozen snapshot
+## How it works
 
-| Scope | Typewise mention rate | Typewise citation rate | Leading competitor |
-| --- | ---: | ---: | --- |
-| Primary | 12/80 (15.00%) | 9/80 (11.25%) | Zendesk |
-| Extended | 0/40 (0.00%) | 0/40 (0.00%) | Intercom |
-| All platforms | 12/120 (10.00%) | 9/120 (7.50%) | Zendesk |
+1. 20 shopping questions, each in English and Hinglish: [data/questions.csv](data/questions.csv).
+2. Gemini and an open OpenAI model answer without web search. The same open model answers 13 of the questions again with search. Answers from the ChatGPT and Gemini apps can be added by hand, but none are in the results.
+3. Every raw answer is saved in `data/runs/` and never edited.
+4. Claude Code, an AI assistant, found the shop pages. Many prices were typed by a person who read them on the page, and the person confirmed or corrected every result. 94 of the 106 checks were blind: neither had seen the AI's price. The other 12 are marked, and [the method](docs/METHOD.md#checking-the-claims-stage-2) says why.
+5. Claude Code also read the few answers that the code could not read clearly.
 
-The current analysis contains 16 data-backed opportunities. Typewise was absent from all four primary-platform observations for eight of the 20 query summaries: Q001, Q002, Q005–Q008, Q013, and Q017.
+There is also a **live checker**: paste an AI's answer, or ask a shopping question, and see the facts for each product. On the website it runs on Render's free plan, which can need a minute to wake up. You can also run it on your own computer: [docs/CHECKER.md](docs/CHECKER.md).
 
-These are results from the captured observation period. They are not permanent market-share estimates, causal findings, or predictions of future platform behaviour.
+The **brand report** counts, for each question, in how many answers the AIs named each brand, and shows what we found when we checked its products. It is not a ranking of brands. The rules: [docs/METHOD.md](docs/METHOD.md#the-brand-report).
 
-## Dashboard
+Method and limits: [docs/METHOD.md](docs/METHOD.md). Stages: [docs/PLAN.md](docs/PLAN.md).
 
-The Streamlit dashboard has seven sections:
+## Earlier work, and what we add
 
-- Executive summary
-- Visibility analysis
-- Query-gap analysis
-- Competitor analysis
-- Opportunity backlog
-- Evidence view
-- Data quality
+- **SparkToro and Gumshoe** (early 2026) found that AI tools rarely give the same list of brands twice ([Search Engine Land's report](https://searchengineland.com/ai-recommendation-lists-rarely-repeat-study-468076)).
+- **FTA Global**, "The Context Report" (September 2026), found that recommended brands change with the buyer's city and language ([MediaNews4u's report](https://www.medianews4u.com/nearly-3-of-top-5-ai-recommended-brands-change-across-markets-fta-global/)).
 
-It reads the canonical final analysis without importing observations or changing production data.
+These links are press coverage. So repeating lists is not our main subject. We ask whether the recommended product exists and whether the price is right, test the same model with web search on and off, compare English with Hinglish, and publish every raw answer.
 
-```powershell
-streamlit run app.py
-```
+## How to run it
 
-Live dashboard: [typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/).
-
-## Example: Q003
-
-**Query:** `Enterprise customer service automation software`
-
-The primary scope has all four platform observations for Q003. Typewise appeared on ChatGPT at position 6 and was directly cited; it was absent from the other three primary responses. Salesforce was the leading competitor in the query-level result.
-
-The deterministic backlog ranks this as `OPP001` with a score of 23. Its matched evidence is E008 (automation levels, approvals, simulations, and audit trails), E004 (a published STEF Salesforce workflow example), and E005 (published EU hosting and encryption controls). The selected local asset is a buyer guide, not a claim that any platform should mention Typewise.
-
-## Project structure
-
-```text
-data/             Frozen query, observation, and evidence CSV datasets.
-research/         Retained captures, reviewed vendor orders, and future rerun isolation.
-src/              Validation, normalization, analysis, reporting, and launch-readiness modules.
-tests/            Regression and data-integrity tests.
-outputs/          Deterministic reports, CSV exports, and canonical final analysis.
-growth_assets/    Local publication-ready asset generated from verified evidence.
-launch_materials/ Distribution copy and demo materials; neither has been published or recorded.
-docs/             Collection, methodology, scoring, quality, deployment, and launch notes.
-app.py            Read-only Streamlit dashboard entry point.
-```
-
-## Running locally
-
-The pinned dependencies have been verified with Python 3.12. Create a virtual environment, install them, validate the data, run the tests, and start the dashboard:
+You need Python 3.12 and free Gemini and Groq API keys. These commands are for Windows PowerShell.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m src.validate_data
-python -m pytest
-streamlit run app.py
+Copy-Item .env.example .env    # then paste your keys into .env
+python -m sifarish.collect --run 2026-W52-main --dry-run   # show the plan, call nothing
+python -m sifarish.collect --run 2026-W52-main             # ask everything that is missing
+python -m sifarish.validate                                # check the saved answers
+python -m sifarish.extract --run 2026-W52-main             # read the products and prices
+python -m sifarish.check --run 2026-W52-main --list        # products to look up, for Claude Code
+python -m sifarish.confirm --run 2026-W52-main             # confirm what Claude Code found
+python -m sifarish.add_app_answer --run 2026-W52-main      # optional: copy app answers, then repeat
+python -m sifarish.sources --run 2026-W52-main             # did the search text say it?
+python -m sifarish.build_site --run 2026-W52-main          # make the website's two data files
+python -m sifarish.show_site                               # open the website on this computer
+pip install -r backend/requirements.txt                    # once, for the live checker
+python -m backend.start                                    # the website and the live checker together
+python -m pytest                                           # tests; no internet or keys needed
 ```
 
-## Regenerating reports and exports
+If a free limit is reached, the collector saves its progress and stops. Run the same command later.
 
-These commands rebuild the existing scope-labelled analysis, quality audit, opportunity exports, and canonical final outputs:
+## Case study 1: Typewise
 
-```powershell
-python -m src.calculate_visibility --scope primary
-python -m src.calculate_visibility --scope extended
-python -m src.calculate_visibility --scope all
-python -m src.generate_report --scope primary
-python -m src.generate_report --scope extended
-python -m src.generate_report --scope all
-python -m src.score_opportunities --scope primary
-python -m src.audit_observations
-python -m src.final_reporting
-```
+The project started as the Typewise Findability Engine, a study done in July 2026 with the same method: fixed questions, saved raw answers and measurement by code. It asked 20 buyer questions about customer support software on 6 platforms (Google, ChatGPT, Gemini, Perplexity, Claude, Copilot).
 
-The dashboard reads `outputs/final_analysis.json`. It does not recalculate metrics at runtime or mutate the frozen datasets.
+| Scope | Answers that mention Typewise |
+| --- | ---: |
+| Primary (Google, ChatGPT, Gemini, Perplexity) | 12 of 80 (15%) |
+| Extended (Claude, Copilot) | 0 of 40 (0%) |
+| All six platforms | 12 of 120 (10%) |
 
-## Methodology
+It ranks 16 opportunities and has 308 passing tests. These numbers describe the captured answers only; they are not market shares or predictions.
 
-Each observation uses the exact stored query text and a fresh platform search or conversation. The protocol does not use follow-up prompts to obtain a preferred answer. Vendor order is derived from the first substantive appearance, then checked against a reviewed vendor-order baseline.
+- [Read the study](case-studies/typewise/README.md)
+- [Open the live dashboard](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/)
 
-Primary and extended platforms remain separate analytical scopes. Only visible citations and captured HTTP(S) URLs become citation domains. When account state, region, source URL, or other metadata is unavailable, it is retained as `Unknown` rather than inferred.
+This is an independent research project. It is not an official Typewise product or study.
 
-Read the supporting documentation for the full process:
+## Limits of the method
 
-- [Collection protocol](docs/observation_collection_protocol.md)
-- [Visibility methodology](docs/visibility_methodology.md)
-- [Evidence matching](docs/evidence_matching.md)
-- [Opportunity scoring](docs/opportunity_scoring.md)
-- [Data quality audit](docs/data_quality_audit.md)
-- [Launch readiness](docs/launch_readiness.md)
+- API answers can differ from what you see in the apps.
+- A few models, 20 questions and one run are a small sample.
+- A price check is true for one page on one day.
+- We compared with one shop per product. Another shop can have another price.
+- We have not measured yet how well our code reads the answers. For that, a person will read 60 of them.
 
-## Limitations
+## Author
 
-- Platform responses can change with time, region, account state, model, personalization, and product changes.
-- Some visible citation labels did not expose usable source URLs; those URLs remain unavailable.
-- The dataset is observational and is not a market-share study.
-- Evidence matches and opportunity recommendations are evidence-backed prioritization inputs, not causal guarantees.
-- This is not an official Typewise study, product, or publication.
-
-## Tests and data integrity
-
-The latest full run passed **308 tests**. The project also checks deterministic output generation, duplicate reviewed-order keys, atomic observation import, canonical vendor extraction, and the read-only dashboard contract.
-
-The Q001–Q020 collection is frozen at 120 observations. Production data and reviewed orders are validated before analysis; the planned controlled rerun is isolated and must not overwrite the baseline.
-
-## Status
-
-### Completed
-
-- Query collection, normalization, and reviewed vendor-order validation
-- Scoped visibility, competitor, and query-gap analysis
-- Evidence matching and deterministic opportunity scoring
-- Read-only dashboard, final reports, exports, and local launch materials
-
-## Author and disclosure
-
-Built by Anshuman Anand Nayak as an independent research and engineering project. It is not an official Typewise product or publication.
+Anshuman Anand Nayak

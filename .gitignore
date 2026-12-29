@@ -28,3 +28,16 @@ Thumbs.db
 outputs/*
 !outputs/.gitkeep
 !outputs/final_*
+
+# The same rules for the Typewise study after it moved.
+case-studies/typewise/outputs/*
+!case-studies/typewise/outputs/.gitkeep
+!case-studies/typewise/outputs/final_*
+
+# Local count of requests, for daily caps
+data/runs/request_log.jsonl
+# Web page text returned by search. Kept on this computer, never published.
+data/runs/*/search_evidence.jsonl
+
+# Times of live-checker questions, for the daily limit
+backend/usage_log.jsonl
