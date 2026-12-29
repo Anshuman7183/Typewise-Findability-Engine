@@ -6,15 +6,15 @@ The Typewise study stays unchanged as case study 1.
 
 ## Order of work from 27 December 2026
 
-The website is at https://anshuman7183.github.io/sifarish/. Nothing more is merged or published until the owner says so.
+Steps A, B, C and E are done. The fix test (step D) is next. The website is at https://anshuman7183.github.io/sifarish/. The owner decides when something is merged or published.
 
 | Step | What | State |
 | --- | --- | --- |
-| A | **Live checker**: paste an AI's answer or ask a question, and see the facts for each product. [How it works](CHECKER.md) | Built. On the website it runs on Render's free plan, which can need a minute to wake up. The owner starts it there |
-| B | **Brand report**: for each question, how many answers named each brand, and what our checks found. [Counting rules](METHOD.md#the-brand-report) | Built. It updates with each `build_site` |
+| A | **Live checker**: paste an AI's answer or ask a question, and see the facts for each product. [How it works](CHECKER.md) | Done: built on 27 December 2026, online since 29 December 2026 on Render's free plan, which can need a minute to wake up |
+| B | **Brand report**: for each question, how many answers named each brand, and what our checks found. [Counting rules](METHOD.md#the-brand-report) | Done: built on 27 December 2026, with all 20 questions since 29 December 2026. It updates with each `build_site` |
 | C | **All 20 questions** collected and checked (stages 1 to 3 below) | Done on 29 December 2026: all 20 are collected and checked. [What we found](../README.md#what-we-found) |
-| D | **Fix test**: strict rules for the AI, and our own code check. [The plan](METHOD.md#the-fix-test) | Built and tried on one practice question. The real run waits for the owner. Its result is added to the site later, as an update |
-| E | **Launch** (stage 4 below), before the fix test has a result | Website published on 29 December 2026. Steps 5 and 6 of [the launch steps](LAUNCH.md) are left: Render and the dashboard |
+| D | **Fix test**: strict rules for the AI, and our own code check. [The plan](METHOD.md#the-fix-test) | **Next.** Built, and tried on one practice question. The real run has not started. Its result is added to the site as an update |
+| E | **Launch** (stage 4 below), before the fix test has a result | Done on 29 December 2026: the website, the live checker and the Typewise dashboard are online. [The steps](LAUNCH.md) |
 
 ## Stage 1: Collect (done)
 
@@ -41,11 +41,12 @@ Rules in full: `docs/METHOD.md`. They were written on trial answers, before any 
 - One model against another.
 - Always show the number of answers behind each figure, and say so when a difference is too small to mean anything.
 
-## Stage 4: Launch
+## Stage 4: Launch (done on 29 December 2026)
 
-The website in `site/` shows the real data. It is published at https://anshuman7183.github.io/sifarish/. The launch steps are in `docs/LAUNCH.md`.
+The website in `site/` shows the real data. It is published at https://anshuman7183.github.io/sifarish/. How it was launched, and how to update or undo it: [LAUNCH.md](LAUNCH.md).
 
 - A bold, interactive website that opens with the main finding.
 - A visitor picks a question and sees what the AI said next to the price we found.
 - The live checker (step A) replaces the earlier idea of an "Ask it live" box with two models. On the published site it runs on Render's free plan.
-- The repository is renamed to `sifarish`. Still to do: put the Typewise dashboard back online, and set up a scheduled run.
+- The repository is renamed to `sifarish`, and the Typewise dashboard is back online.
+- A scheduled run was planned too. It is not set up.
