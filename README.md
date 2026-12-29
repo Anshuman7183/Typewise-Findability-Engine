@@ -45,10 +45,13 @@ The first two use the [live checker](docs/CHECKER.md), a free server that can ne
 
 ```mermaid
 flowchart LR
-    A["20 questions,<br>English and Hinglish"] --> B["AI answers,<br>all saved"]
-    B --> C["Code reads products<br>and picks some"]
-    C --> D["Shop page found,<br>person confirms"]
+    A["20<br>questions"] --> B["AI answers,<br>all saved"]
+    B --> C["Products<br>and prices"]
+    C --> D["Shop page,<br>confirmed"]
     D --> E["Website"]
+    %% An invisible box: GitHub's own buttons cover the right end of a diagram.
+    E ~~~ F[" "]
+    style F opacity:0
 ```
 
 1. Gemini and GPT-OSS, an open OpenAI model, answer [20 questions](data/questions.csv) without web search. GPT-OSS answers 13 of them again with search.
