@@ -192,6 +192,7 @@ html:has(.whole-answer:not(:empty)) { scroll-padding-top: 4.5rem; } /* the strip
 .switch button:hover { background: var(--paper); }
 .switch button[aria-pressed="true"], .switch button[aria-selected="true"] { background: var(--ink); color: #fff; }
 .wall-summary { margin-top: 1rem; min-height: 3.2em; max-width: 44rem; }
+.wall-finding { display: block; margin-bottom: .4rem; }
 .wall-groups { display: flex; flex-wrap: wrap; gap: 2.5rem 2.5rem; margin-top: 1rem; align-items: flex-start; }
 .group { flex: 1 1 20rem; min-width: 0; }
 .group h3 { font-size: 2rem; }
@@ -265,7 +266,7 @@ html:has(.whole-answer:not(:empty)) { scroll-padding-top: 4.5rem; } /* the strip
 .checks-part p + p { margin-top: .5rem; }
 .checks .who, .checks .seller, .checks .shop-pages { display: block; line-height: 1.35; }
 .checks .who, .checks .shop-pages { font-size: 1rem; color: var(--soft); }
-.checks td, .checks th { overflow-wrap: anywhere; }
+.checks td, .checks th { overflow-wrap: break-word; }  /* a column is never narrower than its price */
 .checks b, .checks td[data-label="Checked"] { white-space: nowrap; }
 .made { padding-left: 1.2rem; margin-top: .9rem; max-width: 50rem; }
 .made li + li { margin-top: .4rem; }
@@ -380,7 +381,7 @@ dialog .stamp { display: flex; width: fit-content; margin-bottom: 1.6rem; }
   .checks tbody th { font: 700 1.4rem/1.15 var(--label); border: 0; padding: 0 0 .3rem; }
   .checks td { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; }
   .checks td::before { content: attr(data-label); color: var(--soft); flex: none; }
-  .checks td > div { text-align: right; min-width: 0; }
+  .checks td > div { text-align: right; min-width: 0; overflow-wrap: anywhere; }
   .checks tr td:last-child { border: 0; }
 }
 @media (max-width: 500px) {
