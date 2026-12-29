@@ -20,6 +20,8 @@ function fill(data) {
   }
 }
 
+const allChecked = (totals) => totals.questions_checked === totals.questions;
+
 function opening(data) {
   const t = data.totals;
   if (!t.checked) return; // the page's question stays, with no numbers
@@ -28,8 +30,8 @@ function opening(data) {
     el("span", {}, el("b", {}, String(t.usable)), ` ${t.usable === 1 ? "was" : "were"} usable.`));
   const c = data.claims.find((x) => x.id === data.opening);
   document.getElementById("opening-count").textContent =
-    `${t.questions_checked} of ${t.questions} questions checked so far.` +
-    (t.left_out ? ` ${t.left_out} more could not be checked and ${t.left_out === 1 ? "is" : "are"} not counted.` : "") +
+    (allChecked(t) ? `All ${t.questions} questions are checked.` : `${t.questions_checked} of ${t.questions} questions checked so far.`) +
+    (t.left_out ? ` ${t.left_out} more recommendation${t.left_out === 1 ? "" : "s"} could not be checked and ${t.left_out === 1 ? "is" : "are"} not counted.` : "") +
     (c ? " The tag shows one example, picked by a fixed random number, not by a person." : "");
   if (!c) return;
   const place = document.getElementById("opening-tag");
@@ -48,7 +50,7 @@ function methodBill(data) {
   const t = data.totals;
   const line = (label, value) => el("div", { class: "bill-row" }, el("dt", {}, label), el("dd", {}, value));
   document.getElementById("method-bill").append(
-    el("p", { class: "bill-title" }, "Count so far"),
+    el("p", { class: "bill-title" }, allChecked(data.totals) ? "The count" : "Count so far"),
     el("dl", { class: "bill-rows" },
       line("Questions checked", `${t.questions_checked} of ${t.questions}`),
       line("Recommendations looked up", String(t.claims)),

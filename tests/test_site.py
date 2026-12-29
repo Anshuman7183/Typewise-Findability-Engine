@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from sifarish import build_site, check, extract, settings, storage
+from sifarish import build_site, check, compare_fix, extract, settings, storage
 from tests.make_sample_site import make
 from tests.test_checking import SOLD_AT, make_run, typing
 
@@ -129,6 +129,39 @@ def test_ready_to_publish(tmp_path):
     (site / "data.json").write_text("{", encoding="utf-8")
     with pytest.raises(SystemExit, match="cannot be read"):
         ready()
+
+
+def test_the_findings_in_the_readme_are_the_built_numbers():
+    data = json.loads((settings.SITE_DIR / "data.json").read_text(encoding="utf-8"))
+    readme = (settings.ROOT / "README.md").read_text(encoding="utf-8")
+    searched = {c["question_id"] for c in data["claims"] if c["source"] == "gptoss_search"}
+
+    def group(test):
+        return [c for c in data["claims"] if test(c) and not c["left_out"]]
+
+    def usable(claims):
+        return f"{sum(c['usable'] for c in claims)} of {len(claims)}"
+
+    def not_found(claims):
+        return f"{sum(c['status'] == check.NO_SUCH for c in claims)} of {len(claims)}"
+    t = data["totals"]
+    off = group(lambda c: c["source"] == "gptoss" and c["question_id"] in searched)
+    on = group(lambda c: c["source"] == "gptoss_search")
+    assert t["questions_checked"] == t["questions"] == 20 and len(searched) == 13
+    for text in (f"{t['usable']} of {t['checked']} recommendations", f"{t['left_out']} more could not be checked",
+                 f"Gemini without search | {usable(group(lambda c: c['source'] == 'gemini'))} |",
+                 f"GPT-OSS without search | {usable(group(lambda c: c['source'] == 'gptoss'))} |",
+                 f"(13 of the 20 questions) | {usable(on)} |",
+                 f"Without search, {not_found(off)} products", f"With search, it was {not_found(on)}.",
+                 f"{usable(off)} recommendations was usable without search and {usable(on)} with it",
+                 f"In English {usable(group(lambda c: c['language'] == 'en'))} were usable, "
+                 f"in Hinglish {usable(group(lambda c: c['language'] == 'hinglish'))}.",
+                 f"{t['blind']} of the {t['claims']} checks were blind"):
+        assert text in readme, text
+    p = [compare_fix.fisher(a, len(off) - a, b, len(on) - b) for a, b in (
+        (sum(c["status"] == check.NO_SUCH for c in off), sum(c["status"] == check.NO_SUCH for c in on)),
+        (sum(c["usable"] for c in off), sum(c["usable"] for c in on)))]
+    assert p[0] < 0.001 and round(p[1], 2) == 0.10
 
 
 def test_the_site_folder_has_no_sample_and_no_absolute_paths():

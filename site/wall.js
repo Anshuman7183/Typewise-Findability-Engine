@@ -40,6 +40,15 @@ export function startWall(data) {
   const on = idsOf("gptoss_search");
   const both = new Set([...idsOf("gptoss")].filter((id) => on.has(id)));
 
+  // One sentence about the products that do not exist, counted from the tags below it.
+  function notFound() {
+    const count = (source) => {
+      const checked = data.claims.filter((c) => c.source === source && both.has(c.question_id) && !c.left_out);
+      return `${checked.filter((c) => c.status === "no such product found").length} of ${checked.length}`;
+    };
+    return `Without search, ${count("gptoss")} products could not be found anywhere; with search, ${count("gptoss_search")}.`;
+  }
+
   const VIEWS = {
     result: {
       label: "By result",
@@ -52,6 +61,7 @@ export function startWall(data) {
       groupOf: (c) => (!both.has(c.question_id) ? NOT_COMPARED
         : { gptoss_search: "Search on", gptoss: "Search off" }[c.source] || NOT_COMPARED),
       order: ["Search on", "Search off", NOT_COMPARED],
+      finding: both.size ? notFound() : null,
       text: `One model, with and without web search, on the ${both.size} questions checked for both.`,
     },
     language: {
@@ -117,8 +127,8 @@ export function startWall(data) {
         moreButton(name, all, few));
     }).filter(Boolean));
 
-    summary.textContent = view.text + (key === "result" ? ""
-      : " The groups are small, so a small difference may be chance.");
+    summary.replaceChildren(...[view.finding && el("strong", { class: "wall-finding" }, view.finding),
+      view.text + (key === "result" ? "" : " The groups are small, so a small difference may be chance.")].filter(Boolean));
     if (!animate || calm()) return;
     for (const [id, tag] of tags) {
       if (!tag.isConnected) continue;
