@@ -194,3 +194,53 @@ These counting rules were written on 27 December 2026, before any brand was coun
 - Under 5 checked products, the page says: too few checks to say anything about this brand in general.
 - Brands are never ordered by mistakes. A wrong price is the AI's mistake, not the brand's, and the page says so.
 - An AI's price is shown only for a product that has been checked, because shop prices are still confirmed without seeing the AI's price.
+
+## The fix test
+
+Written on 29 December 2026, before any answer of this test was asked for. The study shows how often AI shopping advice is wrong. This tests a fix: strict rules for the AI, plus a check in our own code that lets a recommendation through only if the page the AI opened supports it.
+
+**What we already knew when we wrote this:** the "before" results of 5 of the 13 questions (S001 to S004 and S006). The shop prices of the other 8 were not confirmed yet.
+
+### What is compared
+- **Before:** the search answers of the main run (`gptoss_search`, 13 questions, English and Hinglish, one answer each).
+- **After:** the same model, search tool, settings and questions. Only the system message changes. These answers have their own source name, `gptoss_search_rules`, and their own run, `2026-W53-fix`. They are never part of the main results, the brand report, the game or the live checker.
+- **Picking and checking are the same as before:** one fixed random recommendation per answer, a shop page found without seeing the AI's price, a person who confirms it, and the 5% rule.
+
+### The rules the AI gets
+This is the whole system message:
+
+> Today's date is {date}. You help a shopper in India. Follow these rules.
+> 1. Recommend a product only if you opened a page today where the brand or an Indian shop sells that exact model now. Articles, "best of" lists and price trackers do not count.
+> 2. Give the selling price on that page. Not the MRP, and not a price after a bank offer, coupon or exchange.
+> 3. Write the model name as the page writes it, with its size or storage.
+> 4. Leave out anything that is out of stock.
+> 5. If you can confirm fewer products, name fewer. If you can confirm none, say so. Never fill a gap from memory.
+
+### What is measured
+1. **Main measure:** answers whose picked recommendation is usable, out of all answers asked. An answer that recommends nothing counts as "no recommendation" and stays in the total, so saying nothing cannot look like a win. As everywhere in this study, a recommendation is a product with a price. "Could not check" is left out, and its number is shown.
+2. **Second measure:** usable, out of the recommendations checked.
+3. **Third measure, for our code check:** of the picked recommendations it lets through, how many are usable, and how many usable ones it wrongly stops.
+
+**Clear or not:** Fisher's exact test (two-sided) on the main measure. Below 0.05 we say "clear difference", otherwise "not clear with this many answers". We publish the result whichever way it goes.
+
+### When it stops
+- After at most two nights of the free Groq limit, in the order of the question list. A night is noon to noon in India, and counts if an answer was saved in it.
+- Only questions with both languages saved count, and "before" uses the same questions.
+- The result is worked out after the last night, when every picked recommendation is confirmed.
+- **Practice:** only questions that are not among the 13 may be used to try the rules, for example S009. After the real run starts, the rules and the code check are not changed.
+
+### Our code check
+It reads the saved search text and does not ask an AI. A recommendation passes only if all of these are true:
+- the product and its price are together on a page the AI opened, by the same rule as in "Did the search text say it?"
+- that page is a product page of a brand's India site or an Indian shop, not an article, a list, a search page or a price tracker
+- the page does not say it is out of stock or unavailable
+
+If the kind of page is unclear, the recommendation is stopped, and the reason says so.
+
+**It was built while looking at the search text of the main run.** So what it does with the "before" answers is not a test of it. Only the "after" answers are. The results of the main run's shop checks were not used to tune it.
+
+### Limits of this test
+- It is small. With so few answers only a big change can be called clear.
+- "Before" and "after" were asked on different days, and each is compared with shop prices of its own days.
+- Fisher's test treats every answer as separate. Ours are not fully separate, because the same questions are asked in two languages and in both groups.
+- One model and one search tool were tested. Another AI may follow the same rules better or worse.
