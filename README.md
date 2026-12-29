@@ -4,14 +4,32 @@ Sifarish asks AI what to buy, the way an Indian shopper would, and saves every r
 
 "Sifarish" is Hindi for recommendation. People also use it for getting picked through influence instead of merit.
 
-**Status: collecting and checking.** There are no findings yet.
+**Status:** all 20 questions are asked and checked. The website is not published yet.
+
+## What we found
+
+We checked 106 recommendations: one English and one Hinglish recommendation for each AI and question. **Usable** means sold in India now, at a price within 5% of the shop we checked.
+
+- **15 of 104 recommendations were usable.** 2 more could not be checked and are not counted.
+
+| AI | Usable |
+| --- | ---: |
+| Gemini without search | 6 of 40 |
+| GPT-OSS without search | 3 of 38 |
+| GPT-OSS with search (13 of the 20 questions) | 6 of 26 |
+
+- **Search fixed the products that do not exist.** We asked the same model the same 13 questions. Without search, 16 of 25 products could not be found anywhere. With search, it was 0 of 26. That difference is clear (Fisher's exact test, p below 0.001).
+- **Most prices were still not right for a shopper.** On those 13 questions, 1 of 25 recommendations was usable without search and 6 of 26 with it. That is not a clear difference with this many answers (p about 0.10).
+- **Hinglish made no clear difference.** In English 8 of 52 were usable, in Hinglish 7 of 52.
+
+This is a small sample, checked at one shop per product on 27 and 29 December 2026.
 
 ## How it works
 
 1. 20 shopping questions, each in English and Hinglish: [data/questions.csv](data/questions.csv).
-2. Gemini and an open OpenAI model answer without web search. The same open model answers again with search. Some answers are also copied by hand from the ChatGPT and Gemini apps.
+2. Gemini and an open OpenAI model answer without web search. The same open model answers 13 of the questions again with search. Answers from the ChatGPT and Gemini apps can be added by hand, but none are in the results.
 3. Every raw answer is saved in `data/runs/` and never edited.
-4. Claude Code, an AI assistant, found the shop pages. Many prices were typed by a person who read them on the page, and the person confirmed or corrected every result. 7 of the first 31 products were looked at again by a Claude that had seen AI answers, so those checks are marked not blind. This does not apply to the app answers, which the person copied by hand.
+4. Claude Code, an AI assistant, found the shop pages. Many prices were typed by a person who read them on the page, and the person confirmed or corrected every result. 94 of the 106 checks were blind: neither had seen the AI's price. The other 12 are marked, and [the method](docs/METHOD.md#checking-the-claims-stage-2) says why.
 5. Claude Code also read the few answers that the code could not read clearly.
 
 There is also a **live checker**: paste an AI's answer, or ask a shopping question, and see the facts for each product. It runs on your own computer for now: [docs/CHECKER.md](docs/CHECKER.md).
@@ -75,7 +93,8 @@ This is an independent research project. It is not an official Typewise product 
 - API answers can differ from what you see in the apps.
 - A few models, 20 questions and one run are a small sample.
 - A price check is true for one page on one day.
-- Only part of the 20 questions has been checked so far.
+- We compared with one shop per product. Another shop can have another price.
+- We have not measured yet how well our code reads the answers. For that, a person will read 60 of them.
 
 ## Author
 

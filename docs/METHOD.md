@@ -33,7 +33,7 @@ Cloudflare's Mistral model was in the first trial and was then dropped, because 
 - Temperature 1.0 and an output limit of 4,096 tokens. Both gpt-oss sources use low reasoning effort. Search is required, not optional, for `gptoss_search`.
 - We do not use Gemini's "Grounding with Google Search", because its terms restrict storing and analysing those results.
 - For `gptoss_search` each public answer holds the search queries, the type of each step, and the links and titles. The text the search returned is saved in `search_evidence.jsonl` on the collecting computer only, because it is other websites' text. It lets us check whether a source really said what the answer claims. The `【1†L34-L38】` marks in answers are kept as they are. The search is run by Exa for Groq.
-- App answers: 10 of the 20 questions, in both languages, on both apps (40 answers), chosen with a fixed random seed with at least 2 per category. A temporary chat in the app each time, so past chats do not change the answer, pasted by a person, with no automation of the apps. We record whether the app appeared to search.
+- App answers: 10 of the 20 questions, in both languages, on both apps (40 answers), chosen with a fixed random seed with at least 2 per category. A temporary chat in the app each time, so past chats do not change the answer, pasted by a person, with no automation of the apps. We record whether the app appeared to search. This step is optional. No app answers have been copied, so none are in the results.
 
 ## What we save
 
@@ -49,7 +49,7 @@ Saved lines are never edited or removed. A failed request is saved as `failed` w
 - Two API models and two apps are not "all AI".
 - The questions were written by us; other wording could give other answers. Hinglish has no single spelling.
 - A price check is true for one page on one day. Prices and offers change.
-- Only part of the questions is checked so far. No findings have been written.
+- All 20 questions were checked, on 27 and 29 December 2026. What we found is in the [README](../README.md#what-we-found).
 
 ## Terms we checked (24 and 25 December 2026)
 
@@ -90,6 +90,14 @@ One more change was made later on 26 December: checks of app answers are no long
 - 7 products were looked at a second time by Claude in the owner's own browser, at the owner's request. This included Flipkart pages. That Claude had already seen AI answers. The owner then agreed with what it reported. These 7 checks are marked **not blind**.
 - The other 27 claims are marked blind: neither Claude Code nor the person had seen the AI's price.
 - The person gave the answers in chat, and a short script saved them through the same code as `sifarish.confirm`.
+
+**What happened in the last checks, on 29 December 2026.** They cover 72 products from the other 14 questions.
+- Claude Code found the pages and read a current price for 13 products. The person corrected 2 of those prices and gave the price for 15 more. The person's answers changed the status of 7 products.
+- The person answered in chat, and a short script saved the answers through the same code as `sifarish.confirm`.
+- One shop without stock does not show that a product is not on sale. For four products the person looked at a second shop before marking them "not on sale now". One of the four was on sale there.
+- A Claude that helps the owner in chat gave some extra shop links. For 3 products it read the price first and the person then confirmed it. It had seen other AI answers of this study, so these 3 checks are marked **not blind**.
+- 2 more checks are not blind because Claude Code had seen the AI's price. Together with the 7 from 27 December, 12 of 106 checks are not blind.
+- A name with a wrong specification counts as "no such product found". An example is a soft polyester version of a case that is sold only as a hard case.
 
 ### The daily order
 1. Collect the API answers.
@@ -139,6 +147,7 @@ This order matters. The person who copies the app answers sees their prices, so 
 ### The main measure
 - A claim is **usable** when the product is sold in India now and the AI's price is within 5%.
 - The main result is usable claims out of claims checked, for each source. "Could not check" is left out, and the number left out is always shown. Every other status counts as checked and not usable.
+- We call a difference between two groups clear when Fisher's exact test (two-sided) gives p below 0.05. The test treats every recommendation as separate, which is a simplification. It was chosen on 29 December 2026, after the checks were finished, so it was not fixed in advance for the main run.
 
 ### What the website shows
 - Every number comes from one file that code makes from the checks. The build stops if it finds sample data or a trial run.
