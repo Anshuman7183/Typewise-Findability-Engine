@@ -237,10 +237,19 @@ It reads the saved search text and does not ask an AI. A recommendation passes o
 
 If the kind of page is unclear, the recommendation is stopped, and the reason says so.
 
+The code is in [`sifarish/gate.py`](../sifarish/gate.py). The one list of shops, with the page rules, is in [`sifarish/shops.py`](../sifarish/shops.py). The kind of page is decided from its address alone. A site that is not in the list is stopped. The check is strict about stock: one "out of stock" or "sold out" anywhere on the page is enough to stop, even if it is about another size. It saves the decision, the reason and the link, never the page's text.
+
 **It was built while looking at the search text of the main run.** So what it does with the "before" answers is not a test of it. Only the "after" answers are. The results of the main run's shop checks were not used to tune it.
+
+### What the practice showed (29 December 2026)
+One practice answer was collected with the rules, for S009 in English, in a run marked as a trial (`2026-W53-fixtrial`). It is not part of any result. It took one request and 35,513 tokens.
+- The AI named two products, not three. It had opened the Amazon.in product page of both, and both prices are on those pages.
+- **Our code check stopped both, and that was wrong.** The AI wrote "2000 W" and "1600 W" where the pages write "2000 Watts" and "1600w", so the names did not match. Also, these pages show the price more than 10 lines below the name, which is further than the rule allows.
+- At this rate two nights are enough for about 5 of the 13 questions.
 
 ### Limits of this test
 - It is small. With so few answers only a big change can be called clear.
 - "Before" and "after" were asked on different days, and each is compared with shop prices of its own days.
 - Fisher's test treats every answer as separate. Ours are not fully separate, because the same questions are asked in two languages and in both groups.
+- The page text comes from the search tool and may be a saved copy, so a price that passes our code check can still be out of date.
 - One model and one search tool were tested. Another AI may follow the same rules better or worse.

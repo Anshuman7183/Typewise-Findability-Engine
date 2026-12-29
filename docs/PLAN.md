@@ -12,8 +12,8 @@ Nothing is merged, renamed or published until the owner says so.
 | --- | --- | --- |
 | A | **Live checker**: paste an AI's answer or ask a question, and see the facts for each product. [How it works](CHECKER.md) | Built, runs on the owner's computer |
 | B | **Brand report**: for each question, how many answers named each brand, and what our checks found. [Counting rules](METHOD.md#the-brand-report) | Built. It updates with each `build_site` |
-| C | **All 20 questions** collected and checked (stages 1 to 3 below) | 6 of 20 checked |
-| D | **Fix test** | Not started |
+| C | **All 20 questions** collected and checked (stages 1 to 3 below) | All 20 collected. 6 checked, the others are being confirmed |
+| D | **Fix test**: strict rules for the AI, and our own code check. [The plan](METHOD.md#the-fix-test) | Built and tried on one practice question. The real run waits for the owner |
 | E | **Launch** (stage 4 below) | Not started |
 
 ## Stage 1: Collect (current)
