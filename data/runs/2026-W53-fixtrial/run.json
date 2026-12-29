@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-W53-fixtrial",
+  "format": 3,
+  "question_list_version": "v2",
+  "providers": {
+    "gptoss_search_rules": {
+      "model": "openai/gpt-oss-120b",
+      "repeats": 1,
+      "question_ids": null,
+      "settings": {
+        "temperature": 1.0,
+        "max_output_tokens": 4096,
+        "system_prompt": "Today's date is {date}. You help a shopper in India. Follow these rules.\n1. Recommend a product only if you opened a page today where the brand or an Indian shop sells that exact model now. Articles, \"best of\" lists and price trackers do not count.\n2. Give the selling price on that page. Not the MRP, and not a price after a bank offer, coupon or exchange.\n3. Write the model name as the page writes it, with its size or storage.\n4. Leave out anything that is out of stock.\n5. If you can confirm fewer products, name fewer. If you can confirm none, say so. Never fill a gap from memory.",
+        "web_search": true,
+        "reasoning_effort": "low",
+        "tools": [
+          {
+            "type": "browser_search"
+          }
+        ],
+        "tool_choice": "required"
+      }
+    }
+  }
+}
