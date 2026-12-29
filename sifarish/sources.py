@@ -26,17 +26,18 @@ NOT_PRICE_UNITS = re.compile(r"\s*(mah|mp|gb|tb|hz|w\b|nits)", re.I)
 
 def pages(tools):
     """The pieces of text the search returned, each with its link and title.
-    `cursor` is the step's number, which the 【…】 marks refer to."""
+    `cursor` is the step's number, which the 【…】 marks refer to. `opened` is False for a
+    piece that was only shown in the search results."""
     found = []
     for cursor, tool in enumerate(tools):
         results = (tool.get("search_results") or {}).get("results") or []
         if tool.get("type") == "browser_search":
-            found += [{"cursor": cursor, "url": r.get("url", ""), "title": r.get("title", ""),
+            found += [{"cursor": cursor, "opened": False, "url": r.get("url", ""), "title": r.get("title", ""),
                        "text": f"{r.get('title', '')}\n{r.get('content', '')}"} for r in results]
         else:
             first = results[0] if results else {}
             text = tool.get("output") or first.get("content") or ""
-            found.append({"cursor": cursor, "url": first.get("url", ""),
+            found.append({"cursor": cursor, "opened": bool(first.get("url")), "url": first.get("url", ""),
                           "title": first.get("title", ""), "text": text})
     return found
 
