@@ -19,7 +19,7 @@ FIELDS = ("claim_id", "decision", "reason", "url")
 
 GOOD = "the product and its price are on a shop's product page"
 NOTHING_OPENED = "the AI opened no page"
-NOT_ON_PAGE = "the product is not on a page the AI opened"
+NOT_ON_PAGE = "the name, as the AI wrote it, is not on a page the AI opened"
 NO_PRICE = "the page the AI opened names the product, but this price is not near it"
 NO_STOCK = "the page says something is out of stock or unavailable"
 WRONG_PAGE = {kind: f"the page is {kind}" for kind in (
