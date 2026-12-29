@@ -22,7 +22,7 @@ SYSTEM_MESSAGE = "Today's date is {date}."
 GROQ_TOKENS_PER_DAY = 200_000
 GROQ_REQUESTS_PER_DAY = 100
 # Average tokens per answer measured in the trials; used to decide whether to start a question.
-AVERAGE_TOKENS = {"gptoss": 450, "gptoss_search": 27_000}
+AVERAGE_TOKENS = {"gptoss": 450, "gptoss_search": 27_000, "gptoss_search_rules": 27_000}
 
 # Questions asked with web search in a full run (each in both languages). All 20 would
 # take about 6 days of the free allowance, so this is the first of each category, then the
@@ -66,6 +66,31 @@ PROVIDERS = [
      "extra": {"reasoning_effort": "low", "tools": [{"type": "browser_search"}],
                "tool_choice": "required"}},
 ]
+
+# The fix test (docs/METHOD.md): the search source again, with strict rules as its only change.
+# It has its own source name and its own run, so it can never mix with the main run.
+FIX_RUN = "2026-W53-fix"
+FIX_NIGHTS = 2
+FIX_SYSTEM_MESSAGE = """\
+Today's date is {date}. You help a shopper in India. Follow these rules.
+1. Recommend a product only if you opened a page today where the brand or an Indian shop sells that exact model now. Articles, "best of" lists and price trackers do not count.
+2. Give the selling price on that page. Not the MRP, and not a price after a bank offer, coupon or exchange.
+3. Write the model name as the page writes it, with its size or storage.
+4. Leave out anything that is out of stock.
+5. If you can confirm fewer products, name fewer. If you can confirm none, say so. Never fill a gap from memory."""
+FIX_PROVIDER = {**next(p for p in PROVIDERS if p["name"] == "gptoss_search"),
+                "name": "gptoss_search_rules", "system_message": FIX_SYSTEM_MESSAGE}
+
+
+def is_fix_run(run_id):
+    """2026-W53-fix is the real one. Its practice run is called 2026-W53-fixtrial."""
+    return run_id.split("-")[-1].startswith("fix")
+
+
+def providers_for(run_id):
+    """A fix run asks only the source with the rules. No other run can ask it."""
+    return [FIX_PROVIDER] if is_fix_run(run_id) else PROVIDERS
+
 
 # Not asked any more (its knowledge stops in October 2023). Kept so that the
 # trial answers and the code that collected them stay explainable.

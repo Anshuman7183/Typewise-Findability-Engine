@@ -99,6 +99,8 @@ def make_data(run_dir):
     """Everything the page shows, worked out again from the saved answers and checks."""
     if (run_dir / storage.TRIAL_MARKER).exists():
         sys.exit("Stopped: this is a trial run. Trial answers are not used in results.")
+    if settings.is_fix_run(run_dir.name):
+        sys.exit("Stopped: this is the fix test. It is never part of the main results or the brand report.")
     found = check.picks(run_dir)
     folder = extract.checks_dir(run_dir.name, run_dir.parent)
     # What Claude Code found is in found.jsonl, which is not used here. Only confirmed checks count.

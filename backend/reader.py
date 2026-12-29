@@ -200,10 +200,11 @@ def read(text):
 # ---- Facts about a product -----------------------------------------------------------------
 
 def load_shop_checks(runs_dir=settings.RUNS_DIR):
-    """Every check that a person confirmed. Trial runs are left out."""
+    """Every check that a person confirmed. Trial runs and the fix test are left out."""
     saved = []
     for path in sorted((runs_dir.parent / "checks").glob("*/checks.jsonl")):
-        if not (runs_dir / path.parent.name / storage.TRIAL_MARKER).exists():
+        run_id = path.parent.name
+        if not settings.is_fix_run(run_id) and not (runs_dir / run_id / storage.TRIAL_MARKER).exists():
             saved += [{**r, "name": same_name(r["name"])} for r in check.load_checks(path).values()
                       if r.get("confirmed_by") == extract.PERSON and r["status"] != check.COULD_NOT]
     return saved

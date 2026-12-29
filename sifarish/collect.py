@@ -40,7 +40,7 @@ def current_plan(run_id, questions, trial):
     """What this run asks. Saved once per run so that one run never mixes settings."""
     plan = {"run_id": run_id, "format": 3,
             "question_list_version": questions[0]["list_version"], "providers": {}}
-    for p in settings.PROVIDERS:
+    for p in settings.providers_for(run_id):
         search = p.get("web_search", False)
         plan["providers"][p["name"]] = {
             "model": p["model"],
@@ -50,7 +50,7 @@ def current_plan(run_id, questions, trial):
             "settings": {
                 "temperature": settings.TEMPERATURE,
                 "max_output_tokens": settings.MAX_OUTPUT_TOKENS,
-                "system_prompt": settings.SYSTEM_MESSAGE,
+                "system_prompt": p.get("system_message", settings.SYSTEM_MESSAGE),
                 "web_search": search,
                 **p.get("extra", {}),
             },
@@ -76,16 +76,16 @@ def capped_send(send, provider, log_path):
     return counted
 
 
-def system_message(moment):
+def system_message(moment, text=None):
     day = moment.astimezone(INDIA)
-    return settings.SYSTEM_MESSAGE.format(date=f"{day.day} {day:%B %Y}")
+    return (text or settings.SYSTEM_MESSAGE).format(date=f"{day.day} {day:%B %Y}")
 
 
 def ask(provider, question, env, send, sleep):
     """One answer, with at most MAX_RETRIES retries. Returns (reply, date message sent)."""
     retries = 0
     while True:
-        message = system_message(datetime.now(timezone.utc))
+        message = system_message(datetime.now(timezone.utc), provider.get("system_message"))
         try:
             status, headers, text = send(*providers.build_request(provider, question, env, message))
             providers.raise_for_status(status, headers, text)
@@ -186,7 +186,7 @@ def answer_one(plan, provider, question, repeat, run_dir, env, send, sleep):
         return "setup"
     except (providers.RequestError, providers.TemporaryError) as failure:
         error = scrub(str(failure), env)
-        message = system_message(datetime.now(timezone.utc))
+        message = system_message(datetime.now(timezone.utc), provider.get("system_message"))
     save(run_dir, make_record(plan, provider, question, repeat, result, message, error), result)
     print(f"{name} {question['question_id']} {question['language']} repeat {repeat}: "
           f"{'failed - ' + error if error else 'saved'}", flush=True)
@@ -198,7 +198,7 @@ def expected_tasks(plan, questions, ids, only=None):
     return {
         question_id: [
             (p, q, repeat)
-            for p in settings.PROVIDERS
+            for p in settings.providers_for(plan["run_id"])
             if (only in (None, p["name"])
                 and question_id in (plan["providers"][p["name"]]["question_ids"] or ids))
             for repeat in range(1, p["repeats"] + 1)
@@ -206,6 +206,18 @@ def expected_tasks(plan, questions, ids, only=None):
         ]
         for question_id in ids
     }
+
+
+def nights(times):
+    """The nights these UTC times fall in. A night is noon to noon in India."""
+    return {(datetime.fromisoformat(t).astimezone(INDIA) - timedelta(hours=12)).date() for t in times}
+
+
+def nights_are_over(run_dir, now):
+    """The fix test stops after FIX_NIGHTS nights in which an answer was saved."""
+    used = nights(r["time_utc"] for r in storage.load_answers(run_dir / "answers.jsonl")[0]
+                  if r["status"] == "ok")
+    return len(used - nights([now.isoformat()])) >= settings.FIX_NIGHTS
 
 
 def missing(tasks, done):
@@ -268,6 +280,7 @@ def main(argv=None, send=providers.send, sleep=time.sleep, env=None,
     parser.add_argument("--limit", type=int, help="only the first N questions, both languages")
     parser.add_argument("--question", action="append", help="only this question ID, e.g. S002")
     parser.add_argument("--repeats", type=int, help="trial only: repeats per source")
+    parser.add_argument("--language", choices=["en", "hinglish"], help="trial only: one language")
     parser.add_argument("--run", help="run ID, for example 2026-W52-main")
     parser.add_argument("--only", choices=[p["name"] for p in settings.PROVIDERS],
                         help="ask one source only")
@@ -289,8 +302,16 @@ def main(argv=None, send=providers.send, sleep=time.sleep, env=None,
         print(f"Run {run_id} is not a trial. Use a new run ID for a trial.")
         return 1
     trial = args.trial or marker.exists()
-    if args.repeats and not trial:
-        parser.error("--repeats is only for trials")
+    if (args.repeats or args.language) and not trial:
+        parser.error("--repeats and --language are only for trials")
+    if settings.is_fix_run(run_id):
+        if not trial and run_id != settings.FIX_RUN:
+            parser.error(f"the real fix run is called {settings.FIX_RUN}")
+        if trial and (not args.question or set(args.question) & set(settings.SEARCH_QUESTION_IDS)):
+            parser.error("practise only with --question and a question that the fix test does not use")
+        if not trial and nights_are_over(run_dir, datetime.now(timezone.utc)):
+            print(f"The fix test stops after {settings.FIX_NIGHTS} nights. Nothing was asked.")
+            return 0
     plan = current_plan(run_id, questions, trial)
     if args.repeats:
         for source in plan["providers"].values():
@@ -305,20 +326,24 @@ def main(argv=None, send=providers.send, sleep=time.sleep, env=None,
     by_question = expected_tasks(plan, questions, ids, args.only)
     if args.repeats:
         by_question = {i: [t for t in tasks if t[2] <= args.repeats] for i, tasks in by_question.items()}
-    print(f"Run {run_id}{' (trial)' if trial else ''}: {len(ids)} questions, each in every language")
+    if args.language:
+        by_question = {i: [t for t in tasks if t[1]["language"] == args.language] for i, tasks in by_question.items()}
+    by_question = {i: tasks for i, tasks in by_question.items() if tasks}  # only questions this run asks
+    print(f"Run {run_id}{' (trial)' if trial else ''}: {len(by_question)} questions, "
+          f"{'in ' + args.language if args.language else 'each in every language'}")
 
     exit_code = 0
     if args.dry_run:
         done = storage.done_keys(storage.load_answers(run_dir / "answers.jsonl")[0])
         everything = [t for tasks in by_question.values() for t in tasks]
-        for provider in settings.PROVIDERS:
+        for provider in settings.providers_for(run_id):
             name = provider["name"]
             mine = [t for t in everything if t[0]["name"] == name]
             absent = missing_keys(provider, env)
             print(f"{name} ({provider['model']}): {len(mine) - len(missing(mine, done))} saved, "
                   f"{len(missing(mine, done))} to ask; keys {'missing' if absent else 'found'}")
     else:
-        for provider in settings.PROVIDERS:
+        for provider in settings.providers_for(run_id):
             if missing_keys(provider, env):
                 print(f"{provider['name']}: skipped, add {', '.join(missing_keys(provider, env))} to .env")
         if not plan_path.exists():

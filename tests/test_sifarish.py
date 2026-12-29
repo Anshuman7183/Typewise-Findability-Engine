@@ -404,9 +404,9 @@ def test_no_new_question_when_the_day_allowance_is_too_small(monkeypatch, tmp_pa
 
 
 def test_resumes_on_a_later_day_with_a_new_date(monkeypatch, tmp_path):
-    monkeypatch.setattr(collect, "system_message", lambda moment: "Today's date is 25 December 2026.")
+    monkeypatch.setattr(collect, "system_message", lambda moment, text=None: "Today's date is 25 December 2026.")
     run(tmp_path, FakeSend(), "--only", "gptoss", "--limit", "1")
-    monkeypatch.setattr(collect, "system_message", lambda moment: "Today's date is 26 December 2026.")
+    monkeypatch.setattr(collect, "system_message", lambda moment, text=None: "Today's date is 26 December 2026.")
     assert run(tmp_path, FakeSend(), "--only", "gptoss", "--limit", "2") == 0
     dates = {r["question_id"]: r["system_message"] for r in saved(tmp_path)}
     assert dates == {"S001": "Today's date is 25 December 2026.", "S002": "Today's date is 26 December 2026."}
