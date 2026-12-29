@@ -4,7 +4,7 @@ import json
 import sys
 from collections import Counter
 
-from . import check, extract, found, settings, sources, storage
+from . import check, extract, found, gate, settings, shops, sources, storage
 
 QUESTION_COUNT = 20
 LANGUAGES = ["en", "hinglish"]
@@ -93,7 +93,7 @@ def check_checks(run_dir):
     if not folder.is_dir():
         return []
     errors, lines = [], {}
-    for name in ("claims", "extraction_review", "found", "checks", "source_checks"):
+    for name in ("claims", "extraction_review", "found", "checks", "source_checks", "gate"):
         lines[name], bad = storage.load_answers(folder / f"{name}.jsonl")
         errors += [f"{name}.jsonl line {n} is not valid JSON" for n in bad]
     answer_ids = {a["answer_id"] for a in extract.load_run_answers(run_dir)}
@@ -140,7 +140,25 @@ def check_checks(run_dir):
         if (set(r) != set(sources.FIELDS) or r["result"] not in sources.RESULTS
                 or r["method"] not in ("auto", "hand")):
             errors.append(f"source check of {r.get('claim_id')}: unexpected field or value")
+    for r in lines["gate"]:  # the same here, and no price either
+        if (set(r) != set(gate.FIELDS) or r["reason"] not in gate.REASONS
+                or (r["decision"] == gate.PASS) != (r["reason"] == gate.GOOD)):
+            errors.append(f"code check of {r.get('claim_id')}: unexpected field or value")
+        elif r["decision"] == gate.PASS and shops.page_type(r["url"]) != shops.PRODUCT:
+            errors.append(f"code check of {r['claim_id']}: passed, but the link is not a product page")
     return errors
+
+
+def check_not_mixed(run_id, plan):
+    """The fix test has its own source and its own run. Neither may appear with the others."""
+    fix, names = settings.FIX_PROVIDER["name"], list(plan["providers"])
+    if not settings.is_fix_run(run_id):
+        return [f"{fix} belongs only in a fix run"] if fix in names else []
+    if names != [fix]:
+        return [f"a fix run may hold only {fix}"]
+    if plan["providers"][fix]["settings"]["system_prompt"] != settings.FIX_SYSTEM_MESSAGE:
+        return ["the rules are not the ones this run was started with"]
+    return []
 
 
 def check_run(run_dir):
@@ -167,6 +185,7 @@ def check_run(run_dir):
     if plan:
         if plan.get("run_id") != run_dir.name:
             errors.append("run.json run_id does not match the folder")
+        errors += check_not_mixed(run_dir.name, plan)
         records, bad_lines = storage.load_answers(run_dir / "answers.jsonl")
         errors += [f"line {number} is not valid JSON" for number in bad_lines]
         for number, record in enumerate(records, start=1):
