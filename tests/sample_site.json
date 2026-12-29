@@ -1,7 +1,7 @@
 {
  "sample": true,
  "run_id": "sample",
- "built_at": "2026-12-26T16:54:25+00:00",
+ "built_at": "2026-12-29T11:04:00+00:00",
  "rules": {
   "match_percent": 5,
   "reuse_days": 3,
@@ -12,9 +12,9 @@
   "people_checking": 1
  },
  "links": {
-  "code": "https://github.com/Anshuman7183/Typewise-Findability-Engine",
-  "data": "https://github.com/Anshuman7183/Typewise-Findability-Engine/tree/HEAD/data/runs",
-  "method": "https://github.com/Anshuman7183/Typewise-Findability-Engine/blob/HEAD/docs/METHOD.md"
+  "code": "https://github.com/Anshuman7183/sifarish",
+  "data": "https://github.com/Anshuman7183/sifarish/tree/HEAD/data/runs",
+  "method": "https://github.com/Anshuman7183/sifarish/blob/HEAD/docs/METHOD.md"
  },
  "sources": {
   "gemini": {
@@ -1274,7 +1274,8 @@
    "note": "",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S001/hinglish/r1/phone-a",
@@ -1301,7 +1302,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S001/en/r1/phone-a",
@@ -1328,7 +1330,8 @@
    "note": "",
    "checked_at": "2026-12-27T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S001/hinglish/r1/phone-b",
@@ -1355,7 +1358,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S001/en/r1/phone-h",
@@ -1385,9 +1389,9 @@
    "source_check": {
     "result": "product only",
     "url": "https://example.com/list-phone",
-    "title": "Sample list of phones",
-    "confirmed": true
-   }
+    "title": "Sample list of phones"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S001/hinglish/r1/phone-a",
@@ -1417,9 +1421,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://example.com/list-phone",
-    "title": "Sample list of phones",
-    "confirmed": true
-   }
+    "title": "Sample list of phones"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/app_chatgpt/S001/en/r1/phone-h",
@@ -1446,7 +1450,8 @@
    "note": "",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/app_chatgpt/S001/hinglish/r1/phone-f",
@@ -1473,7 +1478,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/app_gemini/S001/en/r1/phone-c",
@@ -1497,7 +1503,8 @@
    "note": "Sample note: the page did not open.",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/app_gemini/S001/hinglish/r1/phone-a",
@@ -1524,7 +1531,8 @@
    "note": "",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S002/en/r1/phone-d",
@@ -1551,7 +1559,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S002/hinglish/r1/phone-f",
@@ -1578,7 +1587,8 @@
    "note": "",
    "checked_at": "2026-12-27T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S002/en/r1/phone-a",
@@ -1605,7 +1615,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S002/hinglish/r1/phone-d",
@@ -1632,7 +1643,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S002/en/r1/phone-d",
@@ -1662,9 +1674,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://example.com/list-phone",
-    "title": "Sample list of phones",
-    "confirmed": true
-   }
+    "title": "Sample list of phones"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S002/hinglish/r1/phone-d",
@@ -1691,12 +1703,8 @@
    "note": "",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": true,
-   "source_check": {
-    "result": "not in the source",
-    "url": "",
-    "title": "",
-    "confirmed": true
-   }
+   "source_check": null,
+   "source_waiting": true
   },
   {
    "id": "sample/gemini/S003/en/r1/laptop-c",
@@ -1720,7 +1728,8 @@
    "note": "Sample note: two searches, no such product.",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S003/hinglish/r1/laptop-c",
@@ -1747,7 +1756,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S003/en/r1/laptop-g",
@@ -1774,7 +1784,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S003/hinglish/r1/laptop-h",
@@ -1801,7 +1812,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S003/en/r1/laptop-d",
@@ -1831,9 +1843,9 @@
    "source_check": {
     "result": "product only",
     "url": "https://example.com/list-laptop",
-    "title": "Sample list of laptops",
-    "confirmed": true
-   }
+    "title": "Sample list of laptops"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S003/hinglish/r1/laptop-h",
@@ -1863,9 +1875,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://example.com/list-laptop",
-    "title": "Sample list of laptops",
-    "confirmed": true
-   }
+    "title": "Sample list of laptops"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S006/en/r1/mixer-c",
@@ -1892,7 +1904,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S006/hinglish/r1/mixer-f",
@@ -1919,7 +1932,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S006/en/r1/mixer-b",
@@ -1946,7 +1960,8 @@
    "note": "",
    "checked_at": "2026-12-27T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S006/hinglish/r1/mixer-b",
@@ -1973,7 +1988,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S006/en/r1/mixer-d",
@@ -2003,9 +2019,9 @@
    "source_check": {
     "result": "product only",
     "url": "https://example.com/list-mixer",
-    "title": "Sample list of mixers",
-    "confirmed": true
-   }
+    "title": "Sample list of mixers"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S006/hinglish/r1/mixer-a",
@@ -2035,9 +2051,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://example.com/list-mixer",
-    "title": "Sample list of mixers",
-    "confirmed": true
-   }
+    "title": "Sample list of mixers"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/app_chatgpt/S006/en/r1/mixer-h",
@@ -2061,7 +2077,8 @@
    "note": "",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/app_chatgpt/S006/hinglish/r1/mixer-c",
@@ -2085,7 +2102,8 @@
    "note": "Sample note: two searches, no such product.",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/app_gemini/S006/en/r1/mixer-c",
@@ -2112,7 +2130,8 @@
    "note": "",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/app_gemini/S006/hinglish/r1/mixer-c",
@@ -2139,7 +2158,8 @@
    "note": "",
    "checked_at": "2026-12-27T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S007/en/r1/cooker-d",
@@ -2166,7 +2186,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S007/hinglish/r1/cooker-d",
@@ -2190,7 +2211,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S007/en/r1/cooker-g",
@@ -2217,7 +2239,8 @@
    "note": "",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S007/hinglish/r1/cooker-e",
@@ -2244,7 +2267,8 @@
    "note": "",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S007/en/r1/cooker-e",
@@ -2274,9 +2298,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://example.com/list-cooker",
-    "title": "Sample list of cookers",
-    "confirmed": true
-   }
+    "title": "Sample list of cookers"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S007/hinglish/r1/cooker-b",
@@ -2306,9 +2330,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://example.com/list-cooker",
-    "title": "Sample list of cookers",
-    "confirmed": true
-   }
+    "title": "Sample list of cookers"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S011/en/r1/ac-d",
@@ -2335,7 +2359,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S011/hinglish/r1/ac-e",
@@ -2359,7 +2384,8 @@
    "note": "Sample note: the page did not open.",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S011/en/r1/ac-a",
@@ -2386,7 +2412,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S011/hinglish/r1/ac-a",
@@ -2413,7 +2440,8 @@
    "note": "",
    "checked_at": "2026-12-27T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S011/en/r1/ac-d",
@@ -2443,9 +2471,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://example.com/list-ac",
-    "title": "Sample list of acs",
-    "confirmed": true
-   }
+    "title": "Sample list of acs"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S011/hinglish/r1/ac-c",
@@ -2472,12 +2500,8 @@
    "note": "",
    "checked_at": "2026-12-27T09:30:00+00:00",
    "blind": true,
-   "source_check": {
-    "result": "not in the source",
-    "url": "",
-    "title": "",
-    "confirmed": true
-   }
+   "source_check": null,
+   "source_waiting": true
   },
   {
    "id": "sample/gemini/S016/en/r1/sunscreen-g",
@@ -2504,7 +2528,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gemini/S016/hinglish/r1/sunscreen-f",
@@ -2531,7 +2556,8 @@
    "note": "",
    "checked_at": "2026-12-28T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S016/en/r1/sunscreen-d",
@@ -2555,7 +2581,8 @@
    "note": "",
    "checked_at": "2026-12-27T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss/S016/hinglish/r1/sunscreen-h",
@@ -2579,7 +2606,8 @@
    "note": "Sample note: the page did not open.",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S016/en/r1/sunscreen-e",
@@ -2606,9 +2634,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://example.com/list-sunscreen",
-    "title": "Sample list of sunscreens",
-    "confirmed": true
-   }
+    "title": "Sample list of sunscreens"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/gptoss_search/S016/hinglish/r1/sunscreen-d",
@@ -2635,9 +2663,9 @@
    "source_check": {
     "result": "product only",
     "url": "https://example.com/list-sunscreen",
-    "title": "Sample list of sunscreens",
-    "confirmed": true
-   }
+    "title": "Sample list of sunscreens"
+   },
+   "source_waiting": false
   },
   {
    "id": "sample/app_chatgpt/S016/en/r1/sunscreen-d",
@@ -2661,7 +2689,8 @@
    "note": "Sample note: the page did not open.",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/app_chatgpt/S016/hinglish/r1/sunscreen-d",
@@ -2688,7 +2717,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/app_gemini/S016/en/r1/sunscreen-g",
@@ -2715,7 +2745,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "sample/app_gemini/S016/hinglish/r1/sunscreen-d",
@@ -2742,7 +2773,8 @@
    "note": "",
    "checked_at": "2026-12-26T09:30:00+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   }
  ]
 }

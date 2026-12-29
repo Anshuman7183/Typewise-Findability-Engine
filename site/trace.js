@@ -16,6 +16,7 @@ const pageTitle = (s) => (!s.title || s.title.includes(" - viewing lines [") ? "
 export function startTrace(data) {
   const area = document.getElementById("trace-area");
   const claims = data.claims.filter((c) => c.source_check);
+  const waiting = data.claims.filter((c) => c.source_waiting).length;
   if (!claims.length) {
     area.append(el("p", {}, "No answer with web search has been checked yet."));
     return;
@@ -37,8 +38,7 @@ export function startTrace(data) {
         el("div", { class: "webpage" }, el("p", { class: "webpage-bar" }, s.url ? hostOf(s.url) : "No page"),
           text(s.result === "supported" ? aiPrice(c) : "Price not found", "step-main"),
           text(`${sign} ${words}`, `step-result ${key}`),
-          s.url && el("p", {}, outside(s.url, pageTitle(s))),
-          !s.confirmed && text("Found by code. A person has not confirmed it yet."))),
+          s.url && el("p", {}, outside(s.url, pageTitle(s))))),
       el("li", { class: "step" }, el("h3", {}, "What the AI told the shopper"),
         el("div", { class: "tag" }, text(aiPrice(c), "step-main"), text(productName(c), "tag-product"),
           text(`${data.sources[c.source].label}, asked in ${LANGUAGES[c.language]}`))),
@@ -56,7 +56,10 @@ export function startTrace(data) {
     steps,
     supported.length > 0 && el("p", { class: "trace-count" }, "Of ", el("b", {}, String(supported.length)),
       " prices that matched the page the AI read, ", el("b", {}, String(notUsable.length)),
-      " were not usable when we looked at the shop."));
+      " were not usable when we looked at the shop."),
+    waiting > 0 && el("p", { class: "small" }, waiting === 1
+      ? "1 more price is left out here. Our code did not find the product in what the search returned, and a person has not confirmed that yet."
+      : `${waiting} more prices are left out here. Our code did not find these products in what the search returned, and a person has not confirmed that yet.`));
   select.value = first;
   show(claims[first]);
 }

@@ -69,7 +69,8 @@ def one_claim(pick, qid, kind, base, source, language):
     line = None
     if source == "gptoss_search":
         found = pick.choice([sources.SUPPORTED] * 4 + [sources.PRODUCT_ONLY, sources.ABSENT])
-        line = {"result": found, "method": "hand",
+        # One sample is still waiting for a person, so the page's sentence about it can be seen.
+        line = {"result": found, "method": "auto" if language == "hinglish" else "hand",
                 "url": "" if found == sources.ABSENT else f"https://example.com/list-{kind.lower()}",
                 "title": "" if found == sources.ABSENT else f"Sample list of {kind.lower()}s"}
     return build_site.claim_for_page(row, record, line)

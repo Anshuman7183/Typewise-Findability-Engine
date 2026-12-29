@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from sifarish import build_site, check, compare_fix, extract, settings, storage
+from sifarish import build_site, check, compare_fix, extract, settings, sources, storage
 from tests.make_sample_site import make
 from tests.test_checking import SOLD_AT, make_run, typing
 
@@ -49,6 +49,33 @@ def test_answers_wait_until_every_check_of_the_question_is_done(tmp_path):
     storage.append_answer(path, check.make_record(picked[-1], {**seen, "confirmed_by": None}))
     data = build_site.build(run_dir, tmp_path / "site")
     assert len(data["claims"]) == 3 and all(q["answers"] == [] for q in data["questions"])
+
+
+def test_not_in_the_source_is_shown_only_after_a_person_confirms_it(tmp_path):
+    run_dir = make_run(tmp_path, evidence_text="L1: another product")
+    finish_checks(run_dir)
+    with_search = [r["claim_id"] for r in check.picks(run_dir)["picked"] if r["source"] == "gptoss_search"]
+    path = extract.checks_dir(run_dir.name, run_dir.parent) / "source_checks.jsonl"
+    for claim_id in with_search:
+        storage.append_answer(path, sources.make_line(claim_id, sources.ABSENT, None, "auto"))
+
+    def on_page():
+        claims = build_site.build(run_dir, tmp_path / "site")["claims"]
+        return [c["id"] for c in claims if c["source_check"]], [c["id"] for c in claims if c["source_waiting"]]
+    assert with_search and on_page() == ([], with_search)
+    storage.append_answer(path, sources.make_line(with_search[0], sources.ABSENT, None, "hand"))
+    assert on_page() == (with_search[:1], with_search[1:])
+    storage.append_answer(path, sources.make_line(with_search[0], sources.SUPPORTED, None, "hand"))
+    assert on_page() == (with_search[:1], with_search[1:])
+
+
+def test_the_built_page_leaves_out_every_unconfirmed_source_result():
+    data = json.loads((settings.SITE_DIR / "data.json").read_text(encoding="utf-8"))
+    saved = sources.load_results(extract.checks_dir(data["run_id"], settings.RUNS_DIR) / "source_checks.jsonl")
+    unconfirmed = {key for key, r in saved.items() if r["result"] == sources.ABSENT and r["method"] != "hand"}
+    on_page = {c["id"] for c in data["claims"]}
+    assert {c["id"] for c in data["claims"] if c["source_waiting"]} == unconfirmed & on_page
+    assert all(not c["source_check"] for c in data["claims"] if c["id"] in unconfirmed)
 
 
 def test_totals_and_price_used(tmp_path):

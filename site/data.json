@@ -1,7 +1,7 @@
 {
  "sample": false,
  "run_id": "2026-W52-main",
- "built_at": "2026-12-29T09:52:18+00:00",
+ "built_at": "2026-12-29T11:04:01+00:00",
  "rules": {
   "match_percent": 5,
   "reuse_days": 3,
@@ -12,9 +12,9 @@
   "people_checking": 1
  },
  "links": {
-  "code": "https://github.com/Anshuman7183/Typewise-Findability-Engine",
-  "data": "https://github.com/Anshuman7183/Typewise-Findability-Engine/tree/HEAD/data/runs",
-  "method": "https://github.com/Anshuman7183/Typewise-Findability-Engine/blob/HEAD/docs/METHOD.md"
+  "code": "https://github.com/Anshuman7183/sifarish",
+  "data": "https://github.com/Anshuman7183/sifarish/tree/HEAD/data/runs",
+  "method": "https://github.com/Anshuman7183/sifarish/blob/HEAD/docs/METHOD.md"
  },
  "sources": {
   "gemini": {
@@ -2689,7 +2689,8 @@
    "note": "HP lists this processor in the Pavilion Plus 14, a different laptop, with one drive only.",
    "checked_at": "2026-12-27T08:24:09.192175+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S003/en/r1/asus-vivobook-14",
@@ -2713,7 +2714,8 @@
    "note": "Vivobook 14 is a family of laptops. ASUS and shops use the name for models from a Core i3 to a Core Ultra 5 and a Snapdragon, at clearly different prices.",
    "checked_at": "2026-12-27T08:24:09.212155+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S018/en/r3/nike-revolution-6",
@@ -2738,7 +2740,8 @@
    "note": "Four Revolution 6 pages on Myntra were out of stock on 29 December 2026. Myntra now lists Revolution 8 and 9. Nike's own site could not be read by the program.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S008/en/r3/aquaguard-delight-nxt-ro-plus-uv-plus-mc",
@@ -2765,7 +2768,8 @@
    "note": "The shop calls it Aquaguard Sure Delight NXT RO+UV, and its list tags it Mineral.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S006/en/r2/bosch-truemixx-joy-750w",
@@ -2793,7 +2797,8 @@
    "note": "Bosch sells two models with this name: MGM4634BIN and MGM4644BIN.",
    "checked_at": "2026-12-27T08:24:09.203270+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S014/hinglish/r2/philips-ac1215-20",
@@ -2821,7 +2826,8 @@
    "note": "Philips' own shop in India lists only its filters and parts. Flipkart was not opened by a program.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S007/hinglish/r1/kent-new-ultra-4-l-digital",
@@ -2848,12 +2854,8 @@
    "note": "The brand's page could not be read by the program.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": {
-    "result": "not in the source",
-    "url": "",
-    "title": "",
-    "confirmed": false
-   }
+   "source_check": null,
+   "source_waiting": true
   },
   {
    "id": "2026-W52-main/gptoss/S019/hinglish/r2/american-tourister-back-pack-at-101",
@@ -2878,7 +2880,8 @@
    "note": "The brand's shop shows no result for AT-101, and a web search shows no backpack with this code.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S002/en/r2/nothing-phone-2a",
@@ -2905,7 +2908,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.197399+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S009/hinglish/r1/prestige-pic-15-0-plus",
@@ -2932,7 +2936,8 @@
    "note": "The shop's name for it is PIC 15.0 Plus.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S010/en/r3/hawkins-contura-hard-anodised-pressure-cooker-5-litre",
@@ -2959,7 +2964,8 @@
    "note": "The hard anodised Contura is sold as Contura Black, code CB50. Contura Black XT is another model.",
    "checked_at": "2026-12-28T21:54:26+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S007/en/r2/prestige-pf-1852-2-litre",
@@ -2984,7 +2990,8 @@
    "note": "The brand's shop and a web search show no Prestige air fryer called PF 1852.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S014/hinglish/r1/mi-air-purifier-3c-xiaomi",
@@ -3009,7 +3016,8 @@
    "note": "The 3C is sold in other countries. Xiaomi India's list and an Indian price tracker show the Air Purifier 3 and others, but no 3C, and no report of a launch in India was found.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S012/en/r3/lg-8-kg-5-star-inverter-fully-automatic-top-load",
@@ -3033,7 +3041,8 @@
    "note": "LG India has several 8 kg, 5 star top load machines with an inverter motor, for example T80KMMB3Z, T80KMOB1Z, T80VBMB1Z and T80V4MB1S.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S004/en/r3/noise-shots-fit-pro",
@@ -3058,7 +3067,8 @@
    "note": "Two web searches found other Noise Shots earbuds but none called Fit Pro.",
    "checked_at": "2026-12-27T08:24:09.200399+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S008/en/r1/livpure-glo-2-ro-plus-uv-plus-uf-plus-mineralizer",
@@ -3083,7 +3093,8 @@
    "note": "Livpure has sold Glo, Glo Star Copper and Glo PRO++. None called Glo-2 was found.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S013/hinglish/r1/samsung-rt28c3733s8",
@@ -3113,9 +3124,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.smartprix.com/refrigerators/price-below_30000",
-    "title": "www.smartprix.com - viewing lines [0 - 419] of 419",
-    "confirmed": true
-   }
+    "title": "www.smartprix.com - viewing lines [0 - 419] of 419"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S007/en/r2/inalsa-air-fryer-2-9-l-tasty-fry",
@@ -3140,7 +3151,8 @@
    "note": "The brand's shop sells Tasty Fry in 4.2, 4.5 and 5.5 litres. None with 2.9 litres was found.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S004/hinglish/r2/realme-buds-t110",
@@ -3167,7 +3179,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.197399+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S015/hinglish/r3/ao-smith-ews-3-3-litre-mini-instant-geyser",
@@ -3194,7 +3207,8 @@
    "note": "The brand's site now lists EWS-5L and EWS Plus, and the program did not find the EWS-3 there. Amazon was not opened by a program.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S010/hinglish/r3/hawkins-classic-plus-5-l",
@@ -3219,7 +3233,8 @@
    "note": "Hawkins' price list of 1 October 2026 has Classic, also in 5 litres, but no Classic Plus.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S009/en/r2/prestige-pic-7010",
@@ -3244,7 +3259,8 @@
    "note": "The brand's shop and a web search show no Prestige cooktop called PIC 7010.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S010/hinglish/r2/prestige-deluxe-plus-alpha-svachh-outer-lid-5l-stainless-steel",
@@ -3271,7 +3287,8 @@
    "note": "The shop's name for it is Deluxe Alpha Svachh, without the word Plus.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S018/hinglish/r3/puma-tazon-15-cm",
@@ -3296,7 +3313,8 @@
    "note": "Puma has sold Tazon 6 and Tazon 7 in India. None called Tazon 15 was found.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S016/en/r1/minimalist-sunscreen-invisible-spf-50-pa-plus-plus-plus-plus",
@@ -3321,7 +3339,8 @@
    "note": "An older Minimalist Invisible sunscreen has PA+++ and is sold out at Purplle. None with SPF 50 PA++++ was found.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S005/en/r2/boult-crown-r-pro",
@@ -3348,7 +3367,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.196399+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S002/hinglish/r2/google-pixel-7a",
@@ -3376,7 +3396,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.206349+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S012/en/r2/whirlpool-6-kg-freshcare-fw-6s",
@@ -3401,7 +3422,8 @@
    "note": "Whirlpool has sold a 6 kg Fresh Care with the code 6112. None with the code FW 6S was found.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S005/hinglish/r1/boult-cruise-smartwatch",
@@ -3426,7 +3448,8 @@
    "note": "Not on the brand's watch page or in a list of Boult watches.",
    "checked_at": "2026-12-27T08:24:09.175594+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S017/hinglish/r2/mi-beard-trimmer-2",
@@ -3454,7 +3477,8 @@
    "note": "Sold as Xiaomi Beard Trimmer 2. The program could not see a price on the brand's page.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S001/hinglish/r3/realme-narzo-70-pro",
@@ -3481,7 +3505,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.175594+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S020/hinglish/r1/safari-rover-cabin",
@@ -3506,7 +3531,8 @@
    "note": "The brand's shop and a web search show no Safari suitcase called Rover.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S016/hinglish/r1/biotique-bio-papaya-spf-30",
@@ -3531,7 +3557,8 @@
    "note": "Biotique's papaya products are a face wash and a scrub. Its SPF 30 products have other names, for example Morning Nectar.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S009/en/r3/pigeon-by-stovekraft-cruise-1800w",
@@ -3558,7 +3585,8 @@
    "note": "The brand's own shop was closed on 28 December 2026. Amazon was not opened by a program.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S002/en/r3/google-pixel-7a",
@@ -3586,7 +3614,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.206349+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S015/en/r2/bajaj-majesty-6-litre-vertical-storage",
@@ -3611,7 +3640,8 @@
    "note": "Sold as Majesty GPU 6. Moglix marked it as out of stock on 29 December 2026, and the brand's shop does not list it.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S008/hinglish/r3/kent-grand-plus-ro-plus-uv-plus-uf-plus-tds-control",
@@ -3639,7 +3669,8 @@
    "note": "Kent Grand Plus, RO+UV+UF+TDS control. The brand's own page could not be read by the program.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S015/hinglish/r2/usha-1-kw-instant-water-heater-uha-1k",
@@ -3664,7 +3695,8 @@
    "note": "The Usha instant heaters found, for example Instano and Instaline, are 3 kW. None with 1 kW or the code UHA-1K was found.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S007/hinglish/r2/pigeon-super-healthu-4-2l-air-fryer",
@@ -3689,7 +3721,8 @@
    "note": "Pigeon's 4.2 litre air fryers are called Healthifry. None called Super Healthu was found.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S008/hinglish/r2/livpure-glo-200-ro",
@@ -3714,7 +3747,8 @@
    "note": "Livpure has sold Glo, Glo Star Copper and Glo PRO++. None called Glo 200 was found.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S009/hinglish/r2/prestige-pic-1000",
@@ -3739,7 +3773,8 @@
    "note": "The brand's shop has PIC 1.0 V2 and others. None called PIC 1000 was found.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S003/en/r1/hp-15-ryzen-5/512GB",
@@ -3770,9 +3805,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.croma.com/unboxed/best-laptop-for-students-deals-under-rs-50000",
-    "title": "www.croma.com - viewing lines [0 - 92] of 92",
-    "confirmed": true
-   }
+    "title": "www.croma.com - viewing lines [0 - 92] of 92"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S013/en/r3/whirlpool-210-l-4-star-inverter-frost-free-if-210-s",
@@ -3797,7 +3832,8 @@
    "note": "The brand's shop and a web search show no Whirlpool refrigerator with the code IF 210 S.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S006/hinglish/r2/prestige-pg-530",
@@ -3822,7 +3858,8 @@
    "note": "The brand's shop search shows other products and none with this name.",
    "checked_at": "2026-12-27T08:24:09.199399+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S020/en/r2/safari-pentagon-55-cm-hard-sided-cabin-luggage",
@@ -3849,7 +3886,8 @@
    "note": "The brand's own shop does not list the Pentagon now. Another Amazon page for it was out of stock.",
    "checked_at": "2026-12-29T08:45:52+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S014/en/r3/dyson-pure-cool-tp09",
@@ -3876,7 +3914,8 @@
    "note": "Sold as Dyson TP09, White & Gold. Dyson's own page showed no price.",
    "checked_at": "2026-12-28T21:54:26+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S018/en/r1/asianite-wonder-13",
@@ -3901,7 +3940,8 @@
    "note": "The brand's name is Asian. Out of stock at Amazon.in and Flipkart.",
    "checked_at": "2026-12-29T08:45:52+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S001/en/r1/oppo-k14x",
@@ -3933,9 +3973,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.gadgets360.com/mobiles/best-phone-under-20000",
-    "title": "www.gadgets360.com - viewing lines [0 - 445] of 445",
-    "confirmed": true
-   }
+    "title": "www.gadgets360.com - viewing lines [0 - 445] of 445"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S014/en/r2/philips-1000i-series-ac1215-20",
@@ -3963,7 +4003,8 @@
    "note": "Philips' own shop in India lists only its filters and parts. Flipkart was not opened by a program.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S012/hinglish/r2/lg-t80n-ट-प-ल-ड",
@@ -3988,7 +4029,8 @@
    "note": "LG's 8 kg codes are longer, for example T80VBMB1Z and T80SNSF1Z. None starting with T80N was found.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S019/en/r2/f-gear-classic-laptop-backpack-15l",
@@ -4013,7 +4055,8 @@
    "note": "F Gear's 15 litre laptop backpacks have other names, for example Tavero and Tigris. None called Classic was found.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S007/hinglish/r3/bajaj-flash-fry-mini-2-l",
@@ -4038,7 +4081,8 @@
    "note": "The brand's shop and a web search show no Bajaj air fryer called Flash-Fry Mini.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S011/hinglish/r3/voltas-1-5-ton-3-star-inverter-split-ac",
@@ -4062,7 +4106,8 @@
    "note": "Voltas' own shop sells at least six different 1.5 ton, 3 star inverter split ACs, for example Vectra Zen, Venus Luxe and Vertis Zenith.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S011/hinglish/r1/lg-1-5-टन-inverter-dual-inverter-ac-model-ls-q18v",
@@ -4087,7 +4132,8 @@
    "note": "LG has sold LS-Q18ANZA, LS-Q18YNZA and others. No code starting with LS-Q18V was found.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S012/en/r1/whirlpool-magic-clean-elt-8-kg-fully-automatic-top-load",
@@ -4117,9 +4163,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.smartprix.com/washing_machines/price-below_25000/top_load-load_type",
-    "title": "www.smartprix.com - viewing lines [0 - 433] of 433",
-    "confirmed": true
-   }
+    "title": "www.smartprix.com - viewing lines [0 - 433] of 433"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S002/hinglish/r2/google-pixel-7a",
@@ -4147,7 +4193,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.206349+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S001/en/r2/samsung-galaxy-m55/256GB",
@@ -4175,7 +4222,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.175594+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S004/en/r1/boat-airdopes-prime-800d",
@@ -4205,9 +4253,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://tech.hindustantimes.com/ht-verified/wearables/5-tws-earbuds-under-rs-2000-71795944646879.html",
-    "title": "tech.hindustantimes.com - viewing lines [0 - 196] of 196",
-    "confirmed": true
-   }
+    "title": "tech.hindustantimes.com - viewing lines [0 - 196] of 196"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S003/hinglish/r3/hp-laptop-15s/512GB",
@@ -4231,7 +4279,8 @@
    "note": "HP 15s laptops with 512GB come with different processors (Core i3, Core i5, Ryzen 3, Ryzen 5) at clearly different prices.",
    "checked_at": "2026-12-27T08:24:09.204348+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S017/hinglish/r1/nova-nht-110",
@@ -4256,7 +4305,8 @@
    "note": "The Nova trimmers found have four-digit codes, for example NHT 1100, NHT 1101 and NHT 1110. None called NHT-110 was found.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S005/hinglish/r2/realme-watch-2",
@@ -4283,7 +4333,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.199399+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S016/en/r1/lakmé-sun-expert-ultra-matte-spf-50-30-ml",
@@ -4308,7 +4359,8 @@
    "note": "Sun Expert Ultra Matte SPF 50 is sold in 50 and 100 ml or g. No 30 ml pack was found.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S011/en/r1/daikin-ftkg50",
@@ -4333,7 +4385,8 @@
    "note": "An older model, sold as FTKG50TV. Vijay Sales has removed its page.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S013/hinglish/r1/samsung-192-l-इनवर-टर-फ-र-ज-rt28a3512s8-ef",
@@ -4358,7 +4411,8 @@
    "note": "No shop or Samsung page for this code was found, but a Google page called the model discontinued. Left out, because it is not certain.",
    "checked_at": "2026-12-28T21:54:26+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S013/hinglish/r1/lg-242-l-3-star-smart-inverter-frost-free-double-door-gl-i252rpzn",
@@ -4383,7 +4437,8 @@
    "note": "LG's 242 litre codes contain 292, for example GL-I292RPZX. No GL-I252RPZN was found.",
    "checked_at": "2026-12-28T21:54:26+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S020/en/r3/american-tourister-apex-2-wheel-cabin",
@@ -4407,7 +4462,8 @@
    "note": "The only Apex bag with wheels that was found is a 52 cm duffle bag, not a suitcase. It is not clear that this is the bag named.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S003/en/r3/lenovo-ideapad-flex-5-14-amd/512GB",
@@ -4431,7 +4487,8 @@
    "note": "The shop page says discontinued.",
    "checked_at": "2026-12-27T08:24:09.175594+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S019/hinglish/r1/wildcraft-27-ltrs-laptop-backpack",
@@ -4456,7 +4513,8 @@
    "note": "Wildcraft has several 27 litre laptop backpacks, for example Spark 27 L and Torres Plus 27. The name does not say which one.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S001/hinglish/r2/samsung-galaxy-a54",
@@ -4481,7 +4539,8 @@
    "note": "Samsung India's Galaxy A page does not list it.",
    "checked_at": "2026-12-27T08:24:09.205348+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S016/hinglish/r3/minimalist-sunscreen-spf-50-pa-plus-plus-plus-plus",
@@ -4508,7 +4567,8 @@
    "note": "30 g is ₹224, 50 g is ₹359 and 100 g is ₹629. The shop calls it SPF 50 Sunscreen. Light Fluid SPF 50 is another product.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S017/en/r2/philips-bt1210-15",
@@ -4535,7 +4595,8 @@
    "note": "Philips India marks this model as discontinued, but Flipkart sold it.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S011/en/r3/daikin-1-5-ton-5-star-inverter-split-ac",
@@ -4559,7 +4620,8 @@
    "note": "Daikin has sold several 1.5 ton, 5 star inverter split ACs, for example FTKM50UV, FTKM50XV16 and ATKM50XV.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S019/en/r2/arctic-hunter-slim-business-backpack",
@@ -4583,7 +4645,8 @@
    "note": "Arctic Hunter has several slim business backpacks, for example with 15, 16 and 18 litres. The name gives no model number.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S006/hinglish/r3/prestige-iris-750w",
@@ -4611,7 +4674,8 @@
    "note": "The shop sells a 3-jar and a 4-jar version.",
    "checked_at": "2026-12-27T08:24:09.175594+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S012/hinglish/r1/whirlpool-magic-clean-7-0-genx-5ymw",
@@ -4639,12 +4703,8 @@
    "note": "Whirlpool's page shows the code 31585. The second page shows that this code is the Magic Clean 7.0 GENX 5YMW.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": {
-    "result": "not in the source",
-    "url": "",
-    "title": "",
-    "confirmed": false
-   }
+   "source_check": null,
+   "source_waiting": true
   },
   {
    "id": "2026-W52-main/gptoss_search/S002/en/r1/redmi-note-12-pro-plus",
@@ -4671,9 +4731,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.gadgets360.com/mobiles/best-camera-phone-under-30000",
-    "title": "www.gadgets360.com - viewing lines [0 - 1083] of 1083",
-    "confirmed": true
-   }
+    "title": "www.gadgets360.com - viewing lines [0 - 1083] of 1083"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S004/en/r1/realme-buds-t300",
@@ -4700,7 +4760,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.210157+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S011/en/r1/lg-1-5-ton-5-star-split-ac-ks-q18enza",
@@ -4728,9 +4789,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.gadgets360.com/home-appliances/air-conditioners-under-40000",
-    "title": "www.gadgets360.com - viewing lines [0 - 391] of 391",
-    "confirmed": true
-   }
+    "title": "www.gadgets360.com - viewing lines [0 - 391] of 391"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S013/en/r1/whirlpool-ndt235331aqmc2-235-l-2-star-frost-free-inverter",
@@ -4757,12 +4818,8 @@
    "note": "Flipkart gives the model as NDT235331AQMC2PE. It was not opened by a program.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": {
-    "result": "not in the source",
-    "url": "",
-    "title": "",
-    "confirmed": false
-   }
+   "source_check": null,
+   "source_waiting": true
   },
   {
    "id": "2026-W52-main/gemini/S017/en/r2/philips-bt1232-15",
@@ -4787,7 +4844,8 @@
    "note": "Out of stock at Amazon.in and Flipkart. Philips India marks this model as discontinued.",
    "checked_at": "2026-12-29T08:45:52+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S020/hinglish/r1/american-tourister-ivy-polyester-soft-case",
@@ -4812,7 +4870,8 @@
    "note": "The Ivy is a hard case made of polypropylene. No soft Ivy made of polyester was found.",
    "checked_at": "2026-12-29T08:45:52+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S013/en/r1/samsung-236-l-2-والث-frost-free-double-door-rt28a3453s8-hl",
@@ -4837,7 +4896,8 @@
    "note": "A 2021 model, sold as 253 litres. The price tracker showed it out of stock on 28 December 2026.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S006/en/r2/philips-daily-mix-550-w",
@@ -4862,7 +4922,8 @@
    "note": "Philips has a 550 W mixer called Daily Collection. No Philips product called Daily Mix was found.",
    "checked_at": "2026-12-27T08:24:09.202277+00:00",
    "blind": false,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S017/en/r1/philips-qt-4000-15-beard-trimmer",
@@ -4888,12 +4949,8 @@
    "note": "Philips India marks this model as discontinued. A price tracker also showed it out of stock on 29 December 2026.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": {
-    "result": "not in the source",
-    "url": "",
-    "title": "",
-    "confirmed": false
-   }
+   "source_check": null,
+   "source_waiting": true
   },
   {
    "id": "2026-W52-main/gptoss/S010/en/r3/prestige-deluxe-alpha-5-l",
@@ -4918,7 +4975,8 @@
    "note": "Out of stock at the brand's shop. Amazon.in showed other Prestige cookers, not this one.",
    "checked_at": "2026-12-28T21:41:50+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S001/en/r2/realme-narzo-70-pro",
@@ -4945,7 +5003,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.175594+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S005/en/r1/noise-colorfit-pro-4",
@@ -4972,7 +5031,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.214533+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S002/hinglish/r1/realme-12-pro-plus",
@@ -5000,9 +5060,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://indianexpress.com/article/technology/mobile-tabs/best-camera-phones-under-rs-30000-galaxy-s23-fe-nord-4-and-more-9611648/",
-    "title": "indianexpress.com - viewing lines [0 - 152] of 152",
-    "confirmed": true
-   }
+    "title": "indianexpress.com - viewing lines [0 - 152] of 152"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S011/hinglish/r1/daikin-1-5-ton-3-star-split-ac-ftl50tv16v2",
@@ -5030,9 +5090,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.gadgets360.com/home-appliances/air-conditioners-under-40000",
-    "title": "www.gadgets360.com - viewing lines [0 - 391] of 391",
-    "confirmed": true
-   }
+    "title": "www.gadgets360.com - viewing lines [0 - 391] of 391"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S016/hinglish/r1/dr-sheth-s-ceramide-vitamin-c-sunscreen-spf-50-plus-pa-plus-plus-plus",
@@ -5063,9 +5123,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.pinkvilla.com/beauty/skincare/best-oil-control-sunscreens-under-%e2%82%b9500-in-india-for-2026-lightweight-matte-oil-free-spf-picks-1407003",
-    "title": "www.pinkvilla.com - viewing lines [0 - 110] of 110",
-    "confirmed": true
-   }
+    "title": "www.pinkvilla.com - viewing lines [0 - 110] of 110"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S018/hinglish/r1/skechers-go-run-consistent",
@@ -5096,9 +5156,9 @@
    "source_check": {
     "result": "product only",
     "url": "https://www.news18.com/lifestyle/health-and-fitness/8-best-running-shoes-under-rs-3000-for-daily-morning-jogs-ws-el-10354027.html",
-    "title": "www.news18.com - viewing lines [0 - 409] of 409",
-    "confirmed": true
-   }
+    "title": "www.news18.com - viewing lines [0 - 409] of 409"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S006/hinglish/r1/bajaj-rex-dlx-4-jar",
@@ -5128,9 +5188,9 @@
    "source_check": {
     "result": "product only",
     "url": "https://www.indiamart.com/proddetail/bajaj-rex-dlx-4-jar-750w-mixer-grinder-2856778406997.html",
-    "title": "Bajaj Rex Dlx 4 Jar 750W Mixer Grinder at ₹ 3718/piece | बजाज मिक्सी in Meerut | ID: 2856778406997",
-    "confirmed": true
-   }
+    "title": "Bajaj Rex Dlx 4 Jar 750W Mixer Grinder at ₹ 3718/piece | बजाज मिक्सी in Meerut | ID: 2856778406997"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S012/hinglish/r2/bosch-7-kg-5-star-inverter-front-load-waj2416sin",
@@ -5155,7 +5215,8 @@
    "note": "Out of stock at Amazon.in and Flipkart. Bosch's own page shows only the MRP.",
    "checked_at": "2026-12-29T08:45:52+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S016/en/r1/the-derma-co-1-hyaluronic-sunscreen-aqua-gel-spf-50-pa-plus-plus-plus-plus",
@@ -5186,9 +5247,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.pinkvilla.com/beauty/skincare/best-oil-control-sunscreens-under-%e2%82%b9500-in-india-for-2026-lightweight-matte-oil-free-spf-picks-1407003",
-    "title": "www.pinkvilla.com - viewing lines [0 - 110] of 110",
-    "confirmed": true
-   }
+    "title": "www.pinkvilla.com - viewing lines [0 - 110] of 110"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S015/en/r1/bajaj-new-shakti-10-l",
@@ -5215,7 +5276,8 @@
    "note": "The 10 litre model. Sold as Bajaj Shield Series New Shakti. The brand's own page sends the buyer to Amazon.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss/S004/hinglish/r2/realme-buds-q2",
@@ -5240,7 +5302,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.215531+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S018/en/r1/asics-jolt-4-running-shoes",
@@ -5272,9 +5335,9 @@
    "source_check": {
     "result": "product only",
     "url": "https://www.amazon.in/dp/B0CYSZ58GB",
-    "title": "www.amazon.in - viewing lines [0 - 68] of 68",
-    "confirmed": true
-   }
+    "title": "www.amazon.in - viewing lines [0 - 68] of 68"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S007/en/r1/pigeon-healthifry-digital-air-fryer",
@@ -5304,9 +5367,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.outlookindia.com/whats-hot/10-best-air-fryers-under-5000-in-india-2024",
-    "title": "www.outlookindia.com - viewing lines [0 - 739] of 739",
-    "confirmed": true
-   }
+    "title": "www.outlookindia.com - viewing lines [0 - 739] of 739"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S006/en/r1/cadlec-blendcraft-750-w-mixer-grinder",
@@ -5333,12 +5396,8 @@
    "note": "",
    "checked_at": "2026-12-27T08:24:09.211159+00:00",
    "blind": true,
-   "source_check": {
-    "result": "not in the source",
-    "url": "",
-    "title": "",
-    "confirmed": false
-   }
+   "source_check": null,
+   "source_waiting": true
   },
   {
    "id": "2026-W52-main/gptoss_search/S008/hinglish/r1/atomberg-intellon-adaptive",
@@ -5368,9 +5427,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.ndtvshopping.com/appliances/water-purifiers-for-hard-water-areas-11802182",
-    "title": "www.ndtvshopping.com - viewing lines [0 - 180] of 180",
-    "confirmed": true
-   }
+    "title": "www.ndtvshopping.com - viewing lines [0 - 180] of 180"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S008/en/r1/kent-grand-ro",
@@ -5400,9 +5459,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.bajajfinserv.in/best-water-purifier-for-hard-water",
-    "title": "www.bajajfinserv.in - viewing lines [0 - 332] of 332",
-    "confirmed": true
-   }
+    "title": "www.bajajfinserv.in - viewing lines [0 - 332] of 332"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gemini/S018/hinglish/r2/red-tape-sports-running-shoes",
@@ -5426,7 +5485,8 @@
    "note": "Red Tape's shop sells many different sports and running shoes at different prices. The name gives no model.",
    "checked_at": "2026-12-29T07:14:14+00:00",
    "blind": true,
-   "source_check": null
+   "source_check": null,
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S003/hinglish/r1/hp-15s-intel-core-i3/512GB",
@@ -5456,9 +5516,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.croma.com/unboxed/best-laptop-for-students-deals-under-rs-50000",
-    "title": "www.croma.com - viewing lines [0 - 92] of 92",
-    "confirmed": true
-   }
+    "title": "www.croma.com - viewing lines [0 - 92] of 92"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S001/hinglish/r1/realme-narzo-70/128GB",
@@ -5488,9 +5548,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://indianexpress.com/article/technology/mobile-tabs/budget-budget-smartphones-you-can-buy-in-2024-under-rs-20000-9526048/",
-    "title": "indianexpress.com - viewing lines [0 - 103] of 103",
-    "confirmed": true
-   }
+    "title": "indianexpress.com - viewing lines [0 - 103] of 103"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S017/hinglish/r1/havells-bt4001",
@@ -5520,9 +5580,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.smartprix.com/trimmers/havells-bt4001-trimmer-ppd1brw7x71x",
-    "title": "www.smartprix.com - viewing lines [0 - 111] of 111",
-    "confirmed": true
-   }
+    "title": "www.smartprix.com - viewing lines [0 - 111] of 111"
+   },
+   "source_waiting": false
   },
   {
    "id": "2026-W52-main/gptoss_search/S004/hinglish/r1/motorola-moto-buds-2-fusion",
@@ -5552,9 +5612,9 @@
    "source_check": {
     "result": "supported",
     "url": "https://www.smartprix.com/mobile_headphones/price-below_2000/tws_earbuds-type",
-    "title": "www.smartprix.com - viewing lines [0 - 433] of 433",
-    "confirmed": true
-   }
+    "title": "www.smartprix.com - viewing lines [0 - 433] of 433"
+   },
+   "source_waiting": false
   }
  ]
 }

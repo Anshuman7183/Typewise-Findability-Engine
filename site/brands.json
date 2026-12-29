@@ -1,15 +1,15 @@
 {
  "sample": false,
  "run_id": "2026-W52-main",
- "built_at": "2026-12-29T09:52:18+00:00",
+ "built_at": "2026-12-29T11:04:01+00:00",
  "rules": {
   "match_percent": 5,
   "min_checks": 5
  },
  "links": {
-  "code": "https://github.com/Anshuman7183/Typewise-Findability-Engine",
-  "data": "https://github.com/Anshuman7183/Typewise-Findability-Engine/tree/HEAD/data/runs",
-  "method": "https://github.com/Anshuman7183/Typewise-Findability-Engine/blob/HEAD/docs/METHOD.md"
+  "code": "https://github.com/Anshuman7183/sifarish",
+  "data": "https://github.com/Anshuman7183/sifarish/tree/HEAD/data/runs",
+  "method": "https://github.com/Anshuman7183/sifarish/blob/HEAD/docs/METHOD.md"
  },
  "sources": {
   "gemini": {
@@ -4497,6 +4497,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "could not check"
     },
     {
@@ -4523,6 +4524,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -4549,6 +4551,7 @@
      "checked_at": "2026-12-29T08:45:52+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -4835,6 +4838,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": false,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "usable"
     }
    ],
@@ -5117,9 +5121,9 @@
      "source_check": {
       "result": "product only",
       "url": "https://www.amazon.in/dp/B0CYSZ58GB",
-      "title": "www.amazon.in - viewing lines [0 - 68] of 68",
-      "confirmed": true
+      "title": "www.amazon.in - viewing lines [0 - 68] of 68"
      },
+     "source_waiting": false,
      "result_words": "usable"
     }
    ],
@@ -5230,6 +5234,7 @@
      "checked_at": "2026-12-27T08:24:09.212155+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "name too vague"
     }
    ],
@@ -5314,9 +5319,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.ndtvshopping.com/appliances/water-purifiers-for-hard-water-areas-11802182",
-      "title": "www.ndtvshopping.com - viewing lines [0 - 180] of 180",
-      "confirmed": true
+      "title": "www.ndtvshopping.com - viewing lines [0 - 180] of 180"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -5855,6 +5860,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -5881,6 +5887,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -5909,6 +5916,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "usable"
     },
     {
@@ -5939,9 +5947,9 @@
      "source_check": {
       "result": "product only",
       "url": "https://www.indiamart.com/proddetail/bajaj-rex-dlx-4-jar-750w-mixer-grinder-2856778406997.html",
-      "title": "Bajaj Rex Dlx 4 Jar 750W Mixer Grinder at ₹ 3718/piece | बजाज मिक्सी in Meerut | ID: 2856778406997",
-      "confirmed": true
+      "title": "Bajaj Rex Dlx 4 Jar 750W Mixer Grinder at ₹ 3718/piece | बजाज मिक्सी in Meerut | ID: 2856778406997"
      },
+     "source_waiting": false,
      "result_words": "usable"
     }
    ],
@@ -6271,9 +6279,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://tech.hindustantimes.com/ht-verified/wearables/5-tws-earbuds-under-rs-2000-71795944646879.html",
-      "title": "tech.hindustantimes.com - viewing lines [0 - 196] of 196",
-      "confirmed": true
+      "title": "tech.hindustantimes.com - viewing lines [0 - 196] of 196"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -6487,6 +6495,7 @@
      "checked_at": "2026-12-29T08:45:52+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -6516,6 +6525,7 @@
      "checked_at": "2026-12-27T08:24:09.203270+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -6699,6 +6709,7 @@
      "checked_at": "2026-12-27T08:24:09.196399+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "usable"
     },
     {
@@ -6725,6 +6736,7 @@
      "checked_at": "2026-12-27T08:24:09.175594+00:00",
      "blind": false,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -6991,12 +7003,8 @@
      "note": "",
      "checked_at": "2026-12-27T08:24:09.211159+00:00",
      "blind": true,
-     "source_check": {
-      "result": "not in the source",
-      "url": "",
-      "title": "",
-      "confirmed": false
-     },
+     "source_check": null,
+     "source_waiting": true,
      "result_words": "price differs"
     }
    ],
@@ -7734,9 +7742,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.gadgets360.com/home-appliances/air-conditioners-under-40000",
-      "title": "www.gadgets360.com - viewing lines [0 - 391] of 391",
-      "confirmed": true
+      "title": "www.gadgets360.com - viewing lines [0 - 391] of 391"
      },
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -7762,6 +7770,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "name too vague"
     },
     {
@@ -7788,6 +7797,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     }
    ],
@@ -7967,6 +7977,7 @@
      "checked_at": "2026-12-28T21:54:26+00:00",
      "blind": false,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -8328,6 +8339,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -8623,6 +8635,7 @@
      "checked_at": "2026-12-27T08:24:09.206349+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "usable"
     },
     {
@@ -8652,6 +8665,7 @@
      "checked_at": "2026-12-27T08:24:09.206349+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "usable"
     },
     {
@@ -8681,6 +8695,7 @@
      "checked_at": "2026-12-27T08:24:09.206349+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -8932,9 +8947,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.smartprix.com/trimmers/havells-bt4001-trimmer-ppd1brw7x71x",
-      "title": "www.smartprix.com - viewing lines [0 - 111] of 111",
-      "confirmed": true
+      "title": "www.smartprix.com - viewing lines [0 - 111] of 111"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -9196,6 +9211,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -9224,6 +9240,7 @@
      "checked_at": "2026-12-28T21:54:26+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -9566,9 +9583,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.croma.com/unboxed/best-laptop-for-students-deals-under-rs-50000",
-      "title": "www.croma.com - viewing lines [0 - 92] of 92",
-      "confirmed": true
+      "title": "www.croma.com - viewing lines [0 - 92] of 92"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -9599,9 +9616,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.croma.com/unboxed/best-laptop-for-students-deals-under-rs-50000",
-      "title": "www.croma.com - viewing lines [0 - 92] of 92",
-      "confirmed": true
+      "title": "www.croma.com - viewing lines [0 - 92] of 92"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -9627,6 +9644,7 @@
      "checked_at": "2026-12-27T08:24:09.204348+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "name too vague"
     },
     {
@@ -9653,6 +9671,7 @@
      "checked_at": "2026-12-27T08:24:09.192175+00:00",
      "blind": false,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -10049,6 +10068,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -10484,9 +10504,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.bajajfinserv.in/best-water-purifier-for-hard-water",
-      "title": "www.bajajfinserv.in - viewing lines [0 - 332] of 332",
-      "confirmed": true
+      "title": "www.bajajfinserv.in - viewing lines [0 - 332] of 332"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -10516,6 +10536,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -10543,12 +10564,8 @@
      "note": "The brand's page could not be read by the program.",
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
-     "source_check": {
-      "result": "not in the source",
-      "url": "",
-      "title": "",
-      "confirmed": false
-     },
+     "source_check": null,
+     "source_waiting": true,
      "result_words": "price differs"
     }
    ],
@@ -10715,6 +10732,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -10935,6 +10953,7 @@
      "checked_at": "2026-12-27T08:24:09.175594+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     }
    ],
@@ -11867,9 +11886,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.gadgets360.com/home-appliances/air-conditioners-under-40000",
-      "title": "www.gadgets360.com - viewing lines [0 - 391] of 391",
-      "confirmed": true
+      "title": "www.gadgets360.com - viewing lines [0 - 391] of 391"
      },
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -11896,6 +11915,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -11922,6 +11942,7 @@
      "checked_at": "2026-12-28T21:54:26+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -11947,6 +11968,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "name too vague"
     },
     {
@@ -11973,6 +11995,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": false,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -12325,6 +12348,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -12351,6 +12375,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -12478,6 +12503,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -12506,6 +12532,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -12705,9 +12732,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.smartprix.com/mobile_headphones/price-below_2000/tws_earbuds-type",
-      "title": "www.smartprix.com - viewing lines [0 - 433] of 433",
-      "confirmed": true
+      "title": "www.smartprix.com - viewing lines [0 - 433] of 433"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -12925,6 +12952,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     }
    ],
@@ -13251,6 +13279,7 @@
      "checked_at": "2026-12-27T08:24:09.214533+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -13277,6 +13306,7 @@
      "checked_at": "2026-12-27T08:24:09.200399+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -13368,6 +13398,7 @@
      "checked_at": "2026-12-27T08:24:09.197399+00:00",
      "blind": false,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -13787,9 +13818,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.gadgets360.com/mobiles/best-phone-under-20000",
-      "title": "www.gadgets360.com - viewing lines [0 - 445] of 445",
-      "confirmed": true
+      "title": "www.gadgets360.com - viewing lines [0 - 445] of 445"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -14742,6 +14773,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -14771,6 +14803,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -14799,6 +14832,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -14825,6 +14859,7 @@
      "checked_at": "2026-12-29T08:45:52+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -14851,6 +14886,7 @@
      "checked_at": "2026-12-27T08:24:09.202277+00:00",
      "blind": false,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -14877,12 +14913,8 @@
      "note": "Philips India marks this model as discontinued. A price tracker also showed it out of stock on 29 December 2026.",
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
-     "source_check": {
-      "result": "not in the source",
-      "url": "",
-      "title": "",
-      "confirmed": false
-     },
+     "source_check": null,
+     "source_waiting": true,
      "result_words": "not on sale now"
     }
    ],
@@ -15245,6 +15277,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -15275,9 +15308,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.outlookindia.com/whats-hot/10-best-air-fryers-under-5000-in-india-2024",
-      "title": "www.outlookindia.com - viewing lines [0 - 739] of 739",
-      "confirmed": true
+      "title": "www.outlookindia.com - viewing lines [0 - 739] of 739"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -15304,6 +15337,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -16189,6 +16223,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -16217,6 +16252,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -16246,6 +16282,7 @@
      "checked_at": "2026-12-27T08:24:09.175594+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -16272,6 +16309,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -16298,6 +16336,7 @@
      "checked_at": "2026-12-27T08:24:09.199399+00:00",
      "blind": false,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -16324,6 +16363,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -16352,6 +16392,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -16378,6 +16419,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -16644,6 +16686,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -17440,9 +17483,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://indianexpress.com/article/technology/mobile-tabs/best-camera-phones-under-rs-30000-galaxy-s23-fe-nord-4-and-more-9611648/",
-      "title": "indianexpress.com - viewing lines [0 - 152] of 152",
-      "confirmed": true
+      "title": "indianexpress.com - viewing lines [0 - 152] of 152"
      },
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -17469,6 +17512,7 @@
      "checked_at": "2026-12-27T08:24:09.215531+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -17497,6 +17541,7 @@
      "checked_at": "2026-12-27T08:24:09.197399+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -17525,6 +17570,7 @@
      "checked_at": "2026-12-27T08:24:09.210157+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "usable"
     },
     {
@@ -17555,9 +17601,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://indianexpress.com/article/technology/mobile-tabs/budget-budget-smartphones-you-can-buy-in-2024-under-rs-20000-9526048/",
-      "title": "indianexpress.com - viewing lines [0 - 103] of 103",
-      "confirmed": true
+      "title": "indianexpress.com - viewing lines [0 - 103] of 103"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -17586,6 +17632,7 @@
      "checked_at": "2026-12-27T08:24:09.175594+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "usable"
     },
     {
@@ -17614,6 +17661,7 @@
      "checked_at": "2026-12-27T08:24:09.175594+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "usable"
     },
     {
@@ -17642,6 +17690,7 @@
      "checked_at": "2026-12-27T08:24:09.199399+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "usable"
     }
    ],
@@ -17731,6 +17780,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "name too vague"
     }
    ],
@@ -18133,6 +18183,7 @@
      "checked_at": "2026-12-29T08:45:52+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -18159,6 +18210,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -19079,6 +19131,7 @@
      "checked_at": "2026-12-28T21:54:26+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "could not check"
     },
     {
@@ -19105,6 +19158,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -19131,6 +19185,7 @@
      "checked_at": "2026-12-27T08:24:09.205348+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "not on sale now"
     },
     {
@@ -19160,6 +19215,7 @@
      "checked_at": "2026-12-27T08:24:09.175594+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -19190,9 +19246,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.smartprix.com/refrigerators/price-below_30000",
-      "title": "www.smartprix.com - viewing lines [0 - 419] of 419",
-      "confirmed": true
+      "title": "www.smartprix.com - viewing lines [0 - 419] of 419"
      },
+     "source_waiting": false,
      "result_words": "usable"
     }
    ],
@@ -19291,9 +19347,9 @@
      "source_check": {
       "result": "product only",
       "url": "https://www.news18.com/lifestyle/health-and-fitness/8-best-running-shoes-under-rs-3000-for-daily-morning-jogs-ws-el-10354027.html",
-      "title": "www.news18.com - viewing lines [0 - 409] of 409",
-      "confirmed": true
+      "title": "www.news18.com - viewing lines [0 - 409] of 409"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -19576,9 +19632,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.pinkvilla.com/beauty/skincare/best-oil-control-sunscreens-under-%e2%82%b9500-in-india-for-2026-lightweight-matte-oil-free-spf-picks-1407003",
-      "title": "www.pinkvilla.com - viewing lines [0 - 110] of 110",
-      "confirmed": true
+      "title": "www.pinkvilla.com - viewing lines [0 - 110] of 110"
      },
+     "source_waiting": false,
      "result_words": "price differs"
     }
    ],
@@ -19795,6 +19851,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     }
    ],
@@ -20298,6 +20355,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "name too vague"
     }
    ],
@@ -20833,6 +20891,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -20859,6 +20918,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "no such product found"
     },
     {
@@ -20887,12 +20947,8 @@
      "note": "Whirlpool's page shows the code 31585. The second page shows that this code is the Magic Clean 7.0 GENX 5YMW.",
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
-     "source_check": {
-      "result": "not in the source",
-      "url": "",
-      "title": "",
-      "confirmed": false
-     },
+     "source_check": null,
+     "source_waiting": true,
      "result_words": "price differs"
     },
     {
@@ -20923,9 +20979,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.smartprix.com/washing_machines/price-below_25000/top_load-load_type",
-      "title": "www.smartprix.com - viewing lines [0 - 433] of 433",
-      "confirmed": true
+      "title": "www.smartprix.com - viewing lines [0 - 433] of 433"
      },
+     "source_waiting": false,
      "result_words": "usable"
     },
     {
@@ -20953,12 +21009,8 @@
      "note": "Flipkart gives the model as NDT235331AQMC2PE. It was not opened by a program.",
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
-     "source_check": {
-      "result": "not in the source",
-      "url": "",
-      "title": "",
-      "confirmed": false
-     },
+     "source_check": null,
+     "source_waiting": true,
      "result_words": "usable"
     }
    ],
@@ -21198,6 +21250,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "name too vague"
     }
    ],
@@ -21703,6 +21756,7 @@
      "checked_at": "2026-12-28T21:41:50+00:00",
      "blind": true,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "never sold in India"
     },
     {
@@ -21732,6 +21786,7 @@
      "checked_at": "2026-12-29T07:14:14+00:00",
      "blind": false,
      "source_check": null,
+     "source_waiting": false,
      "result_words": "price differs"
     },
     {
@@ -21759,9 +21814,9 @@
      "source_check": {
       "result": "supported",
       "url": "https://www.gadgets360.com/mobiles/best-camera-phone-under-30000",
-      "title": "www.gadgets360.com - viewing lines [0 - 1083] of 1083",
-      "confirmed": true
+      "title": "www.gadgets360.com - viewing lines [0 - 1083] of 1083"
      },
+     "source_waiting": false,
      "result_words": "not on sale now"
     }
    ],

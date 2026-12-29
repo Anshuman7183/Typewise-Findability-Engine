@@ -118,7 +118,7 @@ REVIEW_SAMPLE = 60      # answers a person reads to measure the extraction
 # The website
 SITE_DIR = ROOT / "site"
 SAMPLE_PATH = ROOT / "tests" / "sample_site.json"  # invented data, never published
-REPO_URL = "https://github.com/Anshuman7183/Typewise-Findability-Engine"
+REPO_URL = "https://github.com/Anshuman7183/sifarish"
 GAME_ROUNDS = 5
 MIN_FOR_PERCENT = 20    # no percentage for a smaller group
 MIN_CHECKS_FOR_BRAND = 5  # fewer checked products say nothing about a brand in general

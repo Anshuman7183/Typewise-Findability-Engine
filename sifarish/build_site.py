@@ -28,6 +28,9 @@ def price_used(record):
 
 
 def claim_for_page(row, record, source_line):
+    # "Not in the source" counts only after a person confirms it. Until then the page gets no
+    # result, only the fact that one is waiting.
+    waiting = bool(source_line) and source_line["result"] == sources.ABSENT and source_line["method"] != "hand"
     return {
         "id": row["claim_id"], "question_id": row["question_id"], "source": row["source"],
         "language": row["language"], "product": row["product"], "storage": row["storage"],
@@ -38,10 +41,9 @@ def claim_for_page(row, record, source_line):
         "shop": price_used(record), "seller": record["seller"], "links": record["links"],
         "note": record["note"], "checked_at": record["checked_at"], "blind": record["blind"],
         # Our result with the page's link and title. Never the page's text.
-        "source_check": source_line and {
-            "result": source_line["result"], "url": source_line["url"],
-            "title": source_line["title"],
-            "confirmed": source_line["result"] != sources.ABSENT or source_line["method"] == "hand"},
+        "source_check": None if waiting or not source_line else {
+            "result": source_line["result"], "url": source_line["url"], "title": source_line["title"]},
+        "source_waiting": waiting,
     }
 
 
