@@ -44,10 +44,11 @@ The first two use the [live checker](docs/CHECKER.md), a free server that can ne
 ## How it works
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 25}}}%%
 flowchart LR
-    A["20 questions,<br>English and Hinglish"] --> B["AI answers,<br>all saved"]
-    B --> C["Code reads products<br>and picks some"]
-    C --> D["Shop page found,<br>person confirms"]
+    A["20<br>questions"] --> B["AI answers,<br>all saved"]
+    B --> C["Products<br>and prices"]
+    C --> D["Shop page,<br>confirmed"]
     D --> E["Website"]
 ```
 
