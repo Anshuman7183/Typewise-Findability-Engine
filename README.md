@@ -2,7 +2,7 @@
 
 Sifarish checks AI's shopping advice for Indian buyers.
 
-[**Open the website**](https://anshuman7183.github.io/sifarish/) · [**What we found**](#what-we-found) · [**How we checked**](docs/METHOD.md)
+[**Open the website**](https://anshuman7183.github.io/sifarish/) · [**Open the Typewise dashboard (first study)**](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/) · [**What we found**](#what-we-found) · [**How we checked**](docs/METHOD.md)
 
 [![Tests](https://github.com/Anshuman7183/sifarish/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Anshuman7183/sifarish/actions/workflows/tests.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
@@ -139,7 +139,9 @@ The fix test gives the same AI strict rules, and our own code checks each recomm
 
 ## Case study 1: Typewise
 
-This project started in July 2026 with 20 buyer questions about customer support software on 6 platforms. 12 of 120 answers mentioned Typewise. [Read the study](case-studies/typewise/README.md) or [open its dashboard](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/). This is an independent project, not an official Typewise product or study.
+[**Open the dashboard**](https://typewise-findability-engine-x5ktxxemynmcpa5ds4tg6l.streamlit.app/) or [read the study](case-studies/typewise/README.md). If the free dashboard is asleep, press the wake-up button on its page.
+
+This project started in July 2026 with 20 buyer questions about customer support software on 6 platforms. 12 of 120 answers mentioned Typewise. This is an independent project, not an official Typewise product or study.
 
 ## Author
 
