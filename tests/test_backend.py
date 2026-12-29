@@ -1,18 +1,21 @@
 """The live checker. Every AI answer here is invented, and nothing uses the network."""
 
+import functools
 import itertools
 import json
 import logging
+import threading
 import time
+import urllib.request
 
 import pytest
 
 pytest.importorskip("fastapi", reason="pip install -r backend/requirements.txt")
 from fastapi.testclient import TestClient
 
-from backend import ask, main, reader, settings
+from backend import ask, main, public, reader, settings
 from backend.limits import Limits
-from sifarish import check, claims, extract, providers, storage
+from sifarish import check, claims, extract, providers, show_site, storage
 from sifarish import settings as study
 
 SITE = "http://site.test"
@@ -393,8 +396,114 @@ def test_saved_example(tmp_path):
     assert not (tmp_path / "u.jsonl").exists()
 
 
-def test_the_page_has_no_server_address_and_no_key():
-    assert json.loads((study.SITE_DIR / "checker.json").read_text(encoding="utf-8")) == {"address": ""}
+def test_health_says_only_ok_and_opens_nothing_else(client):
+    browser = client()
+    browser.headers.pop("origin")
+    reply = browser.get("/health")
+    assert reply.status_code == 200 and reply.json() == {"ok": True}
+    assert "access-control-allow-origin" not in reply.headers
+    assert browser.post("/health", json={}).status_code == 405
+    for path in ("/", "/health/", "/healthy", "/api/status", "/api/example", "/docs", "/openapi.json"):
+        assert browser.get(path, follow_redirects=False).status_code == 403
+
+
+# ---- The hosted version -----------------------------------------------------------------------
+
+@pytest.fixture
+def hosted(tmp_path):
+    """hosted(send) is the public server after a fresh start: its daily count is gone."""
+    def make(send=None, environ={"GROQ_API_KEY": KEY + "\n"}):
+        usage = tmp_path / "hosted.jsonl"
+        usage.unlink(missing_ok=True)
+        app = public.public_app(environ, send=send or FakeAI(AssertionError("no AI may be called")),
+                                limits=Limits(usage), site_dir=tmp_path / "site", runs_dir=tmp_path / "runs")
+        return TestClient(app, headers={"Origin": settings.PUBLIC_SITE})
+    return make
+
+
+def ask_from(browser, address):
+    return browser.post("/api/ask", json={"question": QUESTION}, headers={"X-Forwarded-For": address})
+
+
+def test_hosted_counts_each_visitor_by_the_first_forwarded_address(hosted, monkeypatch):
+    monkeypatch.setattr(settings, "QUESTIONS_PER_VISITOR", 1)
+    browser = hosted(FakeAI(groq_reply("- CMF Phone 1 – ₹15,999")))
+    proxies = ", 10.0.0.1, 10.0.0.2"
+    assert ask_from(browser, "203.0.113.5" + proxies).status_code == 200
+    assert ask_from(browser, "203.0.113.5, 10.9.9.9").json()["error"] == "visitor"
+    assert ask_from(browser, "2001:db8::7" + proxies).status_code == 200
+    # No address, or something that is not one: all of these share one count.
+    assert ask_from(browser, "").status_code == 200
+    assert {ask_from(browser, a).json()["error"] for a in ("x" * 5000, "<script>", "203.0.113.5x")} == {"visitor"}
+
+
+def test_a_faked_address_does_not_pass_the_daily_limit(hosted, monkeypatch):
+    monkeypatch.setattr(settings, "QUESTIONS_PER_DAY", 3)
+    ai = FakeAI(groq_reply("- CMF Phone 1 – ₹15,999"))
+    browser = hosted(ai)
+    codes = [ask_from(browser, f"203.0.113.{n}").status_code for n in range(6)]
+    assert codes == [200, 200, 200, 429, 429, 429] and len(ai.sent) == 9
+
+
+def test_on_your_own_computer_the_header_is_not_used(client, monkeypatch):
+    monkeypatch.setattr(settings, "QUESTIONS_PER_VISITOR", 1)
+    browser = client(FakeAI(groq_reply("- CMF Phone 1 – ₹15,999")))
+    assert [ask_from(browser, f"203.0.113.{n}").status_code for n in range(2)] == [200, 429]
+
+
+def test_after_a_restart_groqs_own_limit_gives_the_friendly_message(hosted):
+    """The daily count is lost when the free host sleeps, so Groq may be the one to say stop."""
+    browser = hosted(FakeAI((429, {}, "Limit on requests per day (RPD): Limit 100, Used 100")))
+    assert browser.get("/api/status").json()["left_today"] == settings.QUESTIONS_PER_DAY
+    for _ in range(settings.QUESTIONS_PER_VISITOR + 1):  # an unanswered question does not count
+        reply = ask_from(browser, "203.0.113.5")
+        assert (reply.status_code, reply.json()["error"]) == (429, "limit")
+        assert reply.json()["message"] == main.MESSAGES["limit"] and "still paste" in reply.json()["message"]
+    assert found(paste(browser, "- CMF Phone 1 – ₹15,999")) == [("CMF Phone 1", None, 15999)]
+
+
+def test_hosted_reads_its_key_only_from_the_environment(hosted):
+    assert hosted(environ={}).get("/api/status").json()["can_ask"] is False
+    ai = FakeAI(groq_reply("- CMF Phone 1 – ₹15,999"))
+    browser = hosted(ai)
+    assert KEY not in ask_from(browser, "203.0.113.5").text
+    assert ai.sent[0][1]["Authorization"] == f"Bearer {KEY}"  # without the line end that a paste can add
+
+
+@pytest.mark.parametrize("origin", ["https://other.test", "http://localhost:8000", "http://anshuman7183.github.io",
+                                    "https://anshuman7183.github.io.other.test", None])
+def test_hosted_answers_only_the_public_site(hosted, origin):
+    browser = hosted()
+    browser.headers.pop("origin")
+    reply = browser.get("/api/status", headers={"Origin": origin} if origin else {})
+    assert reply.status_code == 403 and "access-control-allow-origin" not in reply.headers
+
+
+def test_the_host_file_is_free_and_holds_no_key():
+    lines = [line.split(" #")[0].strip(" -") for line in
+             (study.ROOT / "render.yaml").read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
+    # Render adds something to the address if another user already has the name.
+    assert settings.PUBLIC_CHECKER.startswith("https://sifarish-checker")
+    assert lines == [
+        "services:", "type: web", "name: sifarish-checker", "runtime: python", "plan: free", "region: singapore",
+        "branch: main", "healthCheckPath: /health", "buildCommand: pip install -r backend/requirements.txt",
+        "startCommand: python -m backend.public", "envVars:", "key: PYTHON_VERSION", 'value: "3.12.16"',
+        "key: GROQ_API_KEY", "sync: false"]
+
+
+def test_a_local_site_never_calls_the_public_server():
+    """The site on this computer is given the local checker's address, or none."""
+    handler = functools.partial(show_site.Handler, directory=str(study.SITE_DIR), data_path=study.SAMPLE_PATH)
+    with show_site.Server(("127.0.0.1", 0), handler) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        with urllib.request.urlopen(f"http://127.0.0.1:{server.server_port}/checker.json", timeout=5) as reply:
+            assert json.load(reply) == {"address": ""}
+        server.shutdown()
+
+
+def test_the_page_knows_the_public_server_and_has_no_key():
+    assert json.loads((study.SITE_DIR / "checker.json").read_text(encoding="utf-8")) == {
+        "address": settings.PUBLIC_CHECKER}
     for path in study.SITE_DIR.glob("*.*"):
         if path.suffix in (".js", ".html", ".json"):
             assert "API_KEY" not in path.read_text(encoding="utf-8")

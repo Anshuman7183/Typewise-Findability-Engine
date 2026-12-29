@@ -1,0 +1,17 @@
+# The live checker on Render's free plan. The website itself is on GitHub Pages.
+# The steps are in docs/LAUNCH.md. Nothing here is paid: no disk and no database.
+services:
+  - type: web
+    name: sifarish-checker
+    runtime: python
+    plan: free            # without this line Render would choose a paid plan
+    region: singapore     # the nearest one to India
+    branch: main
+    healthCheckPath: /health
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python -m backend.public
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.16"
+      - key: GROQ_API_KEY
+        sync: false       # Render asks for it. A key is never written in this file.

@@ -16,7 +16,7 @@ from . import settings
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
-    checker = ""  # the live checker's address, if it was started too
+    checker = ""  # the address of the live checker on this computer, if it was started too
 
     def __init__(self, *args, data_path, **kwargs):
         self.data_path = data_path
@@ -30,8 +30,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return super().translate_path(path)
 
     def do_GET(self):
-        if self.path.split("?")[0] != "/checker.json" or not self.checker:
+        if self.path.split("?")[0] != "/checker.json":
             return super().do_GET()
+        # The address in the file is the public checker's, which answers only the public site.
         body = json.dumps({"address": self.checker}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")

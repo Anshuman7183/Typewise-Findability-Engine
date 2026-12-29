@@ -13,7 +13,8 @@ DAY = 24 * 60 * 60
 
 class Limits:
     """The daily count is kept in a file, so a restart does not reset it. The file holds only
-    times. Visitors are counted in memory and forgotten when the server stops."""
+    times. Visitors are counted in memory and forgotten when the server stops. A free host
+    also throws the file away when it sleeps; then Groq's own limit is what stops us."""
 
     def __init__(self, path=settings.USAGE_PATH, clock=time.time):
         self.path, self.clock = path, clock

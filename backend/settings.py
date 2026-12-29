@@ -32,5 +32,10 @@ ENDINGS = {
 
 HOST = "127.0.0.1"           # this computer only
 PORT = 8010
+# The hosted version (backend/public.py): the website that may call it, and its own address,
+# which is also in site/checker.json. The first part of the address is the name in render.yaml.
+PUBLIC_SITE = "https://anshuman7183.github.io"
+PUBLIC_CHECKER = "https://sifarish-checker.onrender.com"
+
 # Times of the questions asked, for the daily limit. No question and no visitor. Not in Git.
 USAGE_PATH = study.ROOT / "backend" / "usage_log.jsonl"

@@ -4,6 +4,7 @@ POST /api/check    read a pasted answer. No AI is called.
 POST /api/ask      ask one AI the same shopping question 3 times and read the answers.
 GET  /api/example  three saved answers of the study, read the same way. No AI is called.
 GET  /api/status   the limits, and how many questions are left today.
+GET  /health       only {"ok": true}, so that a host can see that the server runs.
 
 Nothing a visitor sends is saved or logged, and every text is returned as plain JSON.
 """
@@ -63,9 +64,14 @@ def study_example(site_dir):
     return question["text"]["hinglish"], sorted(saved, key=lambda a: a["repeat"]), data["sources"]["gemini"]["model"]
 
 
+def direct_address(request):
+    return request.client.host if request.client else "unknown"
+
+
 def create_app(origins, env=None, send=providers.send, limits=None, site_dir=study.SITE_DIR,
-               runs_dir=study.RUNS_DIR):
-    """`origins` are the addresses of our own site. Every other caller is refused."""
+               runs_dir=study.RUNS_DIR, visitor=direct_address):
+    """`origins` are the addresses of our own site. Every other caller is refused.
+    `visitor` reads the visitor's address from a request."""
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     env = collect.read_env(study.ENV_PATH) if env is None else env
     limits = limits or Limits()
@@ -74,7 +80,7 @@ def create_app(origins, env=None, send=providers.send, limits=None, site_dir=stu
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
-        if request.headers.get("origin") not in origins:
+        if request.url.path != "/health" and request.headers.get("origin") not in origins:
             return problem(403, "not allowed", "Only the Sifarish website can use this server.")
         if request.method == "POST":
             size = request.headers.get("content-length", "")
@@ -92,6 +98,10 @@ def create_app(origins, env=None, send=providers.send, limits=None, site_dir=stu
     @app.exception_handler(RequestValidationError)
     async def not_understood(request, error):
         return problem(422, "not understood", "The server could not read this request.")
+
+    @app.get("/health")
+    def health():
+        return {"ok": True}
 
     @app.get("/api/status")
     def status():
@@ -117,15 +127,15 @@ def create_app(origins, env=None, send=providers.send, limits=None, site_dir=stu
             return problem(422, "not shopping", ask.NOT_SHOPPING)
         if collect.missing_keys(settings.AI, env):
             return problem(STATUS_CODES["setup"], "setup", MESSAGES["setup"])
-        visitor = request.client.host if request.client else "unknown"
-        reached = limits.take(visitor)
+        address = visitor(request)
+        reached = limits.take(address)
         if reached:
             return problem(STATUS_CODES[reached], reached, MESSAGES[reached])
         question = ask.full_question(body.question)
         try:
             answers = ask.ask_all(question, env, send)
         except ask.NoAnswer as none:
-            limits.give_back(visitor)
+            limits.give_back(address)
             return problem(STATUS_CODES[none.code], none.code, MESSAGES[none.code])
         return result(answers, saved, named, question=question, answers=answers, ai=settings.AI_LABEL,
                       asked=settings.ANSWERS_PER_QUESTION, left_today=limits.left_today())

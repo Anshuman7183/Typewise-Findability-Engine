@@ -100,7 +100,7 @@ export function startChecker(data) {
     try {
       found = await call(path, body);
     } catch {
-      say("The checker is not available right now. Everything below still works.", true,
+      say("The checker is not available right now. If it is waking up, it works in about a minute. Everything below still works.", true,
         () => run(waiting, path, body, show));
     }
     clearTimeout(slow);
