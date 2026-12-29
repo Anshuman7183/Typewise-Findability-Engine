@@ -1,0 +1,29 @@
+# Runs on every push and pull request. It needs no keys and changes nothing.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt -r backend/requirements.txt
+      - name: Tests of Sifarish
+        run: python -m pytest
+      - name: Tests of the Typewise study
+        run: python -m pytest
+        working-directory: case-studies/typewise
+      - name: Check the questions, answers and checks
+        run: python -m sifarish.validate
+      - name: Check that the website's data matches the saved answers and checks
+        run: python -m sifarish.build_site --check
