@@ -10,11 +10,11 @@ Nothing is merged, renamed or published until the owner says so.
 
 | Step | What | State |
 | --- | --- | --- |
-| A | **Live checker**: paste an AI's answer or ask a question, and see the facts for each product. [How it works](CHECKER.md) | Built, runs on the owner's computer |
+| A | **Live checker**: paste an AI's answer or ask a question, and see the facts for each product. [How it works](CHECKER.md) | Built. The version for a free host is ready, but not online yet |
 | B | **Brand report**: for each question, how many answers named each brand, and what our checks found. [Counting rules](METHOD.md#the-brand-report) | Built. It updates with each `build_site` |
 | C | **All 20 questions** collected and checked (stages 1 to 3 below) | Done on 29 December 2026: all 20 are collected and checked. [What we found](../README.md#what-we-found) |
-| D | **Fix test**: strict rules for the AI, and our own code check. [The plan](METHOD.md#the-fix-test) | Built and tried on one practice question. The real run waits for the owner |
-| E | **Launch** (stage 4 below) | Not started |
+| D | **Fix test**: strict rules for the AI, and our own code check. [The plan](METHOD.md#the-fix-test) | Built and tried on one practice question. The real run waits for the owner. Its result is added to the site later, as an update |
+| E | **Launch** (stage 4 below), before the fix test has a result | Ready. Waits for the owner |
 
 ## Stage 1: Collect (done)
 
@@ -43,9 +43,9 @@ Rules in full: `docs/METHOD.md`. They were written on trial answers, before any 
 
 ## Stage 4: Launch
 
-The website is built early, with invented sample data, in `site/`. It is not published yet. The launch steps are in `docs/LAUNCH.md`.
+The website in `site/` shows the real data. It is not published yet. The launch steps are in `docs/LAUNCH.md`.
 
 - A bold, interactive website that opens with the main finding.
 - A visitor picks a question and sees what the AI said next to the price we found.
-- The live checker (step A) replaces the earlier idea of an "Ask it live" box with two models. It needs a free host before it works on the published site.
+- The live checker (step A) replaces the earlier idea of an "Ask it live" box with two models. On the published site it runs on Render's free plan.
 - Rename the repository to `sifarish`, put the Typewise dashboard back online, and set up a scheduled run.

@@ -32,7 +32,7 @@ This is a small sample, checked at one shop per product on 27 and 29 December 20
 4. Claude Code, an AI assistant, found the shop pages. Many prices were typed by a person who read them on the page, and the person confirmed or corrected every result. 94 of the 106 checks were blind: neither had seen the AI's price. The other 12 are marked, and [the method](docs/METHOD.md#checking-the-claims-stage-2) says why.
 5. Claude Code also read the few answers that the code could not read clearly.
 
-There is also a **live checker**: paste an AI's answer, or ask a shopping question, and see the facts for each product. It runs on your own computer for now: [docs/CHECKER.md](docs/CHECKER.md).
+There is also a **live checker**: paste an AI's answer, or ask a shopping question, and see the facts for each product. It runs on your own computer, and it is ready for a free host: [docs/CHECKER.md](docs/CHECKER.md).
 
 The **brand report** counts, for each question, in how many answers the AIs named each brand, and shows what we found when we checked its products. It is not a ranking of brands. The rules: [docs/METHOD.md](docs/METHOD.md#the-brand-report).
 
